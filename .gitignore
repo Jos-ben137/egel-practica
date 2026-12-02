@@ -1,0 +1,37 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Variables de entorno y secretos
+.env
+.env.*
+
+# Base de datos local generada (sesiones, progreso SRS, bitácora y caché FTS5)
+# Se regenera automáticamente con: python3 init_database.py && python3 index_biblioteca.py
+egel_estudio.db
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Reportes temporales, logs y planes locales del equipo
+reporte_evaluacion_harness.md
+PLAN_ACTIVO.md
+*.log
+
+# Biblioteca PDF pesada y modelos GGUF locales (ver biblioteca_pdfs/README.md)
+biblioteca_pdfs/*.pdf
+Guía para el sustentante*.pdf
+*.gguf
+
+# Editores y sistema operativo
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
