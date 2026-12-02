@@ -1,8 +1,8 @@
-# 🏆 Resumen Estratégico: Reglas de Oro para Sobresaliente en EGEL Plus COMPU
+# Resumen Estratégico: Criterios Clave para el EGEL Plus COMPU
 
 ---
 
-## 🎯 Las 15 Trampas de CENEVAL que Más Puntos Quitan
+## Criterios Frecuentes y Errores Comunes en CENEVAL
 
 1. **Haber Impersonal NUNCA se pluraliza:** Busca siempre "hubo", "había", "habrá". Descarta de inmediato opciones con *"hubieron"* o *"habían"*.
 2. **Gerundio de Posterioridad es Ilegal:** Si una acción pasa después de otra, busca verbos coordinados con "y" (ej. *"chocó y murió"*, nunca *"chocó, muriendo después"*).
@@ -26,11 +26,11 @@
 
 ---
 
-## 🧮 Acordeón Rápido: Casio fx-991EX (ClassWiz) para EGEL Plus COMPU
+## Referencia de Calculadora Científica: Casio fx-991EX (ClassWiz)
 
-*(Calculadora científica no programable permitida por la Guía del sustentante, pág. 48.)*
+*(Calculadora científica no programable permitida por la Guía para el sustentante, pág. 48.)*
 
-### Salvavidas básicos
+### Comandos básicos de navegación
 - **`MENU` → `1` (`Calculate`):** regresa siempre al modo normal de cálculo.
 - **`S⇔D`** (arriba de `DEL`): alterna resultado entre fracción y decimal.
 - **`SHIFT` → `9` → `1` → `=` → `AC`:** reinicia únicamente la configuración si cambiaste radianes/grados o formato sin querer.
