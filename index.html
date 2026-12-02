@@ -1,0 +1,3908 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica EGEL Plus COMPU</title>
+<style>
+  :root{
+    --navy:#1f3864;
+    --navy-2:#2b4a7d;
+    --accent:#0b6e99;
+    --accent-soft:#eaf3f9;
+    --paper:#ffffff;
+    --bg:#f2f5fa;
+    --card:#ffffff;
+    --ink:#1b2430;
+    --muted:#5d6b7c;
+    --line:#dde4ee;
+    --ok:#16794a;
+    --ok-bg:#e7f5ee;
+    --bad:#b3261e;
+    --bad-bg:#fdeceb;
+    --warn:#8a5a00;
+    --button-bg:#1f3864;
+    --button-hover:#2b4a7d;
+    --radius:12px;
+    --shadow:0 1px 3px rgba(16,32,56,.06),0 4px 14px rgba(16,32,56,.04);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink);
+    line-height:1.5; -webkit-font-smoothing:antialiased;
+    padding:24px 16px 64px;
+  }
+  .wrap{max-width:880px;margin:0 auto}
+  header.top{margin-bottom:22px}
+  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:clamp(24px,4vw,32px);margin:6px 0 4px;color:var(--navy);letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:15px;margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .card + .card{margin-top:16px}
+  h2{font-size:17px;margin:0 0 12px;color:var(--navy)}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+
+  /* ---------- inicio ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .mode{
+    text-align:left;background:#fbfcfe;border:1px solid var(--line);border-radius:12px;
+    padding:16px;cursor:pointer;transition:.15s ease;font-family:inherit;color:inherit;
+  }
+  .mode:hover{border-color:var(--accent)}
+  .mode:focus-visible{outline:3px solid rgba(11,110,153,.35);outline-offset:2px}
+  .mode strong{display:block;font-size:15px;color:var(--navy);margin-bottom:2px}
+  .mode span{font-size:13px;color:var(--muted)}
+  .mode .n{float:right;font-size:12px;font-weight:700;color:var(--accent);background:#eaf3f9;border-radius:999px;padding:3px 9px;margin-left:8px}
+
+  /* ---------- tutor banner home ---------- */
+  .card-tutor-home{
+    background:#fff;
+    border-color:var(--line);
+  }
+
+  /* ---------- quiz ---------- */
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .topbar .grow{flex:1;min-width:120px}
+  .track{height:8px;background:#e4eaf3;border-radius:999px;overflow:hidden}
+  .fill{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+  .counter{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+       color:var(--accent);background:#eaf3f9;border-radius:999px;padding:4px 10px;margin-bottom:14px}
+  .passage{background:#f7f9fc;border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;margin-bottom:18px;font-size:14.5px;color:#33445c}
+  .qtext{font-size:18px;font-weight:600;margin:0 0 18px;letter-spacing:-.01em}
+  .opts{display:grid;gap:10px}
+  .opt{
+    display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font-family:inherit;
+    font-size:15.5px;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:11px;
+    padding:14px 16px;cursor:pointer;transition:.13s ease;
+  }
+  .opt:hover:not(:disabled){border-color:var(--accent);background:#f8fbfd}
+  .opt:focus-visible{outline:3px solid rgba(11,110,153,.35);outline-offset:2px}
+  .opt:disabled{cursor:default}
+  .opt .k{
+    flex:0 0 24px;height:24px;border-radius:7px;background:#eef2f8;color:var(--muted);
+    font-size:12.5px;font-weight:800;display:grid;place-items:center;margin-top:1px
+  }
+  .opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+  .opt.correct .k{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .opt.wrong .k{background:var(--bad);color:#fff}
+  .opt.dim{opacity:.55}
+  .opt-wrap{position:relative;display:flex;align-items:stretch;gap:6px}
+  .opt-wrap .opt{flex:1}
+  .opt.struck{opacity:.48}
+  .opt.struck span:not(.k){text-decoration:line-through}
+  .opt-strike{
+    flex:0 0 34px;border:1.5px solid var(--line);border-radius:11px;background:var(--paper);
+    color:var(--muted);cursor:pointer;font-size:13px;font-weight:700;display:grid;place-items:center;
+    transition:.12s ease;
+  }
+  .opt-strike:hover{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
+  .opt-strike.active{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
+  .opt-strike:disabled{opacity:.3;cursor:default;pointer-events:none}
+
+  /* ---------- tutor callout button in quiz ---------- */
+  .tutor-callout{margin-top:16px}
+  .btn-tutor{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+    background:#f8fafc;
+    border:1.5px solid #c9e0f2;border-radius:12px;padding:12px 16px;
+    cursor:pointer;transition:.18s ease;font-family:inherit;color:var(--ink);
+  }
+  .btn-tutor:hover{
+    background:#f1f5f9;border-color:var(--accent);
+  }
+  .btn-tutor:focus-visible{outline:3px solid rgba(11,110,153,.35);outline-offset:2px}
+  .tutor-info{flex:1;min-width:0}
+  .tutor-info strong{display:block;font-size:14.5px;color:var(--navy);margin-bottom:2px}
+  .tutor-info span{display:block;font-size:13px;color:#3d526e;line-height:1.35}
+  .tutor-info em{font-style:normal;color:var(--accent);font-weight:600}
+  .tutor-pill{
+    flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent);
+    background:#fff;border:1px solid #bfdcfa;border-radius:999px;padding:4px 10px;
+    display:flex;align-items:center;gap:6px
+  }
+  .tutor-pill kbd{background:#f0f5fb;border-color:#cfe2f7}
+
+  .feedback{margin-top:16px;border-radius:11px;padding:14px 16px;font-size:14.5px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--ok-bg);border:1px solid #bfe4d2;color:#0f5c39}
+  .feedback.bad{background:var(--bad-bg);border:1px solid #f3cfcc;color:#8c1d17}
+  .feedback.tutor-ok{background:#eef7fd;border:1px solid #bfdff4;color:#0b5577}
+  .feedback b{display:block;margin-bottom:3px}
+  .btn-repasar-leccion{
+    display:inline-block;margin-top:10px;background:transparent;border:none;
+    color:var(--accent);font-size:13px;font-weight:700;cursor:pointer;padding:0;
+    text-decoration:underline;font-family:inherit;
+  }
+  .btn-repasar-leccion:hover{color:var(--navy)}
+
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .btn{
+    font-family:inherit;font-size:15px;font-weight:650;border-radius:11px;padding:12px 20px;
+    border:1.5px solid transparent;cursor:pointer;transition:.15s ease
+  }
+  .btn.primary{background:var(--button-bg);color:#fff}
+  .btn.primary:hover{background:var(--button-hover)}
+  .btn.ghost{background:#fff;border-color:var(--line);color:var(--navy)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.danger{background:#fff;border-color:#e6c9c7;color:var(--bad)}
+  .btn.danger:hover{background:var(--bad-bg)}
+
+  /* ---------- resultado ---------- */
+  .score-row{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+  .ring{
+    --p:0;width:132px;height:132px;border-radius:50%;flex:0 0 auto;
+    background:conic-gradient(var(--accent) calc(var(--p) * 1%), #e4eaf3 0);
+    display:grid;place-items:center;position:relative
+  }
+  .ring::before{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+  .ring .val{position:relative;text-align:center;line-height:1.1}
+  .ring .val b{font-size:30px;color:var(--navy);display:block;font-variant-numeric:tabular-nums}
+  .ring .val span{font-size:12px;color:var(--muted)}
+  .verdict{font-size:19px;font-weight:700;color:var(--navy);margin:0 0 4px}
+
+  .bars{display:grid;gap:11px;margin-top:6px}
+  .bar-row{display:grid;grid-template-columns:minmax(120px,1fr) 2.2fr auto;gap:12px;align-items:center;font-size:13.5px}
+  .bar-track{height:9px;background:#e9eef6;border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:var(--accent);width:0;transition:width .5s ease}
+  .bar-fill.low{background:#c2410c}
+  .bar-fill.mid{background:#b08900}
+  .bar-num{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px;white-space:nowrap}
+
+  /* ---------- historial ---------- */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:6px}
+  .stat{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat b{display:block;font-size:24px;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.15}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+     padding:8px 10px;border-bottom:1px solid var(--line);font-weight:700}
+  td{padding:10px;border-bottom:1px solid #eef2f8;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  td.num{font-variant-numeric:tabular-nums;text-align:right}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+  .pill.hi{background:var(--ok-bg);color:var(--ok)}
+  .pill.mid{background:#fdf3e0;color:var(--warn)}
+  .pill.lo{background:var(--bad-bg);color:var(--bad)}
+  .empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
+
+  /* ---------- lecciones y chat ---------- */
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(15,23,42,.62);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;
+    z-index:100;padding:16px;transition:opacity .2s ease;
+  }
+  .modal-card{
+    background:var(--card);border-radius:16px;border:1px solid var(--line);
+    width:100%;max-width:760px;max-height:92vh;
+    box-shadow:0 24px 64px rgba(15,23,42,.28);
+    display:flex;flex-direction:column;overflow:hidden;animation:modalPop .2s ease-out;
+  }
+  @keyframes modalPop{
+    from{opacity:0;transform:scale(.96) translateY(10px)}
+    to{opacity:1;transform:scale(1) translateY(0)}
+  }
+  .modal-header{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:14px 22px;border-bottom:1px solid var(--line);background:#fafcff;
+  }
+  .modal-header-info{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .modal-pill{
+    font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--accent);background:#eaf3f9;border-radius:999px;padding:3px 10px;
+  }
+  .modal-subtag{font-size:12.5px;color:var(--muted);font-weight:600}
+  .modal-close{
+    background:transparent;border:none;font-size:26px;line-height:1;
+    color:var(--muted);cursor:pointer;border-radius:8px;padding:2px 8px;transition:.15s ease;
+  }
+  .modal-close:hover{color:var(--bad);background:#feeceb}
+
+  /* Pestañas del modal */
+  .tutor-tabs{
+    display:flex;border-bottom:1px solid var(--line);background:#f6f9fc;padding:0 22px;gap:6px;
+  }
+  .tutor-tab{
+    font-family:inherit;font-size:13.5px;font-weight:650;padding:10px 16px;border:none;background:transparent;
+    color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;transition:.15s ease;
+  }
+  .tutor-tab:hover{color:var(--accent)}
+  .tutor-tab.active{color:var(--accent);border-bottom-color:var(--accent);background:#fff}
+
+  /* Barra de búsqueda */
+  .tutor-search-box{
+    position:relative;margin:12px 22px 0;display:flex;align-items:center;
+  }
+  .tutor-search-box input{
+    width:100%;font-family:inherit;font-size:14px;padding:9px 34px 9px 12px;
+    border:1.5px solid var(--line);border-radius:10px;background:#fbfcfe;
+    color:var(--ink);transition:.15s ease;outline:none;
+  }
+  .tutor-search-box input:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(11,110,153,.15)}
+  .search-clear{
+    position:absolute;right:10px;background:none;border:none;font-size:18px;
+    color:var(--muted);cursor:pointer;padding:2px 6px;border-radius:4px;
+  }
+  .tutor-search-list{
+    margin:6px 22px 0;max-height:180px;overflow-y:auto;border:1px solid #d5e2f0;
+    border-radius:10px;background:#fff;box-shadow:0 8px 24px rgba(16,32,56,.1);
+  }
+  .tutor-search-item{
+    padding:9px 12px;cursor:pointer;border-bottom:1px solid #f0f4f9;display:flex;
+    justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;
+  }
+  .tutor-search-item:last-child{border-bottom:none}
+  .tutor-search-item:hover{background:#f0f7fc;color:var(--accent)}
+  .tutor-search-item .item-title{font-weight:600}
+  .tutor-search-item .item-area{font-size:11.5px;color:var(--muted);background:#eef3f9;padding:2px 7px;border-radius:6px}
+  .tutor-search-empty{padding:14px;font-size:13px;color:var(--muted);text-align:center}
+
+  .modal-scroll{padding:16px 22px 22px;overflow-y:auto;flex:1}
+  .tutor-heading{margin-bottom:16px}
+  .tutor-heading h2{font-size:21px;color:var(--navy);margin:0 0 6px;line-height:1.25}
+  .tutor-sections{display:grid;gap:13px}
+  .tutor-card{
+    border-radius:12px;padding:14px 16px;border-left:4px solid;font-size:14.5px;line-height:1.55;
+  }
+  .tutor-card.concepto{background:#f2f8fc;border-color:var(--accent);color:#19344d}
+  .tutor-card.regla{background:#fffbeb;border-color:#d97706;color:#5a3802}
+  .tutor-card.razonamiento{background:#f8f9fc;border-color:#4f46e5;color:#232742}
+  .tutor-card.ejemplo{background:#f5faf6;border-color:var(--ok);color:#0e472d}
+  .card-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13.5px}
+  .card-head strong{color:inherit}
+  .card-body-text{margin:0;font-size:14px}
+
+  /* Pestaña de chat local */
+  .ollama-header{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    background:#f4f7fb;padding:10px 14px;border-radius:10px;margin-bottom:10px;font-size:13px;
+  }
+  .ollama-badge{
+    display:flex;align-items:center;gap:6px;font-weight:700;
+  }
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .dot.online{background:#16a34a}
+  .dot.offline{background:#dc2626}
+  .ollama-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ollama-controls select{
+    font-family:inherit;font-size:12.5px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);
+    background:#fff;color:var(--navy);font-weight:600;max-width:100%;
+  }
+
+  .chat-box{
+    display:flex;flex-direction:column;flex:1;min-height:260px;border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;background:#fff;margin-top:8px;
+  }
+  .chat-log{
+    flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;
+  }
+  .chat-bubble{
+    max-width:85%;padding:10px 14px;border-radius:12px;line-height:1.45;white-space:pre-wrap;word-break:break-word;
+  }
+  .chat-bubble.user{
+    align-self:flex-end;background:var(--button-bg);color:#fff;border-bottom-right-radius:2px;
+  }
+  .chat-bubble.bot{
+    align-self:flex-start;background:#f1f5f9;color:var(--ink);border-bottom-left-radius:2px;
+    border:1px solid #e2e8f0;
+  }
+  .chat-bubble.cache{
+    background:#eef6fc;border-color:#bfdcf4;color:#0b4d6e;
+  }
+  .cache-indicator{
+    display:inline-block;font-size:11px;font-weight:700;color:var(--accent);
+    background:#eaf3f9;padding:2px 6px;border-radius:4px;margin-bottom:6px;
+  }
+  .prompt-chips{
+    display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#f8fafc;border-top:1px solid var(--line);
+  }
+  .chip{
+    background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:4px 10px;
+    font-size:12px;font-weight:600;color:var(--navy);cursor:pointer;transition:.12s ease;
+  }
+  .chip:hover{border-color:var(--accent);color:var(--accent);background:#f0f7fc}
+  .chat-input-row{
+    display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:#fff;
+  }
+  .chat-input-row input{
+    flex:1;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-family:inherit;font-size:13.5px;
+    outline:none;
+  }
+  .chat-input-row input:focus{border-color:var(--accent)}
+  .chat-input-row button{
+    background:var(--button-bg);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-weight:650;
+    cursor:pointer;font-family:inherit;font-size:13.5px;
+  }
+  .chat-input-row button:hover{background:var(--button-hover)}
+  .streaming-cursor{display:inline-block;width:6px;height:14px;background:var(--accent);animation:blink .7s infinite;margin-left:2px;vertical-align:middle}
+  @keyframes blink{50%{opacity:0}}
+
+  .modal-footer{
+    display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;
+    padding:14px 22px;border-top:1px solid var(--line);background:#fafcff;
+  }
+
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
+    background:var(--button-bg);color:#fff;padding:11px 18px;border-radius:11px;font-size:14px;
+    opacity:0;pointer-events:none;transition:.25s ease;z-index:150;box-shadow:0 10px 30px rgba(16,32,56,.25)
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .hidden{display:none !important}
+  footer.note{margin-top:26px;font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
+  kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:#eef2f8;
+      border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--navy)}
+
+  .header-row{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+  .theme-toggle{flex:0 0 auto;margin-top:2px}
+  .markdown{line-height:1.6}
+  .markdown p{margin:0 0 9px}
+  .markdown p:last-child{margin-bottom:0}
+  .markdown h1,.markdown h2,.markdown h3{font-size:1.05em;margin:12px 0 6px;color:var(--navy)}
+  .markdown ul,.markdown ol{margin:5px 0 10px;padding-left:22px}
+  .markdown li{margin:3px 0}
+  .markdown table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95em}
+  .markdown th,.markdown td{padding:6px 8px;border:1px solid var(--line);text-align:left}
+  .markdown th{background:rgba(127,145,165,.12);color:var(--navy);letter-spacing:normal;text-transform:none}
+  .markdown hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+  .markdown blockquote{margin:8px 0;padding:3px 12px;border-left:3px solid var(--accent);color:var(--muted)}
+  .markdown code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:rgba(127,145,165,.16);padding:2px 5px;border-radius:4px}
+  .markdown pre{white-space:pre-wrap;overflow:auto;background:rgba(15,23,42,.07);padding:10px 12px;border-radius:8px;margin:8px 0}
+  .markdown pre code{background:none;padding:0}
+
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --navy:#ffffff;--navy-2:#ffffff;--accent:#f2f2f2;--accent-soft:#1e1e1e;--paper:#161616;
+    --bg:#080808;--card:#111111;--ink:#ededed;--muted:#9a9a9a;--line:#262626;
+    --ok:#6ee7a8;--ok-bg:#0e2218;--bad:#f87171;--bad-bg:#261214;--warn:#d9c27e;
+    --button-bg:#f2f2f2;--button-hover:#ffffff;
+    --shadow:0 2px 16px rgba(0,0,0,.55);
+  }
+  :root[data-theme="dark"] .btn.primary,
+  :root[data-theme="dark"] .chat-input-row button,
+  :root[data-theme="dark"] .chat-bubble.user,
+  :root[data-theme="dark"] .toast{background:var(--button-bg);color:#0a0a0a}
+  :root[data-theme="dark"] .btn.primary:hover,
+  :root[data-theme="dark"] .chat-input-row button:hover{background:var(--button-hover);color:#000000}
+  :root[data-theme="dark"] .mode,
+  :root[data-theme="dark"] .opt,
+  :root[data-theme="dark"] .stat,
+  :root[data-theme="dark"] .btn.ghost{background:#161616;color:var(--ink);border-color:var(--line)}
+  :root[data-theme="dark"] .btn.danger{background:#1c1112;color:var(--bad);border-color:#52272a}
+  :root[data-theme="dark"] .btn.danger:hover{background:#2a1517}
+  :root[data-theme="dark"] .card-tutor-home{background:var(--card)}
+  :root[data-theme="dark"] .mode:hover,
+  :root[data-theme="dark"] .opt:hover:not(:disabled),
+  :root[data-theme="dark"] .btn.ghost:hover{background:#1f1f1f;border-color:#444444;color:#ffffff}
+  :root[data-theme="dark"] .opt.selected{border-color:#e5e5e5;background:#222222}
+  :root[data-theme="dark"] .opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+  :root[data-theme="dark"] .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+  :root[data-theme="dark"] .opt.correct .k{background:var(--ok);color:#081c12}
+  :root[data-theme="dark"] .opt.wrong .k{background:var(--bad);color:#220b0d}
+  :root[data-theme="dark"] .opt-strike{background:#161616;border-color:var(--line);color:var(--muted)}
+  :root[data-theme="dark"] .opt-strike:hover,
+  :root[data-theme="dark"] .opt-strike.active{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  :root[data-theme="dark"] .timer-pill.warn{background:#292314;color:#edd082}
+  :root[data-theme="dark"] .btn-tutor{border-color:#2e2e2e}
+  :root[data-theme="dark"] .order-badge{color:#0a0a0a}
+  :root[data-theme="dark"] .tutor-search-box input:focus{background:#1a1a1a;border-color:#ffffff;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+  :root[data-theme="dark"] .chat-input-row input:focus{border-color:#ffffff}
+  :root[data-theme="dark"] .mode strong,
+  :root[data-theme="dark"] .tutor-info strong,
+  :root[data-theme="dark"] .verdict,
+  :root[data-theme="dark"] .ring .val b,
+  :root[data-theme="dark"] h1,
+  :root[data-theme="dark"] h2{color:#ffffff}
+  :root[data-theme="dark"] .mode .n,
+  :root[data-theme="dark"] .tag,
+  :root[data-theme="dark"] .modal-pill,
+  :root[data-theme="dark"] .tutor-pill,
+  :root[data-theme="dark"] .cache-indicator{background:#1f1f1f;color:#e5e5e5}
+  :root[data-theme="dark"] .track,
+  :root[data-theme="dark"] .bar-track{background:#222222}
+  :root[data-theme="dark"] .passage{background:#161616;color:#dcdcdc;border-left-color:#ffffff}
+  :root[data-theme="dark"] .opt .k,
+  :root[data-theme="dark"] kbd{background:#242424;color:#d4d4d4;border-color:#333333}
+  :root[data-theme="dark"] .btn-tutor,
+  :root[data-theme="dark"] .ollama-header,
+  :root[data-theme="dark"] .prompt-chips,
+  :root[data-theme="dark"] .tutor-tabs,
+  :root[data-theme="dark"] .modal-header,
+  :root[data-theme="dark"] .modal-footer{background:#151515;color:var(--ink)}
+  :root[data-theme="dark"] .btn-tutor:hover{background:#1f1f1f;border-color:#525252}
+  :root[data-theme="dark"] .tutor-info span{color:#b0b0b0}
+  :root[data-theme="dark"] .tutor-pill,
+  :root[data-theme="dark"] .tutor-pill kbd{border-color:#333333}
+  :root[data-theme="dark"] .feedback.ok{background:var(--ok-bg);border-color:#245a3d;color:#b8f0d0}
+  :root[data-theme="dark"] .feedback.bad{background:var(--bad-bg);border-color:#682f33;color:#ffc4c4}
+  :root[data-theme="dark"] .feedback.tutor-ok{background:#181818;border-color:#3a3a3a;color:#e5e5e5}
+  :root[data-theme="dark"] .ring::before{background:var(--card)}
+  :root[data-theme="dark"] .ring{background:conic-gradient(#ffffff calc(var(--p) * 1%),#262626 0)}
+  :root[data-theme="dark"] .pill.hi{background:var(--ok-bg);color:var(--ok)}
+  :root[data-theme="dark"] .pill.mid{background:#292314;color:#edd082}
+  :root[data-theme="dark"] .pill.lo{background:var(--bad-bg);color:var(--bad)}
+  :root[data-theme="dark"] th,
+  :root[data-theme="dark"] td{border-color:#242424}
+  :root[data-theme="dark"] .modal-close:hover{background:#261214}
+  :root[data-theme="dark"] .tutor-tab.active{background:var(--card);color:#ffffff;border-bottom-color:#ffffff}
+  :root[data-theme="dark"] .tutor-search-box input,
+  :root[data-theme="dark"] .tutor-search-list,
+  :root[data-theme="dark"] .ollama-controls select,
+  :root[data-theme="dark"] .chat-box,
+  :root[data-theme="dark"] .chat-input-row,
+  :root[data-theme="dark"] .chip{background:#121212;color:var(--ink);border-color:var(--line)}
+  :root[data-theme="dark"] .tutor-search-item{border-color:#242424}
+  :root[data-theme="dark"] .tutor-search-item:hover,
+  :root[data-theme="dark"] .chip:hover{background:#1f1f1f;color:#ffffff;border-color:#525252}
+  :root[data-theme="dark"] .tutor-search-item .item-area{background:#222222;color:var(--muted)}
+  :root[data-theme="dark"] .tutor-card.concepto,
+  :root[data-theme="dark"] .tutor-card.razonamiento{background:#161616;color:#e5e5e5;border-color:#525252}
+  :root[data-theme="dark"] .tutor-card.regla{background:#1a1812;color:#eee2c4;border-color:#8a7240}
+  :root[data-theme="dark"] .tutor-card.ejemplo{background:#121c16;color:#ccead8;border-color:#3a7353}
+  :root[data-theme="dark"] .chat-bubble.bot{background:#161616;color:var(--ink);border-color:var(--line)}
+  :root[data-theme="dark"] .chat-bubble.cache{background:#1b1b1b;color:#ececec;border-color:#3a3a3a}
+  :root[data-theme="dark"] .chat-input-row input{background:#161616;color:var(--ink);border-color:var(--line)}
+  :root[data-theme="dark"] .rag-source-link{background:#181818;color:#f0f0f0;border-color:#333333}
+  :root[data-theme="dark"] .rag-source-link:hover{background:#262626;border-color:#666666}
+  .markdown th{background:#edf1f5}
+  :root[data-theme="dark"] .markdown th{background:#1e1e1e}
+  :root[data-theme="dark"] .markdown pre{background:#0b0b0b;border:1px solid #242424}
+
+  /* Mejoras pedagógicas: temporizador, confianza, innovación, CENEVAL y temas débiles */
+  .timer-pill{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-variant-numeric:tabular-nums}
+  .timer-pill.warn{background:#fef3c7;color:#92400e}
+  .conf-row{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .conf-label{font-size:12.5px;color:var(--muted)}
+  .conf-btn{font:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted);cursor:pointer}
+  .conf-btn.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+  .opt.selected{border-color:var(--accent);background:var(--accent-soft)}
+  .order-badge{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:6px;background:var(--accent);color:#fff;font-weight:700;font-size:12px}
+  .innov-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .ceneval-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
+  .ceneval-box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+  .ceneval-box strong{display:block;font-size:14px;margin-bottom:4px}
+  .ceneval-verdict{margin-top:12px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--accent-soft);font-size:13.5px}
+  .weak-list{display:grid;gap:8px;margin-top:10px}
+  .weak-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:13.5px}
+  .review-item{padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--bg);font-size:13.5px}
+  .review-item b{display:block;margin-bottom:4px}
+
+  /* Biblioteca PDF y RAG local */
+  .rag-toggle{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:6px;cursor:pointer;user-select:none}
+  .rag-sources{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .rag-source-link{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--accent);text-decoration:none;font-weight:600;font-size:11.5px}
+  .rag-source-link:hover{background:var(--accent-soft)}
+  .bib-toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .bib-toolbar input{flex:1;min-width:180px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px}
+  .bib-section-title{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:12px 0 8px;font-weight:700}
+  .bib-list{display:grid;gap:8px}
+  .bib-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:13px;flex-wrap:wrap}
+  .bib-item-title{font-weight:600;color:var(--ink)}
+  .bib-item-meta{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .bib-hit{padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;background:var(--bg);font-size:13px}
+  .bib-hit-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+  .bib-hit-body{color:var(--muted);font-size:12.5px;line-height:1.45;white-space:pre-line}
+
+  /* Mejoras de aprendizaje: dominio, flashcards, tablas responsivas, móvil */
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tutor-tabs{overflow-x:auto;scrollbar-width:thin}
+  .tutor-tab{white-space:nowrap}
+  .resume-banner{border-left:4px solid var(--accent);background:var(--accent-soft)}
+  .dominio-grid{display:grid;gap:9px;margin-top:10px}
+  .dom-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .review-item.clickable,.weak-item.clickable{cursor:pointer;transition:.12s ease}
+  .review-item.clickable:hover,.weak-item.clickable:hover{border-color:var(--accent)}
+  .badge-trampa{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--bad-bg);color:var(--bad);margin-right:6px}
+  .badge-duda{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:6px}
+  .flash-stage{padding:24px 20px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);min-height:210px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;transition:.15s ease}
+  .flash-stage:hover{border-color:var(--accent)}
+  .flash-label{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:8px}
+  .flash-title{font-size:19px;font-weight:700;color:var(--navy);margin:0 0 10px;line-height:1.3}
+  .flash-body{font-size:14.5px;color:var(--ink);line-height:1.55;margin:0}
+  .flash-rule{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--accent-soft);color:var(--ink);font-size:13.5px}
+  .btn-stop-chat{background:var(--bad) !important;color:#fff !important}
+  .btn-regen-cache{margin-left:8px;font-size:11px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--accent);cursor:pointer;font-weight:600}
+
+  /* Innovacion inline_choice, simulacro oficial (mapa/bandera) y calculadora cientifica */
+  .inline-choice-box{font-size:16.5px;line-height:1.85;color:var(--ink);padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin:10px 0 14px;white-space:pre-line}
+  .inline-sel{display:inline-block;font:inherit;font-size:14.5px;font-weight:600;padding:4px 10px;margin:0 4px;border-radius:8px;border:1.5px solid var(--accent);background:var(--paper);color:var(--ink);cursor:pointer;vertical-align:baseline;max-width:100%}
+  .inline-sel.correct{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+  .inline-sel.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+  .sim-map-drawer{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+  .sim-map-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px;color:var(--muted)}
+  .sim-map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;max-height:190px;overflow-y:auto;padding:2px}
+  .sim-cell{font:inherit;font-size:12px;font-weight:600;padding:6px 0;border-radius:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;position:relative;transition:.1s ease}
+  .sim-cell:hover{border-color:var(--accent)}
+  .sim-cell.answered{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .sim-cell.flagged{box-shadow:inset 0 0 0 2px #d97706}
+  .sim-cell.flagged::after{content:"⚑";position:absolute;top:-5px;right:1px;font-size:10px;color:#d97706}
+  .sim-cell.current{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn-flag.active{background:#fef3c7;border-color:#d97706;color:#92400e}
+  [data-theme="dark"] .btn-flag.active{background:#451a03;border-color:#f59e0b;color:#fcd34d}
+  .icne-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--accent-soft);color:var(--accent);margin-left:6px}
+  .subarea-grid{display:grid;gap:8px}
+  .calc-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+  .calc-tab{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+  .calc-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .calc-display{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:right;box-sizing:border-box}
+  .calc-res{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--accent);text-align:right;min-height:20px;margin:4px 2px 10px;font-weight:700}
+  .calc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .calc-btn{padding:10px 4px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .calc-btn:hover{border-color:var(--accent)}
+  .calc-btn.op{background:var(--accent-soft);color:var(--accent)}
+  .calc-btn.eq{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .calc-conv-grid{display:grid;gap:8px}
+  .calc-conv-row{display:grid;grid-template-columns:85px 1fr;gap:8px;align-items:center}
+  .calc-conv-row label{font-size:12.5px;font-weight:600;color:var(--muted)}
+  .calc-conv-row input{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+  .scratchpad{width:100%;min-height:170px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;box-sizing:border-box}
+  @media (hover:none) and (pointer:coarse){
+    .kbd-hint{display:none !important}
+  }
+  @media (max-width:520px){
+    .quiz-actions{position:sticky;bottom:0;background:var(--card);padding:10px 0 4px;margin-top:14px;border-top:1px solid var(--line);z-index:10}
+    .chat-box{min-height:220px}
+  }
+
+  @media (max-width:520px){
+    body{padding:16px 12px 48px}
+    .header-row{align-items:flex-start}
+    .theme-toggle{padding:8px 10px;font-size:13px}
+    .card{padding:17px}
+    .qtext{font-size:16.5px}
+    .opt{font-size:14.5px;padding:12px 13px}
+    .bar-row{grid-template-columns:1fr auto;gap:6px 10px}
+    .bar-row .bar-track{grid-column:1 / -1}
+    .modal-card{max-height:94vh}
+    .modal-header{padding:12px 16px}
+    .modal-scroll{padding:14px 16px 18px}
+    .modal-footer{padding:12px 16px}
+    .chat-box{height:300px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="header-row">
+      <div>
+        <div class="eyebrow">EGEL Plus · Ciencias Computacionales</div>
+        <h1>Práctica por sesiones</h1>
+      </div>
+      <button type="button" class="btn ghost theme-toggle" id="btn-theme-toggle" aria-pressed="false">Modo oscuro</button>
+    </div>
+    <p class="sub">305 reactivos alineados a la Guía EGEL Plus COMPU Dic 2026 (14 subáreas disciplinares + Lenguaje, 3 formatos de innovación, simulacro oficial de 200 reactivos y calculadora científica).</p>
+  </header>
+
+  <!-- ================= INICIO ================= -->
+  <section id="view-inicio">
+    <!-- Reanudar sesión interrumpida -->
+    <div class="card resume-banner hidden" id="card-reanudar">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <strong style="display:block;font-size:15px;color:var(--navy)">Tienes una sesión sin terminar</strong>
+          <span class="muted small" id="reanudar-desc">—</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn primary small" id="btn-reanudar-sesion">Reanudar</button>
+          <button class="btn ghost small" id="btn-descartar-sesion">Descartar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Consulta de temas, biblioteca y flashcards -->
+    <div class="card card-tutor-home">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+        <div>
+          <span class="tag" style="margin-bottom:6px">Repaso y Agente Offline</span>
+          <h2 style="margin:2px 0 6px">Consulta temas, PDFs o repasa con Flashcards</h2>
+          <p class="muted small" style="margin:0;max-width:580px">
+            Busca en las lecciones, practica tarjetas rápidas, explora tus PDFs locales o conversa con Ollama (RAG offline).
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn primary" id="btn-explorar-biblioteca">Ver temas</button>
+          <button class="btn ghost" id="btn-abrir-flashcards">Flashcards</button>
+          <button class="btn ghost" id="btn-abrir-biblioteca-pdf">Biblioteca PDF y Agente IA</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mapa de dominio por área (SRS) -->
+    <div class="card hidden" id="card-dominio-home">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 style="margin:0">Tu dominio por área (Modelo Conjuntivo EGEL)</h2>
+        <button class="btn ghost small" id="btn-practicar-area-debil" style="padding:6px 12px;font-size:12.5px">Reforzar área más débil</button>
+      </div>
+      <div class="dom-meta" id="dominio-meta"></div>
+      <div class="dominio-grid" id="dominio-bars"></div>
+    </div>
+
+    <div class="card">
+      <h2>Elige un modo de práctica</h2>
+      <div class="grid" id="modes"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2 style="margin:0">Tu historial</h2>
+          <p class="muted small" style="margin:4px 0 0" id="hist-resumen">Sin sesiones registradas todavía.</p>
+        </div>
+        <button class="btn ghost" id="btn-historial">Ver historial</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="view-quiz" class="hidden">
+    <div class="card">
+      <div class="topbar">
+        <div class="grow">
+          <div class="track"><div class="fill" id="progress"></div></div>
+        </div>
+        <div class="timer-pill hidden" id="quiz-timer">00:00</div>
+        <button class="btn ghost small" id="btn-calc-top" style="padding:6px 10px;font-size:12.5px" title="Calculadora científica no programable y borrador (tecla C)">Calc <kbd>C</kbd></button>
+        <button class="btn ghost small btn-flag hidden" id="btn-flag-top" style="padding:6px 10px;font-size:12.5px" title="Marcar reactivo para revisar después (tecla F)">⚑ Revisar</button>
+        <button class="btn ghost small hidden" id="btn-map-top" style="padding:6px 10px;font-size:12.5px" title="Abrir mapa de reactivos (tecla M)">Mapa <kbd>M</kbd></button>
+        <button class="btn ghost small" id="btn-tutor-top" style="padding:6px 12px;font-size:12.5px" title="Abrir la explicación de este tema (tecla E)">Explicar <kbd>E</kbd></button>
+        <div class="counter" id="counter">1 / 12</div>
+        <button class="btn ghost small" id="btn-salir" style="padding:7px 12px;font-size:13px">Salir</button>
+      </div>
+
+      <div class="sim-map-drawer hidden" id="sim-map-drawer">
+        <div class="sim-map-head">
+          <span id="sim-map-summary">Mapa de reactivos · 0 respondidos</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn ghost small" id="btn-sim-filter" style="padding:3px 8px;font-size:11.5px">Ver solo pendientes / ⚑</button>
+            <button type="button" class="btn ghost small" id="btn-sim-close-map" style="padding:3px 8px;font-size:11.5px">Ocultar</button>
+          </div>
+        </div>
+        <div class="sim-map-grid" id="sim-map-grid"></div>
+      </div>
+
+      <div id="q-body"></div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="actions quiz-actions">
+        <button class="btn ghost hidden" id="btn-prev">Anterior</button>
+        <button class="btn primary" id="btn-next" disabled>Siguiente</button>
+        <button class="btn danger hidden" id="btn-entregar-sim">Entregar simulacro</button>
+        <span class="muted small kbd-hint" id="quiz-kbd-hint" style="align-self:center">Atajos: <kbd>1</kbd>–<kbd>5</kbd> responder, clic derecho/<kbd>✕</kbd> tachar, <kbd>D</kbd> duda, <kbd>C</kbd> calc, <kbd>E</kbd> explicación, <kbd>Enter</kbd> continuar</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULTADO ================= -->
+  <section id="view-resultado" class="hidden">
+    <div class="card">
+      <h2>Resultado de la sesión</h2>
+      <div class="score-row">
+        <div class="ring" id="ring"><div class="val"><b id="pct">0%</b><span id="aciertos">0 / 0</span></div></div>
+        <div style="flex:1;min-width:220px">
+          <p class="verdict" id="verdict">—</p>
+          <p class="muted small" style="margin:0" id="verdict-sub">—</p>
+          <p class="muted small" style="margin:10px 0 0" id="meta-sesion">—</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="card-ceneval">
+      <h2>Estimación por sección (Regla conjuntiva EGEL Plus)</h2>
+      <div class="ceneval-grid" id="ceneval-grid"></div>
+      <div class="ceneval-verdict" id="ceneval-verdict"></div>
+    </div>
+
+    <div class="card">
+      <h2>Desglose por área</h2>
+      <div class="bars" id="bars"></div>
+    </div>
+
+    <div class="card hidden" id="card-subareas">
+      <h2>Desglose por subáreas oficiales EGEL Plus</h2>
+      <p class="muted small" style="margin:-4px 0 10px">14 subáreas disciplinares + 2 áreas de Lenguaje y Comunicación (Guía Dic 2026).</p>
+      <div class="subarea-grid" id="subareas-bars"></div>
+    </div>
+
+    <div class="card hidden" id="card-errores-sesion">
+      <h2>Revisión de errores y respuestas con duda</h2>
+      <div id="lista-errores-sesion"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary hidden" id="btn-reintentar-errores">Reintentar solo los errores</button>
+      <button class="btn primary" id="btn-repetir">Repetir este modo</button>
+      <button class="btn ghost" id="btn-inicio">Volver al inicio</button>
+      <button class="btn ghost" id="btn-historial-2">Ver historial</button>
+      <button class="btn ghost" id="btn-tutor-resultado">Repasar temas</button>
+    </div>
+    <p class="muted small" id="guardado-nota" style="margin-top:14px"></p>
+  </section>
+
+  <!-- ================= HISTORIAL ================= -->
+  <section id="view-historial" class="hidden">
+    <div class="card">
+      <h2>Progreso</h2>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="card" id="card-debiles">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+        <div>
+          <h2 style="margin:0">Diagnóstico de temas débiles (SRS)</h2>
+          <p class="muted small" style="margin:4px 0 0">Reactivos fallados, con duda o vencidos según repetición espaciada.</p>
+        </div>
+        <button class="btn primary" id="btn-practicar-debiles">Practicar temas débiles</button>
+      </div>
+      <div id="lista-debiles"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+        <h2 style="margin:0">Sesiones guardadas</h2>
+        <div class="actions" style="margin:0">
+          <button class="btn ghost small" id="btn-exportar-json" style="padding:8px 12px;font-size:13px">Exportar respaldo</button>
+          <button class="btn ghost small" id="btn-importar-json" style="padding:8px 12px;font-size:13px">Importar</button>
+          <input type="file" id="inp-importar-json" accept="application/json" class="hidden" />
+          <button class="btn ghost" id="btn-volver">Volver</button>
+          <button class="btn danger" id="btn-borrar">Borrar historial</button>
+        </div>
+      </div>
+      <div class="table-scroll"><div id="tabla-historial"></div></div>
+    </div>
+  </section>
+
+  <footer class="note">
+    Reactivos de práctica y micro-lecciones elaborados a partir de los descriptores oficiales del EGEL Plus COMPU.<br>
+    No son reactivos oficiales ni reproducen el examen. El porcentaje de esta app es una referencia de estudio formativo.
+  </footer>
+</div>
+
+<!-- ================= LECCIONES Y CHAT ================= -->
+<div id="modal-tutor" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tutor-tema-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-pill" id="modal-area-pill">Algoritmia</span>
+        <span class="modal-subtag">Repaso del tema</span>
+      </div>
+      <button type="button" class="modal-close" id="btn-cerrar-tutor" title="Cerrar (Esc)">&times;</button>
+    </div>
+
+    <!-- Lección, chat o biblioteca PDF -->
+    <div class="tutor-tabs">
+      <button type="button" class="tutor-tab active" id="tab-btn-leccion">Lección</button>
+      <button type="button" class="tutor-tab" id="tab-btn-chat">Agente IA (RAG)</button>
+      <button type="button" class="tutor-tab" id="tab-btn-biblioteca">Biblioteca PDF</button>
+    </div>
+
+    <!-- CONTENIDO PESTAÑA 1: LECCIÓN RÁPIDA -->
+    <div id="pane-leccion" style="display:flex;flex-direction:column;flex:1;overflow:hidden">
+      <!-- Buscador integrado de cualquier tema -->
+      <div class="tutor-search-box">
+        <input type="text" id="tutor-search-input" placeholder="Buscar un tema: AVL, 3FN, OSI, Dijkstra..." />
+        <button type="button" id="btn-clear-search" class="search-clear hidden" title="Limpiar búsqueda">&times;</button>
+      </div>
+      <div id="tutor-search-list" class="tutor-search-list hidden"></div>
+
+      <div class="modal-scroll" id="modal-scroll-body">
+        <div class="tutor-heading">
+          <h2 id="tutor-tema-title">Tema</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+            <button type="button" id="btn-volver-pregunta-tema" class="btn ghost small hidden" style="font-size:12px;padding:4px 10px">Volver al reactivo</button>
+            <button type="button" id="btn-buscar-tema-pdf" class="btn ghost small" style="font-size:12px;padding:4px 10px">Buscar este tema en mis PDFs</button>
+          </div>
+        </div>
+
+        <div class="tutor-sections">
+          <!-- Concepto -->
+          <div class="tutor-card concepto">
+            <div class="card-head">
+              <strong>Concepto</strong>
+            </div>
+            <p id="tutor-desc-concepto" class="card-body-text"></p>
+          </div>
+
+          <!-- 2. Regla de oro para el EGEL -->
+          <div class="tutor-card regla">
+            <div class="card-head">
+              <strong>Clave para el examen</strong>
+            </div>
+            <p id="tutor-desc-regla" class="card-body-text"></p>
+          </div>
+
+          <!-- 3. Cómo razonar la pregunta actual -->
+          <div class="tutor-card razonamiento" id="tutor-card-razonamiento">
+            <div class="card-head">
+              <strong>Razonamiento</strong>
+            </div>
+            <p id="tutor-desc-pasos" class="card-body-text"></p>
+          </div>
+
+          <!-- Ejemplo tipo Ceneval si viene del buscador -->
+          <div class="tutor-card ejemplo hidden" id="tutor-card-ejemplo">
+            <div class="card-head">
+              <strong>Ejemplo tipo Ceneval de este tema</strong>
+            </div>
+            <div id="tutor-ejemplo-content" class="card-body-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENIDO PESTAÑA 2: ASISTENTE IA OLLAMA EN VIVO -->
+    <div id="pane-chat" class="hidden" style="display:flex;flex-direction:column;flex:1;padding:16px 22px;overflow:hidden">
+      <!-- Barra de estado de Ollama y GPU -->
+      <div class="ollama-header">
+        <div class="ollama-badge">
+          <span class="dot offline" id="ollama-status-dot"></span>
+          <span id="ollama-status-text">Verificando Ollama...</span>
+        </div>
+        <div class="ollama-controls">
+          <label for="ollama-model-select">Modelo:</label>
+          <select id="ollama-model-select">
+            <option value="qwen3:4b-instruct" selected>qwen3:4b-instruct (Rápido CPU)</option>
+            <option value="qwen3:4b">qwen3:4b (Thinking)</option>
+            <option value="qwen3:8b">qwen3:8b</option>
+            <option value="qwen3.5:35b-a3b">qwen3.5 · 35B-A3B (MoE)</option>
+          </select>
+          <button type="button" class="btn ghost small" id="btn-recheck-ollama" style="padding:3px 8px;font-size:11.5px">Reconectar</button>
+        </div>
+      </div>
+      <label class="rag-toggle">
+        <input type="checkbox" id="chk-usar-rag" checked />
+        <span>Consultar automáticamente guías Markdown y PDFs locales (RAG offline)</span>
+      </label>
+
+      <!-- Ventana de mensajes -->
+      <div class="chat-box">
+        <div class="chat-log" id="chat-messages">
+          <div class="chat-bubble bot">
+            Soy tu agente de estudio offline EGEL Plus COMPU. Puedes preguntar sobre el reactivo actual o sobre cualquier tema de tus guías y PDFs locales.
+          </div>
+        </div>
+
+        <!-- Botones de consulta rápida de 1 clic (dinámicos según contexto) -->
+        <div class="prompt-chips" id="prompt-chips-row">
+          <button type="button" class="chip" id="chip-desde-cero">Explícame desde cero</button>
+          <button type="button" class="chip" id="chip-trampas">Explica las otras opciones</button>
+          <button type="button" class="chip" id="chip-analogia">Dame una analogía</button>
+          <button type="button" class="chip" id="chip-similar">Crea otra pregunta</button>
+          <button type="button" class="chip" id="chip-paso">Muestra los pasos</button>
+          <button type="button" class="chip" id="chip-feynman">Modo Feynman (evaluar mi explicación)</button>
+        </div>
+
+        <!-- Input de mensaje -->
+        <div class="chat-input-row">
+          <input type="text" id="chat-user-input" placeholder="Pregunta cualquier tema EGEL (ej. normalización 3FN, Dijkstra, ISO 27001)..." />
+          <button type="button" id="btn-chat-send">Enviar</button>
+          <button type="button" id="btn-chat-stop" class="btn-stop-chat hidden">Detener</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENIDO PESTAÑA 3: BIBLIOTECA PDF Y BUSCADOR RAG -->
+    <div id="pane-biblioteca" class="hidden" style="display:flex;flex-direction:column;flex:1;padding:16px 22px;overflow:hidden">
+      <div class="bib-toolbar">
+        <input type="text" id="bib-search-input" placeholder="Buscar dentro de todos tus PDFs y guías (ej. Dijkstra, AVL, 3FN, OSI, CAP, ISO 27001)..." />
+        <button type="button" class="btn primary small" id="btn-bib-buscar">Buscar</button>
+        <button type="button" class="btn ghost small" id="btn-bib-reindex" title="Vuelve a escanear conocimientos/ y biblioteca_pdfs/">Reindexar PDFs</button>
+      </div>
+      <div class="modal-scroll" id="bib-scroll-body" style="padding:0 4px 8px 0">
+        <div id="bib-search-results" class="hidden"></div>
+        <div class="bib-section-title" id="bib-docs-heading">Documentos locales indexados</div>
+        <div id="bib-docs-list" class="bib-list">
+          <div class="muted small">Cargando biblioteca local...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer" id="modal-footer">
+      <button type="button" class="btn ghost" id="btn-tutor-resolver">Aprender y ver respuesta correcta</button>
+      <button type="button" class="btn primary" id="btn-tutor-entendido">Volver a responder</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FLASHCARDS RÁPIDAS (100% OFFLINE) ================= -->
+<div id="modal-flashcards" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="flash-heading">
+  <div class="modal-card" style="max-width:640px">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-pill" id="flash-area-pill">Todas las áreas</span>
+        <span class="modal-subtag" id="flash-counter">1 / 1</span>
+      </div>
+      <button type="button" class="modal-close" id="btn-cerrar-flashcards" title="Cerrar (Esc)">&times;</button>
+    </div>
+    <div style="padding:16px 22px;display:flex;flex-direction:column;gap:12px;overflow-y:auto">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <strong id="flash-heading" style="color:var(--navy);font-size:15px">Repaso activo con Flashcards</strong>
+        <select id="flash-area-filter" style="font:inherit;font-size:12.5px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)">
+          <option value="todas">Todas las áreas</option>
+          <option value="algoritmia">Algoritmia</option>
+          <option value="base">Software de base</option>
+          <option value="aplicacion">Software de aplicación</option>
+          <option value="inteligente">Cómputo inteligente</option>
+          <option value="lenguaje">Lenguaje y comunicación</option>
+        </select>
+      </div>
+      <div class="flash-stage" id="flash-stage" tabindex="0">
+        <div class="flash-label" id="flash-side-label">Frente · Intenta recordar el concepto y la regla clave</div>
+        <h3 class="flash-title" id="flash-title">—</h3>
+        <div id="flash-back" class="hidden">
+          <p class="flash-body" id="flash-concepto"></p>
+          <div class="flash-rule" id="flash-regla"></div>
+        </div>
+        <p class="muted small" id="flash-tap-hint" style="margin:10px 0 0">Haz clic aquí o presiona Espacio para voltear</p>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn ghost small" id="btn-flash-voltear">Voltear tarjeta</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn danger small" id="btn-flash-repasar">Repasar pronto</button>
+          <button type="button" class="btn primary small" id="btn-flash-domino">Lo domino</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CALCULADORA CIENTÍFICA Y BORRADOR ================= -->
+<div id="modal-calc" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="calc-heading">
+  <div class="modal-card" style="max-width:500px">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-pill">Herramienta permitida EGEL</span>
+        <span class="modal-subtag" id="calc-heading">Calculadora científica y borrador</span>
+      </div>
+      <button type="button" class="modal-close" id="btn-cerrar-calc" title="Cerrar (Esc)">&times;</button>
+    </div>
+    <div style="padding:16px 20px;overflow-y:auto">
+      <div class="calc-tabs">
+        <button type="button" class="calc-tab active" id="calc-tab-sci">Científica</button>
+        <button type="button" class="calc-tab" id="calc-tab-bases">Bases y CIDR</button>
+        <button type="button" class="calc-tab" id="calc-tab-pad">Borrador</button>
+      </div>
+
+      <div id="calc-pane-sci">
+        <input type="text" id="calc-expr" class="calc-display" placeholder="Ej. nCr(5,2) o log2(1024) o fact(5)-48" autocomplete="off" />
+        <div class="calc-res" id="calc-result">= 0</div>
+        <div class="calc-grid" id="calc-keys">
+          <button type="button" class="calc-btn op" data-ins="log2(">log₂</button>
+          <button type="button" class="calc-btn op" data-ins="log10(">log₁₀</button>
+          <button type="button" class="calc-btn op" data-ins="sqrt(">√</button>
+          <button type="button" class="calc-btn op" data-ins="fact(">n!</button>
+          <button type="button" class="calc-btn op" data-act="clear">AC</button>
+
+          <button type="button" class="calc-btn op" data-ins="nCr(">nCr</button>
+          <button type="button" class="calc-btn op" data-ins="nPr(">nPr</button>
+          <button type="button" class="calc-btn op" data-ins="^">xʸ</button>
+          <button type="button" class="calc-btn op" data-ins="(">(</button>
+          <button type="button" class="calc-btn op" data-ins=")">)</button>
+
+          <button type="button" class="calc-btn" data-ins="7">7</button>
+          <button type="button" class="calc-btn" data-ins="8">8</button>
+          <button type="button" class="calc-btn" data-ins="9">9</button>
+          <button type="button" class="calc-btn op" data-ins="/">÷</button>
+          <button type="button" class="calc-btn op" data-act="back">⌫</button>
+
+          <button type="button" class="calc-btn" data-ins="4">4</button>
+          <button type="button" class="calc-btn" data-ins="5">5</button>
+          <button type="button" class="calc-btn" data-ins="6">6</button>
+          <button type="button" class="calc-btn op" data-ins="*">×</button>
+          <button type="button" class="calc-btn op" data-ins=",">,</button>
+
+          <button type="button" class="calc-btn" data-ins="1">1</button>
+          <button type="button" class="calc-btn" data-ins="2">2</button>
+          <button type="button" class="calc-btn" data-ins="3">3</button>
+          <button type="button" class="calc-btn op" data-ins="-">−</button>
+          <button type="button" class="calc-btn op" data-ins="2^">2ⁿ</button>
+
+          <button type="button" class="calc-btn" data-ins="0">0</button>
+          <button type="button" class="calc-btn" data-ins=".">.</button>
+          <button type="button" class="calc-btn op" data-ins="pi">π</button>
+          <button type="button" class="calc-btn op" data-ins="+">+</button>
+          <button type="button" class="calc-btn eq" data-act="eval">=</button>
+        </div>
+        <p class="muted small" style="margin:10px 0 0">Funciones: <code>log2(x)</code>, <code>log10(x)</code>, <code>ln(x)</code>, <code>sqrt(x)</code>, <code>fact(n)</code>, <code>nCr(n,r)</code>, <code>nPr(n,r)</code>.</p>
+      </div>
+
+      <div id="calc-pane-bases" class="hidden">
+        <div class="calc-conv-grid">
+          <div class="calc-conv-row"><label for="conv-dec">Decimal</label><input id="conv-dec" type="text" placeholder="Ej. 255" /></div>
+          <div class="calc-conv-row"><label for="conv-bin">Binario</label><input id="conv-bin" type="text" placeholder="Ej. 11111111" /></div>
+          <div class="calc-conv-row"><label for="conv-hex">Hexadecimal</label><input id="conv-hex" type="text" placeholder="Ej. FF" /></div>
+          <div class="calc-conv-row"><label for="conv-oct">Octal</label><input id="conv-oct" type="text" placeholder="Ej. 377" /></div>
+          <hr style="border:none;border-top:1px solid var(--line);margin:6px 0" />
+          <div class="calc-conv-row"><label for="conv-cidr">Prefijo /CIDR</label><input id="conv-cidr" type="number" min="1" max="32" value="26" /></div>
+          <div class="muted small" id="conv-cidr-out" style="font-family:ui-monospace,monospace;padding:8px 10px;border-radius:8px;background:var(--bg)">/26 → Máscara 255.255.255.192 · 6 bits host · 64 IPs · 62 hosts útiles</div>
+        </div>
+      </div>
+
+      <div id="calc-pane-pad" class="hidden">
+        <textarea id="calc-scratchpad" class="scratchpad" placeholder="Anota aquí trazas de Dijkstra, árboles AVL, tablas de verdad, planificación SJF o cálculos de 3FN..."></textarea>
+        <div style="display:flex;justify-content:flex-end;margin-top:8px">
+          <button type="button" class="btn ghost small" id="btn-clear-pad">Limpiar borrador</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="preguntas.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var LS_KEY = "egel_practica_v1";
+  var ACTIVE_KEY = "egel_sesion_activa_v1";
+  var MODOS = {
+    algoritmia:  { titulo:"Algoritmia",              desc:"Práctica del área" },
+    algoritmia15:{ titulo:"Algoritmia · repaso corto", desc:"15 reactivos al azar" },
+    base:        { titulo:"Software de base",        desc:"Arquitectura, SO, compiladores y redes" },
+    aplicacion:  { titulo:"Software de aplicación",  desc:"IS, lenguajes, bases de datos y seguridad" },
+    inteligente: { titulo:"Cómputo inteligente",     desc:"IA, minería de datos y distribuido" },
+    lenguaje:    { titulo:"Lenguaje y comunicación", desc:"Comprensión lectora y redacción indirecta" },
+    rapido:      { titulo:"Sesión rápida",           desc:"20 reactivos mezclados de todas las áreas" },
+    completo:    { titulo:"Banco completo",          desc:"Los 305 reactivos disponibles (Guía Dic 2026)" },
+    repaso_srs:  { titulo:"Repaso inteligente (SRS)", desc:"Prioriza trampas, errores, dudas y temas vencidos" },
+    simulacro:   { titulo:"Simulacro EGEL (50)",     desc:"50 reactivos ponderados · mapa, bandera y cuenta regresiva" },
+    simulacro200:{ titulo:"Simulacro Oficial (200)", desc:"140 Disciplinar (14 subáreas) + 60 Lenguaje · 9h en 2 bloques" }
+  };
+
+  // ---------- almacenamiento ----------
+  var MEM = { v:1, sesiones:[], cache_ia:{}, progreso:{} };
+  var PERSIST = (function(){
+    try{
+      localStorage.setItem("__egel_probe","1");
+      localStorage.removeItem("__egel_probe");
+      return true;
+    }catch(e){ return false; }
+  })();
+
+  function loadStore(){
+    if(!PERSIST) return MEM;
+    try{
+      var raw = localStorage.getItem(LS_KEY);
+      if(!raw) return { v:1, sesiones:[], cache_ia:{}, progreso:{} };
+      var d = JSON.parse(raw);
+      if(!d || !Array.isArray(d.sesiones)) return { v:1, sesiones:[], cache_ia:{}, progreso:{} };
+      if(!d.cache_ia) d.cache_ia = {};
+      if(!d.progreso) d.progreso = {};
+      return d;
+    }catch(e){ return { v:1, sesiones:[], cache_ia:{}, progreso:{} }; }
+  }
+  function saveStore(s){
+    if(!PERSIST){ MEM = s; return true; }
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(s)); return true; }
+    catch(e){
+      PERSIST = false; MEM = s;
+      toast("El almacenamiento local está restringido en este navegador.");
+      return true;
+    }
+  }
+
+  // ---------- utilidades ----------
+  function $(id){ return document.getElementById(id); }
+  var THEME_KEY = "egel_theme";
+  function applyTheme(dark, persist){
+    var enabled = !!dark;
+    if(document.documentElement && document.documentElement.setAttribute){
+      document.documentElement.setAttribute("data-theme", enabled ? "dark" : "light");
+    }
+    var toggle = $("btn-theme-toggle");
+    if(toggle){
+      toggle.textContent = enabled ? "Modo claro" : "Modo oscuro";
+      if(toggle.setAttribute) toggle.setAttribute("aria-pressed", String(enabled));
+    }
+    if(persist){
+      try{ localStorage.setItem(THEME_KEY, enabled ? "dark" : "light"); }catch(e){}
+    }
+  }
+  var savedTheme = "light";
+  try{ savedTheme = localStorage.getItem(THEME_KEY) || "light"; }catch(e){}
+  applyTheme(savedTheme === "dark", false);
+  function shuffle(a){
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
+  function clamp(n,min,max){ return Math.max(min, Math.min(max,n)); }
+  function fmtFecha(iso){
+    var d = new Date(iso);
+    if(isNaN(d)) return "—";
+    try{
+      return d.toLocaleString("es-MX",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+    }catch(e){ return d.toISOString().slice(0,16).replace("T"," "); }
+  }
+  function fmtDur(seg){
+    seg = Math.max(0, Math.round(seg));
+    var h = Math.floor(seg/3600), m = Math.floor((seg%3600)/60), s = seg%60;
+    if(h > 0) return h + ":" + (m<10?"0":"") + m + ":" + (s<10?"0":"") + s;
+    return m + ":" + (s<10?"0":"") + s;
+  }
+  function toastMsg(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastMsg._h);
+    toastMsg._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+  window.toast = toastMsg;
+  function toast(m){ toastMsg(m); }
+
+  function show(view){
+    ["inicio","quiz","resultado","historial"].forEach(function(v){
+      $("view-"+v).classList.toggle("hidden", v!==view);
+    });
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  // ---------- estado ----------
+  var st = { modo:null, pool:[], idx:0, respuestas:[], inicio:0, bloqueado:false, dudo:false, simulacro:false, limiteSeg:0, simDrafts:{}, simFlags:{}, simSoloPendientes:false, timerHandle:null, tiempoPreguntaInicio:0 };
+  var currentTutorItem = null;
+  var ollamaOnline = false;
+  var LEITNER_DIAS = [0, 1, 3, 7, 14];
+
+  function detenerTimer(){
+    if(st.timerHandle){ clearInterval(st.timerHandle); st.timerHandle = null; }
+  }
+  function actualizarTimerUI(){
+    var el = $("quiz-timer");
+    if(!el) return;
+    var seg = Math.floor((Date.now() - st.inicio) / 1000);
+    if(st.simulacro && st.limiteSeg > 0){
+      var restante = Math.max(0, st.limiteSeg - seg);
+      var contestados = Object.keys(st.simDrafts || {}).length;
+      var prom = seg / Math.max(1, contestados || (st.idx + 1));
+      el.textContent = "Resta " + fmtDur(restante) + " (" + Math.round(prom) + "s/r)";
+      el.classList.toggle("warn", restante < 900 || prom > 135);
+      if(restante === 0 && !st.tiempoAgotado){
+        st.tiempoAgotado = true;
+        toast("Se agotó el tiempo oficial del simulacro. Entregando respuestas...");
+        entregarSimulacro(true);
+      }
+    } else if(st.simulacro){
+      var prom2 = seg / Math.max(1, st.idx + 1);
+      el.textContent = fmtDur(seg) + " (" + Math.round(prom2) + "s/r)";
+      el.classList.toggle("warn", prom2 > 135);
+    } else {
+      el.textContent = fmtDur(seg);
+    }
+  }
+  function obtenerTextoCorrecto(q){
+    var tipo = q.tipo || "single";
+    if(tipo === "choice2"){
+      return (q.correctas || []).map(function(idx){ return q.opts[idx]; }).join(" y ");
+    }
+    if(tipo === "order"){
+      return (q.orden_correcto || []).map(function(idx, pos){ return (pos+1) + ") " + q.opts[idx]; }).join(" → ");
+    }
+    if(tipo === "inline_choice"){
+      return (q.huecos || []).map(function(h, hi){ return "[" + (hi+1) + ": " + h.opts[h.a] + "]"; }).join(" · ");
+    }
+    return q.opts[q.a];
+  }
+  function mezclarConGrupos(lista){
+    var bloques = [];
+    var vistos = {};
+    lista.forEach(function(q){
+      if(q.grupo_id){
+        if(!vistos[q.grupo_id]){
+          vistos[q.grupo_id] = [];
+          bloques.push(vistos[q.grupo_id]);
+        }
+        vistos[q.grupo_id].push(q);
+      } else {
+        bloques.push([q]);
+      }
+    });
+    shuffle(bloques);
+    var res = [];
+    bloques.forEach(function(b){ b.forEach(function(q){ res.push(q); }); });
+    return res;
+  }
+  function tomarConGrupos(lista, limite){
+    // Selecciona hasta `limite` reactivos intentando no cortar multirreactivos a la mitad
+    var bloques = [];
+    var vistos = {};
+    lista.forEach(function(q){
+      if(q.grupo_id){
+        if(!vistos[q.grupo_id]){
+          vistos[q.grupo_id] = [];
+          bloques.push(vistos[q.grupo_id]);
+        }
+        vistos[q.grupo_id].push(q);
+      } else {
+        bloques.push([q]);
+      }
+    });
+    shuffle(bloques);
+    var res = [];
+    for(var i=0;i<bloques.length && res.length<limite;i++){
+      if(res.length + bloques[i].length <= limite){
+        bloques[i].forEach(function(q){ res.push(q); });
+      }
+    }
+    if(res.length < limite){
+      var ids = {};
+      res.forEach(function(q){ ids[q.id] = true; });
+      for(var j=0;j<lista.length && res.length<limite;j++){
+        if(!ids[lista[j].id]){ res.push(lista[j]); ids[lista[j].id] = true; }
+      }
+    }
+    return res;
+  }
+  function construirPoolSRS(limite){
+    var store = loadStore();
+    var prog = store.progreso || {};
+    var ahora = Date.now();
+    var puntuados = BANCO.map(function(q){
+      var p = prog[q.id];
+      var prioridad = 0;
+      if(!p){
+        prioridad = 40; // Nunca visto
+      } else {
+        if(p.trampas > 0) prioridad += 140 + p.trampas * 20; // Ilusión de competencia (seguro y falló)
+        if(p.fallos > 0 && p.caja <= 1) prioridad += 100 + p.fallos * 15;
+        if(p.ultimaDuda) prioridad += 60;
+        if(p.proximoRepaso && p.proximoRepaso <= ahora) prioridad += 80;
+        prioridad -= (p.caja || 1) * 10;
+      }
+      return { q:q, prioridad: prioridad + Math.random() * 5 };
+    });
+    puntuados.sort(function(a,b){ return b.prioridad - a.prioridad; });
+    return puntuados.slice(0, limite).map(function(x){ return x.q; });
+  }
+  function construirPoolSimulacro(){
+    // 50 reactivos con la proporción real del EGEL Plus COMPU (200 -> /4):
+    // algoritmia: 10, base: 8, aplicacion: 10, inteligente: 7, lenguaje: 15
+    var cuotas = { algoritmia:10, base:8, aplicacion:10, inteligente:7, lenguaje:15 };
+    var disc = [];
+    ["algoritmia","base","aplicacion","inteligente"].forEach(function(area){
+      var delArea = BANCO.filter(function(q){ return q.area === area; });
+      disc = disc.concat(tomarConGrupos(delArea, cuotas[area]));
+    });
+    var len = tomarConGrupos(BANCO.filter(function(q){ return q.area === "lenguaje"; }), cuotas.lenguaje);
+    return mezclarConGrupos(disc).concat(mezclarConGrupos(len));
+  }
+  function construirPoolSimulacroOficial(){
+    // Examen oficial EGEL Plus COMPU: 140 Disciplinar (10 x 14 subáreas) + 60 Lenguaje (30 lectora + 30 redacción) = 200
+    var subareasDisc = [
+      "1.1 Análisis y diseño de algoritmos", "1.2 Estructuras de datos",
+      "1.3 Matemáticas discretas", "1.4 Lógica computacional",
+      "2.1 Arquitectura y sistemas operativos", "2.2 Compiladores", "2.3 Redes de computadoras",
+      "3.1 Ingeniería de software", "3.2 Lenguajes de programación", "3.3 Bases de datos", "3.4 Seguridad informática",
+      "4.1 Inteligencia artificial", "4.2 Minería de datos", "4.3 Cómputo distribuido"
+    ];
+    var disc = [];
+    var usados = {};
+    subareasDisc.forEach(function(sa){
+      var cand = BANCO.filter(function(q){ return q.subarea === sa && !usados[q.id]; });
+      var tomados = tomarConGrupos(cand, 10);
+      tomados.forEach(function(q){ usados[q.id] = true; disc.push(q); });
+    });
+    var lect = tomarConGrupos(BANCO.filter(function(q){ return q.subarea === "5.1 Comprensión lectora"; }), 30);
+    var red  = tomarConGrupos(BANCO.filter(function(q){ return q.subarea === "5.2 Redacción indirecta"; }), 30);
+    // Dos bloques reales: Bloque 1 Disciplinar (1-140) seguido de Bloque 2 Lenguaje y Comunicación (141-200)
+    return mezclarConGrupos(disc).concat(mezclarConGrupos(lect.concat(red)));
+  }
+  function registrarProgresoSRS(q, ok, fromTutor, dudo, origSeleccionIdx){
+    var store = loadStore();
+    var prog = store.progreso || {};
+    var prev = prog[q.id] || { intentos:0, aciertos:0, fallos:0, trampas:0, caja:1, proximoRepaso:0, ultimaDuda:false };
+    prev.intentos++;
+    var esTrampa = (!ok && !fromTutor && !dudo);
+    if(ok && !fromTutor){
+      prev.aciertos++;
+      if(dudo){
+        prev.caja = 1;
+        prev.ultimaDuda = true;
+      } else {
+        prev.caja = Math.min(4, (prev.caja || 1) + 1);
+        prev.ultimaDuda = false;
+        if(prev.caja >= 3) prev.trampas = 0;
+      }
+    } else {
+      prev.fallos++;
+      if(esTrampa) prev.trampas = (prev.trampas || 0) + 1;
+      prev.caja = 1;
+      prev.ultimaDuda = false;
+    }
+    var dias = LEITNER_DIAS[prev.caja] || 1;
+    prev.proximoRepaso = Date.now() + dias * 86400000;
+    prev.ultimoIntento = new Date().toISOString();
+    prog[q.id] = prev;
+    store.progreso = prog;
+    saveStore(store);
+
+    if(!ok || fromTutor || dudo){
+      if(typeof fetch === "function"){
+        fetch("/api/bitacora", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({
+            sesion_id: st.sesionTempId || null,
+            reactivo_id: q.id,
+            seleccion: typeof origSeleccionIdx === "number" ? origSeleccionIdx : -1,
+            correcta: typeof q.a === "number" ? q.a : -1,
+            notas_estudio: fromTutor ? "resuelto_con_guia" : (esTrampa ? "trampa_confianza" : (dudo ? "acierto_con_duda" : "error"))
+          })
+        }).catch(function(){});
+      }
+    }
+  }
+
+  function guardarSesionActiva(){
+    if(!PERSIST || !st.modo || !st.pool || !st.pool.length) return;
+    try{
+      var snap = {
+        modo: st.modo,
+        modoLabel: st.modoLabel || "",
+        simulacro: !!st.simulacro,
+        limiteSeg: st.limiteSeg || 0,
+        idx: (!st.simulacro && st.bloqueado) ? Math.min(st.idx + 1, st.pool.length - 1) : st.idx,
+        respuestas: st.respuestas,
+        simDrafts: st.simDrafts || {},
+        simFlags: st.simFlags || {},
+        transcurridoMs: Date.now() - st.inicio,
+        sesionTempId: st.sesionTempId,
+        ids: st.pool.map(function(it){ return it.q.id; }),
+        fecha: new Date().toISOString()
+      };
+      var avance = st.simulacro ? Object.keys(st.simDrafts || {}).length : st.respuestas.length;
+      if(st.simulacro || avance < st.pool.length){
+        localStorage.setItem(ACTIVE_KEY, JSON.stringify(snap));
+      }
+    }catch(e){}
+  }
+  function limpiarSesionActiva(){
+    if(!PERSIST) return;
+    try{ localStorage.removeItem(ACTIVE_KEY); }catch(e){}
+    if($("card-reanudar")) $("card-reanudar").classList.add("hidden");
+  }
+  function verificarSesionPendiente(){
+    var card = $("card-reanudar");
+    if(!card || !PERSIST) return;
+    try{
+      var raw = localStorage.getItem(ACTIVE_KEY);
+      if(!raw){ card.classList.add("hidden"); return; }
+      var snap = JSON.parse(raw);
+      if(!snap || !Array.isArray(snap.ids) || !snap.ids.length || (!snap.simulacro && snap.respuestas && snap.respuestas.length >= snap.ids.length)){
+        card.classList.add("hidden");
+        return;
+      }
+      var tit = snap.modoLabel || (MODOS[snap.modo] && MODOS[snap.modo].titulo) || snap.modo;
+      var avance = snap.simulacro ? Object.keys(snap.simDrafts || {}).length : (snap.respuestas ? snap.respuestas.length : 0);
+      if($("reanudar-desc")){
+        $("reanudar-desc").textContent = tit + " · avance " + avance + " / " + snap.ids.length + " reactivos (" + fmtFecha(snap.fecha) + ")";
+      }
+      card.classList.remove("hidden");
+    }catch(e){ card.classList.add("hidden"); }
+  }
+  function configurarControlesModo(esSimulacro){
+    if($("btn-tutor-top")) $("btn-tutor-top").classList.toggle("hidden", esSimulacro);
+    if($("btn-flag-top")) $("btn-flag-top").classList.toggle("hidden", !esSimulacro);
+    if($("btn-map-top")) $("btn-map-top").classList.toggle("hidden", !esSimulacro);
+    if($("btn-prev")) $("btn-prev").classList.toggle("hidden", !esSimulacro);
+    if($("btn-entregar-sim")) $("btn-entregar-sim").classList.toggle("hidden", !esSimulacro);
+    if($("sim-map-drawer")) $("sim-map-drawer").classList.add("hidden");
+    if($("quiz-kbd-hint")) $("quiz-kbd-hint").textContent = esSimulacro
+      ? "Simulacro: 1–5 responder, ←/→ navegar, F revisar, M mapa, C calculadora, clic derecho/✕ tachar"
+      : "Atajos: 1–5 responder, clic derecho/✕ tachar, D duda, C calc, E explicación, Enter continuar";
+  }
+  function reanudarSesionActiva(){
+    if(!PERSIST) return;
+    try{
+      var raw = localStorage.getItem(ACTIVE_KEY);
+      if(!raw) return;
+      var snap = JSON.parse(raw);
+      var mapa = {};
+      BANCO.forEach(function(q){ mapa[q.id] = q; });
+      var lista = snap.ids.map(function(id){ return mapa[id]; }).filter(Boolean);
+      if(!lista.length){ limpiarSesionActiva(); return; }
+      var pool = mapearPool(lista);
+      detenerTimer();
+      var esSimulacro = !!snap.simulacro;
+      st = {
+        modo: snap.modo, modoLabel: snap.modoLabel || "", pool: pool,
+        idx: clamp(snap.idx || 0, 0, pool.length - 1),
+        respuestas: Array.isArray(snap.respuestas) ? snap.respuestas : [],
+        simDrafts: (snap.simDrafts && typeof snap.simDrafts === "object") ? snap.simDrafts : {},
+        simFlags: (snap.simFlags && typeof snap.simFlags === "object") ? snap.simFlags : {},
+        simSoloPendientes: false,
+        limiteSeg: snap.limiteSeg || (snap.modo === "simulacro200" ? 32400 : (esSimulacro ? 8100 : 0)),
+        tiempoAgotado: false,
+        inicio: Date.now() - (snap.transcurridoMs || 0),
+        bloqueado: false, dudo: false, simulacro: esSimulacro,
+        timerHandle: null, tiempoPreguntaInicio: Date.now(),
+        sesionTempId: snap.sesionTempId || ("s" + Date.now()),
+        ultimaSeleccionTxt: ""
+      };
+      $("btn-next").disabled = !esSimulacro;
+      configurarControlesModo(esSimulacro);
+      var timerEl = $("quiz-timer");
+      if(timerEl){
+        timerEl.classList.remove("hidden");
+        timerEl.classList.remove("warn");
+        actualizarTimerUI();
+        if(typeof setInterval === "function") st.timerHandle = setInterval(actualizarTimerUI, 1000);
+      }
+      show("quiz");
+      pintarPregunta();
+    }catch(e){ limpiarSesionActiva(); }
+  }
+
+  var areaMasDebilKey = "algoritmia";
+  function pintarDominioHome(){
+    var card = $("card-dominio-home");
+    if(!card) return;
+    var store = loadStore();
+    var prog = store.progreso || {};
+    var vistos = Object.keys(prog).length;
+    if(!vistos){ card.classList.add("hidden"); return; }
+    var ahora = Date.now();
+    var dominados = 0, vencidos = 0, trampas = 0;
+    Object.keys(prog).forEach(function(id){
+      var p = prog[id];
+      if((p.caja || 1) >= 3) dominados++;
+      if(p.proximoRepaso && p.proximoRepaso <= ahora) vencidos++;
+      if(p.trampas > 0) trampas++;
+    });
+    if($("dominio-meta")){
+      $("dominio-meta").innerHTML =
+        '<span><strong>' + vistos + '/' + BANCO.length + '</strong> vistos</span>' +
+        '<span><strong>' + dominados + '</strong> dominados (cajas 3–4)</span>' +
+        '<span><strong>' + vencidos + '</strong> vencidos hoy</span>' +
+        (trampas ? '<span style="color:var(--bad)"><strong>' + trampas + '</strong> trampas de confianza</span>' : '');
+    }
+    var areaKeys = ["algoritmia","base","aplicacion","inteligente","lenguaje"];
+    var barsHtml = "";
+    var peorPct = 101;
+    areaKeys.forEach(function(ak){
+      var delArea = BANCO.filter(function(q){ return q.area === ak; });
+      var dom = 0, ac = 0, tot = 0;
+      delArea.forEach(function(q){
+        var p = prog[q.id];
+        if(p){
+          tot += p.intentos || 0;
+          ac += p.aciertos || 0;
+          if((p.caja || 1) >= 2 && !p.ultimaDuda && !p.trampas) dom++;
+        }
+      });
+      var pctDom = tot ? Math.round((ac / tot) * 100) : 0;
+      if(pctDom < peorPct){ peorPct = pctDom; areaMasDebilKey = ak; }
+      var cls = pctDom < 50 ? " low" : (pctDom < 70 ? " mid" : "");
+      var nom = (AREAS[ak] && AREAS[ak].corto) || ak;
+      barsHtml += '<div class="bar-row">' +
+        '<span>' + escapeHtml(nom) + '</span>' +
+        '<div class="bar-track"><div class="bar-fill' + cls + '" style="width:' + pctDom + '%"></div></div>' +
+        '<span class="bar-num">' + pctDom + '% · ' + dom + '/' + delArea.length + '</span>' +
+      '</div>';
+    });
+    if($("dominio-bars")) $("dominio-bars").innerHTML = barsHtml;
+    var btnDeb = $("btn-practicar-area-debil");
+    if(btnDeb){
+      var nomDeb = (AREAS[areaMasDebilKey] && AREAS[areaMasDebilKey].corto) || areaMasDebilKey;
+      btnDeb.textContent = "Reforzar " + nomDeb;
+    }
+    card.classList.remove("hidden");
+  }
+
+  // ---------- inicio ----------
+  function contarPorArea(area){
+    return BANCO.filter(function(q){ return q.area===area; }).length;
+  }
+
+  function pintarModos(){
+    var cont = $("modes");
+    cont.innerHTML = "";
+    Object.keys(MODOS).forEach(function(key){
+      var n;
+      if(key==="rapido") n = Math.min(20, BANCO.length);
+      else if(key==="completo") n = BANCO.length;
+      else if(key==="algoritmia15") n = Math.min(15, contarPorArea("algoritmia"));
+      else if(key==="repaso_srs") n = Math.min(20, BANCO.length);
+      else if(key==="simulacro") n = Math.min(50, BANCO.length);
+      else if(key==="simulacro200") n = Math.min(200, BANCO.length);
+      else n = contarPorArea(key);
+
+      var b = document.createElement("button");
+      b.className = "mode";
+      b.type = "button";
+      b.innerHTML = '<span class="n">' + n + '</span><strong>' + MODOS[key].titulo + '</strong><span>' + MODOS[key].desc + '</span>';
+      b.addEventListener("click", function(){ iniciar(key); });
+      cont.appendChild(b);
+    });
+  }
+
+  function actualizarResumenHistorial(){
+    var store = loadStore();
+    var el = $("hist-resumen");
+    if(!store.sesiones.length){ el.textContent = "Sin sesiones registradas todavía."; return; }
+    var prom = Math.round(store.sesiones.reduce(function(a,s){ return a+s.pct; },0)/store.sesiones.length);
+    el.textContent = store.sesiones.length + " sesión(es) · promedio " + prom + "% · última " +
+      fmtFecha(store.sesiones[0].fecha);
+  }
+
+  // ---------- sesión de práctica ----------
+  function mapearPool(lista){
+    return lista.map(function(q){
+      var tipo = q.tipo || "single";
+      if(tipo === "inline_choice"){
+        var huecosMap = (q.huecos || []).map(function(h){
+          var hIdxs = h.opts.map(function(_, idx){ return idx; });
+          var hOrd = shuffle(hIdxs);
+          return { opts:h.opts, orden:hOrd, correcta:hOrd.indexOf(h.a), origCorrecta:h.a };
+        });
+        return { q:q, tipo:"inline_choice", orden:[0], correcta:-1, huecos:huecosMap };
+      }
+      var idxs = q.opts.map(function(_, idx){ return idx; });
+      var orden = shuffle(idxs);
+      if(tipo === "choice2"){
+        var correctasMapeadas = (q.correctas || []).map(function(c){ return orden.indexOf(c); }).sort();
+        return { q:q, tipo:tipo, orden:orden, correcta:-1, correctas:correctasMapeadas };
+      }
+      if(tipo === "order"){
+        var ordenObjetivo = (q.orden_correcto || []).map(function(c){ return orden.indexOf(c); });
+        return { q:q, tipo:tipo, orden:orden, correcta:-1, ordenObjetivo:ordenObjetivo };
+      }
+      return { q:q, tipo:"single", orden:orden, correcta:orden.indexOf(q.a) };
+    });
+  }
+
+  function construirPool(modo){
+    var lista;
+    if(modo==="completo") lista = mezclarConGrupos(BANCO.slice());
+    else if(modo==="rapido") lista = tomarConGrupos(BANCO.slice(), 20);
+    else if(modo==="algoritmia15") lista = tomarConGrupos(BANCO.filter(function(q){ return q.area==="algoritmia"; }), 15);
+    else if(modo==="repaso_srs") lista = construirPoolSRS(20);
+    else if(modo==="simulacro") lista = construirPoolSimulacro();
+    else if(modo==="simulacro200") lista = construirPoolSimulacroOficial();
+    else lista = mezclarConGrupos(BANCO.filter(function(q){ return q.area===modo; }));
+    return mapearPool(lista);
+  }
+
+  function iniciarConPool(modo, pool, modoLabel){
+    if(!pool.length){ toast("Este modo no tiene reactivos cargados."); return; }
+    detenerTimer();
+    var esSimulacro = (modo === "simulacro" || modo === "simulacro200");
+    var limiteSeg = modo === "simulacro200" ? 32400 : (modo === "simulacro" ? 8100 : 0);
+    st = {
+      modo:modo, modoLabel:modoLabel || "", pool:pool, idx:0, respuestas:[], inicio:Date.now(),
+      bloqueado:false, dudo:false, simulacro:esSimulacro,
+      limiteSeg:limiteSeg, simDrafts:{}, simFlags:{}, simSoloPendientes:false, tiempoAgotado:false,
+      timerHandle:null, tiempoPreguntaInicio:Date.now(), sesionTempId:"s"+Date.now(),
+      ultimaSeleccionTxt:""
+    };
+    $("btn-next").disabled = !esSimulacro;
+    configurarControlesModo(esSimulacro);
+    var timerEl = $("quiz-timer");
+    if(timerEl){
+      timerEl.classList.remove("hidden");
+      timerEl.classList.remove("warn");
+      actualizarTimerUI();
+      if(typeof setInterval === "function"){
+        st.timerHandle = setInterval(actualizarTimerUI, 1000);
+      }
+    }
+    show("quiz");
+    pintarPregunta();
+    guardarSesionActiva();
+  }
+
+  function iniciar(modo){
+    iniciarConPool(modo, construirPool(modo), "");
+  }
+
+  function actualizarEstadoBanderaUI(){
+    var bf = $("btn-flag-top");
+    if(!bf || !st.simulacro) return;
+    var item = st.pool[st.idx];
+    var marcado = !!(item && st.simFlags && st.simFlags[item.q.id]);
+    bf.classList.toggle("active", marcado);
+    bf.textContent = marcado ? "⚑ Marcado" : "⚑ Revisar";
+  }
+
+  function pintarMapaSimulacro(){
+    var grid = $("sim-map-grid");
+    var sum = $("sim-map-summary");
+    if(!grid || !st.simulacro) return;
+    var total = st.pool.length;
+    var respCount = Object.keys(st.simDrafts || {}).length;
+    var flagCount = Object.keys(st.simFlags || {}).filter(function(k){ return !!st.simFlags[k]; }).length;
+    if(sum){
+      sum.textContent = "Respondidos: " + respCount + "/" + total + " · Marcados (⚑): " + flagCount + " · Pendientes: " + (total - respCount);
+    }
+    var btnFilt = $("btn-sim-filter");
+    if(btnFilt){
+      btnFilt.textContent = st.simSoloPendientes ? "Ver todos (" + total + ")" : "Ver solo pendientes / ⚑";
+    }
+    grid.innerHTML = "";
+    for(var i=0;i<total;i++){
+      (function(idx){
+        var qid = st.pool[idx].q.id;
+        var hasAns = !!(st.simDrafts && st.simDrafts[qid]);
+        var isFlag = !!(st.simFlags && st.simFlags[qid]);
+        if(st.simSoloPendientes && hasAns && !isFlag && idx !== st.idx) return;
+        var cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "sim-cell" + (hasAns ? " answered" : "") + (isFlag ? " flagged" : "") + (idx === st.idx ? " current" : "");
+        cell.textContent = String(idx + 1);
+        cell.title = "Reactivo " + (idx + 1) + (isFlag ? " (marcado)" : (hasAns ? " (respondido)" : " (pendiente)"));
+        cell.addEventListener("click", function(){
+          st.idx = idx;
+          pintarPregunta();
+        });
+        grid.appendChild(cell);
+      })(i);
+    }
+  }
+
+  function toggleBanderaSimulacro(){
+    if(!st.simulacro || !st.pool[st.idx]) return;
+    var qid = st.pool[st.idx].q.id;
+    st.simFlags = st.simFlags || {};
+    st.simFlags[qid] = !st.simFlags[qid];
+    if(!st.simFlags[qid]) delete st.simFlags[qid];
+    actualizarEstadoBanderaUI();
+    pintarMapaSimulacro();
+    guardarSesionActiva();
+  }
+
+  function guardarBorradorSimulacro(item, origSel){
+    st.simDrafts = st.simDrafts || {};
+    st.simDrafts[item.q.id] = {
+      tipo: item.tipo || "single",
+      sel: origSel,
+      dudo: !!st.dudo,
+      tiempoSeg: Math.max(1, Math.round((Date.now() - st.tiempoPreguntaInicio) / 1000))
+    };
+    var contestados = Object.keys(st.simDrafts).length;
+    $("progress").style.width = (contestados / st.pool.length * 100) + "%";
+    var fb = $("feedback");
+    if(fb){
+      fb.className = "feedback show tutor-ok";
+      fb.innerHTML = "<b>Respuesta guardada (" + contestados + "/" + st.pool.length + ")</b><span>Puedes cambiarla en cualquier momento o navegar libremente con el Mapa antes de entregar.</span>";
+    }
+    pintarMapaSimulacro();
+    guardarSesionActiva();
+  }
+
+  function pintarPregunta(){
+    var item = st.pool[st.idx];
+    var q = item.q;
+    st.bloqueado = false;
+    var draft = (st.simulacro && st.simDrafts) ? st.simDrafts[q.id] : null;
+    st.dudo = draft ? !!draft.dudo : false;
+    st.tiempoPreguntaInicio = Date.now();
+    st.ultimaSeleccionTxt = "";
+    st.ultimaSelOrder = null;
+    st.ultimaSelInline = null;
+    currentTutorItem = item;
+    pintarPregunta._confirmarInnov = null;
+    pintarPregunta._controlesBloqueables = [];
+    pintarPregunta._inlineSelects = [];
+
+    var bloqueTxt = "";
+    if(st.simulacro){
+      bloqueTxt = q.area === "lenguaje" ? " · Bloque 2: Lenguaje" : " · Bloque 1: Disciplinar";
+    }
+    $("counter").textContent = (st.idx+1) + " / " + st.pool.length;
+    if(st.simulacro){
+      var contestados = Object.keys(st.simDrafts || {}).length;
+      $("progress").style.width = (contestados / st.pool.length * 100) + "%";
+    } else {
+      $("progress").style.width = (st.idx/st.pool.length*100) + "%";
+    }
+
+    var fb = $("feedback");
+    if(draft){
+      fb.className = "feedback show tutor-ok";
+      fb.innerHTML = "<b>Respuesta guardada</b><span>Puedes modificarla antes de entregar el simulacro.</span>";
+    } else {
+      fb.className = "feedback";
+      fb.innerHTML = "";
+    }
+
+    var prevBtn = $("btn-prev");
+    if(prevBtn) prevBtn.disabled = (st.idx === 0);
+    var next = $("btn-next");
+    if(st.simulacro){
+      next.disabled = false;
+      next.textContent = (st.idx === st.pool.length-1) ? "Ir a entregar" : "Siguiente";
+    } else {
+      next.disabled = true;
+      next.textContent = (st.idx === st.pool.length-1) ? "Ver resultado" : "Siguiente";
+    }
+    actualizarEstadoBanderaUI();
+    pintarMapaSimulacro();
+
+    var body = $("q-body");
+    body.innerHTML = "";
+
+    var tag = document.createElement("div");
+    tag.className = "tag";
+    var tipoEtiqueta = item.tipo === "choice2"
+      ? " · Innovación (elige 2)"
+      : (item.tipo === "order" ? " · Innovación (ordenar)" : (item.tipo === "inline_choice" ? " · Innovación (completar)" : ""));
+    var subareaEtiqueta = q.subarea ? (" · " + q.subarea) : "";
+    var grupoEtiqueta = "";
+    if(q.grupo_id){
+      var mismoGrupo = st.pool.filter(function(it){ return it.q.grupo_id === q.grupo_id; });
+      if(mismoGrupo.length > 1){
+        var posG = mismoGrupo.indexOf(item) + 1;
+        grupoEtiqueta = " · Caso " + posG + "/" + mismoGrupo.length;
+      }
+    }
+    tag.textContent = (AREAS[q.area] ? AREAS[q.area].corto : q.area) + subareaEtiqueta + tipoEtiqueta + grupoEtiqueta + bloqueTxt;
+    body.appendChild(tag);
+
+    if(q.texto){
+      var p = document.createElement("div");
+      p.className = "passage";
+      p.textContent = q.texto;
+      body.appendChild(p);
+    }
+
+    if(item.tipo !== "inline_choice"){
+      var h = document.createElement("p");
+      h.className = "qtext";
+      h.textContent = q.q;
+      body.appendChild(h);
+    }
+
+    var opts = document.createElement("div");
+    opts.className = "opts";
+    var botones = [];
+    var strikeBtns = [];
+
+    function crearConTachado(b){
+      // Mantener compatibilidad con _test.js: en DOM real añadimos botón ✕ y clic derecho para descartar
+      if(typeof window === "undefined" || !window.document || !b.addEventListener){
+        opts.appendChild(b);
+        return;
+      }
+      var wrap = document.createElement("div");
+      wrap.className = "opt-wrap";
+      var btnX = document.createElement("button");
+      btnX.type = "button";
+      btnX.className = "opt-strike";
+      btnX.title = "Descartar / tachar opción (clic derecho)";
+      btnX.textContent = "✕";
+      function toggleStrike(ev){
+        if(ev && ev.preventDefault) ev.preventDefault();
+        if(st.bloqueado) return;
+        var activo = b.classList.toggle("struck");
+        btnX.classList.toggle("active", activo);
+      }
+      btnX.addEventListener("click", toggleStrike);
+      b.addEventListener("contextmenu", toggleStrike);
+      wrap.appendChild(b);
+      wrap.appendChild(btnX);
+      opts.appendChild(wrap);
+      strikeBtns.push(btnX);
+    }
+
+    if(item.tipo === "inline_choice"){
+      var box = document.createElement("div");
+      box.className = "inline-choice-box";
+      var selects = [];
+      var partes = q.q.split(/(\{\{\d+\}\})/);
+      var btnConfirmInl = document.createElement("button");
+      btnConfirmInl.type = "button";
+      btnConfirmInl.className = "btn primary";
+      btnConfirmInl.textContent = st.simulacro ? "Guardar selección (0/" + item.huecos.length + ")" : "Confirmar respuestas (0/" + item.huecos.length + ")";
+      btnConfirmInl.disabled = true;
+
+      function actualizarBtnInline(){
+        var llenos = selects.filter(function(s){ return s.value !== ""; }).length;
+        btnConfirmInl.textContent = (st.simulacro ? "Guardar selección (" : "Confirmar respuestas (") + llenos + "/" + item.huecos.length + ")";
+        btnConfirmInl.disabled = (llenos !== item.huecos.length);
+      }
+
+      partes.forEach(function(parte){
+        var m = parte.match(/^\{\{(\d+)\}\}$/);
+        if(m){
+          var hi = parseInt(m[1], 10);
+          var hInfo = item.huecos[hi];
+          var sel = document.createElement("select");
+          sel.className = "inline-sel";
+          var opt0 = document.createElement("option");
+          opt0.value = "";
+          opt0.textContent = "— elige opción —";
+          sel.appendChild(opt0);
+          hInfo.orden.forEach(function(origIdx, mappedIdx){
+            var op = document.createElement("option");
+            op.value = String(mappedIdx);
+            op.textContent = hInfo.opts[origIdx];
+            sel.appendChild(op);
+          });
+          if(draft && Array.isArray(draft.sel) && draft.sel[hi] !== undefined){
+            var mappedRestored = hInfo.orden.indexOf(draft.sel[hi]);
+            if(mappedRestored >= 0) sel.value = String(mappedRestored);
+          }
+          sel.addEventListener("change", function(){
+            actualizarBtnInline();
+            if(st.simulacro && !btnConfirmInl.disabled){
+              var origVals = selects.map(function(s, idxH){ return item.huecos[idxH].orden[parseInt(s.value, 10)]; });
+              guardarBorradorSimulacro(item, origVals);
+            }
+          });
+          selects.push(sel);
+          box.appendChild(sel);
+        } else if(parte){
+          var sp = document.createElement("span");
+          sp.textContent = parte;
+          box.appendChild(sp);
+        }
+      });
+      actualizarBtnInline();
+      body.appendChild(box);
+      pintarPregunta._inlineSelects = selects;
+      var rowInl = document.createElement("div");
+      rowInl.className = "innov-actions";
+      btnConfirmInl.addEventListener("click", function(){
+        if(selects.every(function(s){ return s.value !== ""; })){
+          var vals = selects.map(function(s){ return parseInt(s.value, 10); });
+          if(st.simulacro){
+            var origVals = vals.map(function(v, idxH){ return item.huecos[idxH].orden[v]; });
+            guardarBorradorSimulacro(item, origVals);
+          } else {
+            responderInnovacion(vals);
+          }
+        }
+      });
+      pintarPregunta._confirmarInnov = function(){ if(!btnConfirmInl.disabled) btnConfirmInl.click(); };
+      pintarPregunta._controlesBloqueables = selects.concat([btnConfirmInl]);
+      rowInl.appendChild(btnConfirmInl);
+      body.appendChild(rowInl);
+    } else if(item.tipo === "choice2"){
+      var seleccionados = [];
+      if(draft && Array.isArray(draft.sel)){
+        draft.sel.forEach(function(origIdx){
+          var mi = item.orden.indexOf(origIdx);
+          if(mi >= 0) seleccionados.push(mi);
+        });
+      }
+      var btnConfirm = document.createElement("button");
+      btnConfirm.type = "button";
+      btnConfirm.className = "btn primary";
+      btnConfirm.textContent = (st.simulacro ? "Guardar 2 opciones (" : "Confirmar 2 opciones (") + seleccionados.length + "/2)";
+      btnConfirm.disabled = (seleccionados.length !== 2);
+
+      for(var c=0;c<item.orden.length;c++){
+        (function(idx){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "opt" + (seleccionados.indexOf(idx) >= 0 ? " selected" : "");
+          var k = document.createElement("span");
+          k.className = "k";
+          k.textContent = String(idx+1);
+          var t = document.createElement("span");
+          t.textContent = q.opts[item.orden[idx]];
+          b.appendChild(k); b.appendChild(t);
+          b.addEventListener("click", function(){
+            if(st.bloqueado) return;
+            b.classList.remove("struck");
+            var pos = seleccionados.indexOf(idx);
+            if(pos >= 0){
+              seleccionados.splice(pos, 1);
+              b.classList.remove("selected");
+            } else if(seleccionados.length < 2){
+              seleccionados.push(idx);
+              b.classList.add("selected");
+            } else {
+              toast("Ya elegiste 2 opciones. Desmarca una para cambiar.");
+            }
+            btnConfirm.textContent = (st.simulacro ? "Guardar 2 opciones (" : "Confirmar 2 opciones (") + seleccionados.length + "/2)";
+            btnConfirm.disabled = (seleccionados.length !== 2);
+            if(st.simulacro && seleccionados.length === 2){
+              var origPair = seleccionados.map(function(mi){ return item.orden[mi]; }).sort();
+              guardarBorradorSimulacro(item, origPair);
+            }
+          });
+          opts.appendChild(b);
+          botones.push(b);
+        })(c);
+      }
+      body.appendChild(opts);
+      var rowAct = document.createElement("div");
+      rowAct.className = "innov-actions";
+      btnConfirm.addEventListener("click", function(){
+        if(seleccionados.length === 2){
+          if(st.simulacro){
+            var origPair = seleccionados.map(function(mi){ return item.orden[mi]; }).sort();
+            guardarBorradorSimulacro(item, origPair);
+          } else {
+            responderInnovacion(seleccionados.slice().sort());
+          }
+        }
+      });
+      pintarPregunta._confirmarInnov = function(){ if(!btnConfirm.disabled) btnConfirm.click(); };
+      pintarPregunta._controlesBloqueables.push(btnConfirm);
+      rowAct.appendChild(btnConfirm);
+      body.appendChild(rowAct);
+    } else if(item.tipo === "order"){
+      var secuencia = [];
+      if(draft && Array.isArray(draft.sel)){
+        draft.sel.forEach(function(origIdx){
+          var mi = item.orden.indexOf(origIdx);
+          if(mi >= 0) secuencia.push(mi);
+        });
+      }
+      var btnConfirmOrd = document.createElement("button");
+      btnConfirmOrd.type = "button";
+      btnConfirmOrd.className = "btn primary";
+      btnConfirmOrd.textContent = (st.simulacro ? "Guardar orden (" : "Confirmar orden (") + secuencia.length + "/" + item.orden.length + ")";
+      btnConfirmOrd.disabled = (secuencia.length !== item.orden.length);
+      var btnResetOrd = document.createElement("button");
+      btnResetOrd.type = "button";
+      btnResetOrd.className = "btn ghost";
+      btnResetOrd.textContent = "Reiniciar orden";
+
+      function repintarOrden(){
+        botones.forEach(function(btn, bi){
+          var pIdx = secuencia.indexOf(bi);
+          btn.classList.toggle("selected", pIdx >= 0);
+          if(btn.children[0]) btn.children[0].textContent = pIdx >= 0 ? String(pIdx + 1) : "—";
+        });
+        btnConfirmOrd.textContent = (st.simulacro ? "Guardar orden (" : "Confirmar orden (") + secuencia.length + "/" + item.orden.length + ")";
+        btnConfirmOrd.disabled = (secuencia.length !== item.orden.length);
+      }
+
+      for(var o=0;o<item.orden.length;o++){
+        (function(idx){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "opt";
+          var k = document.createElement("span");
+          k.className = "k";
+          k.textContent = "—";
+          var t = document.createElement("span");
+          t.textContent = q.opts[item.orden[idx]];
+          b.appendChild(k); b.appendChild(t);
+          b.addEventListener("click", function(){
+            if(st.bloqueado) return;
+            var pos = secuencia.indexOf(idx);
+            if(pos >= 0){
+              secuencia.splice(pos, 1);
+            } else {
+              secuencia.push(idx);
+            }
+            repintarOrden();
+            if(st.simulacro && secuencia.length === item.orden.length){
+              var origSeq = secuencia.map(function(mi){ return item.orden[mi]; });
+              guardarBorradorSimulacro(item, origSeq);
+            }
+          });
+          opts.appendChild(b);
+          botones.push(b);
+        })(o);
+      }
+      repintarOrden();
+      body.appendChild(opts);
+      var rowOrd = document.createElement("div");
+      rowOrd.className = "innov-actions";
+      btnResetOrd.addEventListener("click", function(){
+        if(st.bloqueado) return;
+        secuencia = [];
+        repintarOrden();
+      });
+      btnConfirmOrd.addEventListener("click", function(){
+        if(secuencia.length === item.orden.length){
+          if(st.simulacro){
+            var origSeq = secuencia.map(function(mi){ return item.orden[mi]; });
+            guardarBorradorSimulacro(item, origSeq);
+          } else {
+            responderInnovacion(secuencia.slice());
+          }
+        }
+      });
+      pintarPregunta._confirmarInnov = function(){ if(!btnConfirmOrd.disabled) btnConfirmOrd.click(); };
+      pintarPregunta._controlesBloqueables.push(btnConfirmOrd, btnResetOrd);
+      rowOrd.appendChild(btnConfirmOrd);
+      rowOrd.appendChild(btnResetOrd);
+      body.appendChild(rowOrd);
+    } else {
+      var draftMappedSingle = (draft && typeof draft.sel === "number") ? item.orden.indexOf(draft.sel) : -1;
+      for(var i=0;i<3;i++){
+        (function(i){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "opt" + (draftMappedSingle === i ? " selected" : "");
+          var k = document.createElement("span");
+          k.className = "k";
+          k.textContent = String(i+1);
+          var t = document.createElement("span");
+          t.textContent = q.opts[item.orden[i]];
+          b.appendChild(k); b.appendChild(t);
+          b.addEventListener("click", function(){
+            if(st.simulacro){
+              botones.forEach(function(btn, bi){ btn.classList.toggle("selected", bi === i); });
+              guardarBorradorSimulacro(item, item.orden[i]);
+            } else {
+              responder(i, false);
+            }
+          });
+          crearConTachado(b);
+          botones.push(b);
+        })(i);
+      }
+      body.appendChild(opts);
+    }
+    pintarPregunta._botones = botones;
+    pintarPregunta._strikeBtns = strikeBtns;
+
+    // Indicador metacognitivo de confianza
+    var confRow = document.createElement("div");
+    confRow.className = "conf-row";
+    var confLbl = document.createElement("span");
+    confLbl.className = "conf-label";
+    confLbl.textContent = "Confianza:";
+    var btnSeguro = document.createElement("button");
+    btnSeguro.type = "button";
+    btnSeguro.className = "conf-btn" + (!st.dudo ? " active" : "");
+    btnSeguro.textContent = "Lo sé";
+    var btnDudo = document.createElement("button");
+    btnDudo.type = "button";
+    btnDudo.className = "conf-btn" + (st.dudo ? " active" : "");
+    btnDudo.textContent = "Dudo / Adivino (D)";
+    function setConf(dudo){
+      if(st.bloqueado) return;
+      st.dudo = !!dudo;
+      btnSeguro.classList.toggle("active", !st.dudo);
+      btnDudo.classList.toggle("active", st.dudo);
+      if(st.simulacro && st.simDrafts && st.simDrafts[q.id]){
+        st.simDrafts[q.id].dudo = st.dudo;
+        guardarSesionActiva();
+      }
+    }
+    btnSeguro.addEventListener("click", function(){ setConf(false); });
+    btnDudo.addEventListener("click", function(){ setConf(true); });
+    pintarPregunta._toggleDudo = function(){ setConf(!st.dudo); };
+    pintarPregunta._controlesBloqueables.push(btnSeguro, btnDudo);
+    confRow.appendChild(confLbl);
+    confRow.appendChild(btnSeguro);
+    confRow.appendChild(btnDudo);
+    body.appendChild(confRow);
+
+    // Acceso a la explicación del tema (oculto en modo Simulacro)
+    if(!st.simulacro){
+      var tutorCallout = document.createElement("div");
+      tutorCallout.className = "tutor-callout";
+      tutorCallout.innerHTML =
+        '<button type="button" class="btn-tutor" id="btn-tutor-banner">' +
+          '<div class="tutor-info">' +
+            '<strong>¿Quieres una pista sin spoiler?</strong>' +
+            '<span>Consulta el concepto y la regla clave, o pide guía socrática al modelo local.</span>' +
+          '</div>' +
+          '<span class="tutor-pill">Pista / Tema <kbd>E</kbd></span>' +
+        '</button>';
+      body.appendChild(tutorCallout);
+
+      var btnBanner = tutorCallout.querySelector("#btn-tutor-banner");
+      if(btnBanner){
+        btnBanner.addEventListener("click", function(){
+          abrirTutorPregunta(item);
+        });
+      }
+    }
+  }
+
+  function responderInnovacion(selArr){
+    if(st.bloqueado) return;
+    st.bloqueado = true;
+    var item = st.pool[st.idx];
+    var q = item.q;
+    var ok = false;
+    if(item.tipo === "choice2"){
+      ok = (selArr.length === 2 && selArr[0] === item.correctas[0] && selArr[1] === item.correctas[1]);
+      st.ultimaSeleccionTxt = selArr.map(function(idx){ return q.opts[item.orden[idx]]; }).join(" y ");
+    } else if(item.tipo === "order"){
+      ok = selArr.every(function(val, pos){ return val === item.ordenObjetivo[pos]; });
+      st.ultimaSelOrder = selArr.slice();
+      st.ultimaSeleccionTxt = selArr.map(function(idx, pos){ return (pos+1) + ") " + q.opts[item.orden[idx]]; }).join(" → ");
+    } else if(item.tipo === "inline_choice"){
+      ok = selArr.every(function(val, pos){ return val === item.huecos[pos].correcta; });
+      st.ultimaSelInline = selArr.slice();
+      st.ultimaSeleccionTxt = selArr.map(function(val, pos){
+        return "[" + (pos+1) + ": " + item.huecos[pos].opts[item.huecos[pos].orden[val]] + "]";
+      }).join(" · ");
+    }
+    finalizarRespuestaUI(item, ok, false, -1);
+  }
+
+  function responder(i, fromTutor){
+    if(st.bloqueado) return;
+    st.bloqueado = true;
+
+    var item = st.pool[st.idx];
+    var q = item.q;
+    var ok = (i === item.correcta);
+    st.ultimaSeleccionTxt = (i >= 0 && item.orden && item.orden[i] !== undefined) ? q.opts[item.orden[i]] : "";
+    finalizarRespuestaUI(item, ok, fromTutor, i);
+  }
+
+  function finalizarRespuestaUI(item, ok, fromTutor, i){
+    var q = item.q;
+    var tiempoSeg = Math.max(1, Math.round((Date.now() - st.tiempoPreguntaInicio) / 1000));
+    var esTrampa = (!ok && !fromTutor && !st.dudo);
+    var origSeleccionIdx = (typeof i === "number" && i >= 0 && item.orden && item.orden[i] !== undefined) ? item.orden[i] : -1;
+    st.respuestas.push({
+      id:q.id, area:q.area, subarea:q.subarea || "", tema:q.tema, ok:ok, fromTutor:!!fromTutor,
+      dudo:st.dudo, trampa:esTrampa, tiempoSeg:tiempoSeg, seleccionTxt:st.ultimaSeleccionTxt,
+      correctaTxt:obtenerTextoCorrecto(q), why:q.why
+    });
+    registrarProgresoSRS(q, ok, fromTutor, st.dudo, origSeleccionIdx);
+
+    (pintarPregunta._controlesBloqueables || []).forEach(function(ctrl){ ctrl.disabled = true; });
+    (pintarPregunta._strikeBtns || []).forEach(function(sb){ sb.disabled = true; });
+
+    if(item.tipo === "inline_choice"){
+      (pintarPregunta._inlineSelects || []).forEach(function(sel, pos){
+        var elegido = st.ultimaSelInline ? st.ultimaSelInline[pos] : -1;
+        sel.classList.add(elegido === item.huecos[pos].correcta ? "correct" : "wrong");
+      });
+    }
+
+    var botones = pintarPregunta._botones || [];
+    botones.forEach(function(b, idx){
+      b.disabled = true;
+      b.classList.remove("struck");
+      if(item.tipo === "choice2"){
+        if(item.correctas.indexOf(idx) >= 0) b.classList.add("correct");
+        else if(b.classList.contains("selected")) b.classList.add("wrong");
+        else b.classList.add("dim");
+      } else if(item.tipo === "order"){
+        var posReal = item.ordenObjetivo.indexOf(idx) + 1;
+        var posUser = st.ultimaSelOrder ? (st.ultimaSelOrder.indexOf(idx) + 1) : 0;
+        if(ok || posReal === posUser){
+          b.classList.add("correct");
+          if(b.children[0]) b.children[0].textContent = String(posReal);
+        } else {
+          b.classList.add("wrong");
+          if(b.children[0]) b.children[0].textContent = posUser + "→" + posReal;
+        }
+      } else {
+        if(idx === item.correcta) b.classList.add("correct");
+        else if(idx === i) b.classList.add("wrong");
+        else b.classList.add("dim");
+      }
+    });
+
+    var fb = $("feedback");
+    fb.className = "feedback show " + (fromTutor ? "tutor-ok" : (ok ? "ok" : "bad"));
+    fb.innerHTML = "";
+
+    var titulo = document.createElement("b");
+    if(fromTutor){
+      titulo.textContent = "Resuelto con guía (no cuenta como acierto propio)";
+    } else if(ok && st.dudo){
+      titulo.textContent = "Correcto (marcado con duda · se programará repaso pronto)";
+    } else if(esTrampa){
+      titulo.textContent = "Incorrecto · Trampa detectada (habías marcado 'Lo sé')";
+    } else {
+      titulo.textContent = ok ? "Correcto" : "Incorrecto";
+    }
+    fb.appendChild(titulo);
+
+    var txt = document.createElement("span");
+    if(fromTutor || !ok){
+      txt.textContent = "Respuesta correcta: " + obtenerTextoCorrecto(q) + ". " + q.why;
+    } else {
+      txt.textContent = q.why;
+    }
+    fb.appendChild(txt);
+
+    var repasarBtn = document.createElement("button");
+    repasarBtn.type = "button";
+    repasarBtn.className = "btn-repasar-leccion";
+    repasarBtn.textContent = "Ver lección completa / Analizar con IA";
+    repasarBtn.addEventListener("click", function(){
+      abrirTutorPregunta(item);
+    });
+    fb.appendChild(repasarBtn);
+
+    $("btn-next").disabled = false;
+    $("progress").style.width = ((st.idx+1)/st.pool.length*100) + "%";
+    guardarSesionActiva();
+  }
+
+  function entregarSimulacro(forzado){
+    if(!st.simulacro) return;
+    var total = st.pool.length;
+    var contestados = Object.keys(st.simDrafts || {}).length;
+    var faltan = total - contestados;
+    var marcados = Object.keys(st.simFlags || {}).filter(function(k){ return !!st.simFlags[k]; }).length;
+    if(!forzado){
+      var msg = "¿Entregar el simulacro ahora?\nRespondidos: " + contestados + " / " + total;
+      if(faltan > 0) msg += "\nSin responder: " + faltan + " (contarán como incorrectos)";
+      if(marcados > 0) msg += "\nMarcados con bandera (⚑): " + marcados;
+      if(!confirm(msg)) return;
+    }
+
+    st.respuestas = [];
+    st.pool.forEach(function(item){
+      var q = item.q;
+      var d = st.simDrafts ? st.simDrafts[q.id] : null;
+      var ok = false;
+      var selTxt = "(Sin responder)";
+      var origIdxForLog = -1;
+      var dudo = d ? !!d.dudo : false;
+      var tSeg = d ? (d.tiempoSeg || 1) : 1;
+
+      if(d){
+        if(item.tipo === "choice2"){
+          var cOrig = (q.correctas || []).slice().sort();
+          var uOrig = Array.isArray(d.sel) ? d.sel.slice().sort() : [];
+          ok = (uOrig.length === 2 && uOrig[0] === cOrig[0] && uOrig[1] === cOrig[1]);
+          selTxt = uOrig.map(function(idx){ return q.opts[idx]; }).join(" y ");
+        } else if(item.tipo === "order"){
+          var oOrig = q.orden_correcto || [];
+          var uSeq = Array.isArray(d.sel) ? d.sel : [];
+          ok = (uSeq.length === oOrig.length && uSeq.every(function(v, p){ return v === oOrig[p]; }));
+          selTxt = uSeq.map(function(idx, p){ return (p+1) + ") " + q.opts[idx]; }).join(" → ");
+        } else if(item.tipo === "inline_choice"){
+          var uInl = Array.isArray(d.sel) ? d.sel : [];
+          ok = (uInl.length === (q.huecos || []).length && uInl.every(function(v, p){ return v === q.huecos[p].a; }));
+          selTxt = uInl.map(function(v, p){ return "[" + (p+1) + ": " + q.huecos[p].opts[v] + "]"; }).join(" · ");
+        } else {
+          origIdxForLog = typeof d.sel === "number" ? d.sel : -1;
+          ok = (origIdxForLog === q.a);
+          selTxt = (origIdxForLog >= 0 && q.opts[origIdxForLog] !== undefined) ? q.opts[origIdxForLog] : "(Sin responder)";
+        }
+      }
+      var esTrampa = (!ok && !!d && !dudo);
+      st.respuestas.push({
+        id:q.id, area:q.area, subarea:q.subarea || "", tema:q.tema, ok:ok, fromTutor:false,
+        dudo:dudo, trampa:esTrampa, tiempoSeg:tSeg, seleccionTxt:selTxt,
+        correctaTxt:obtenerTextoCorrecto(q), why:q.why
+      });
+      registrarProgresoSRS(q, ok, false, dudo, origIdxForLog);
+    });
+    terminar();
+  }
+
+  function anterior(){
+    if(!st.simulacro) return;
+    if(st.idx > 0){
+      st.idx--;
+      pintarPregunta();
+      guardarSesionActiva();
+    }
+  }
+
+  function siguiente(){
+    if(st.simulacro){
+      if(st.idx < st.pool.length - 1){
+        st.idx++;
+        pintarPregunta();
+        guardarSesionActiva();
+      } else {
+        entregarSimulacro(false);
+      }
+      return;
+    }
+    if(!st.bloqueado) return;
+    if(st.idx < st.pool.length-1){
+      st.idx++;
+      pintarPregunta();
+    }else{
+      terminar();
+    }
+  }
+
+  function estimarICNE(pct){
+    pct = clamp(Number(pct) || 0, 0, 100);
+    if(pct < 60) return Math.round(700 + (pct / 60) * 299);
+    if(pct < 80) return Math.round(1000 + ((pct - 60) / 20) * 149);
+    return Math.round(1150 + ((pct - 80) / 20) * 150);
+  }
+  function nivelPorICNE(icne){
+    if(icne >= 1150) return "Sobresaliente";
+    if(icne >= 1000) return "Satisfactorio";
+    return "Aún no satisfactorio";
+  }
+  function nivelPorPorcentaje(p){
+    return nivelPorICNE(estimarICNE(p));
+  }
+
+  var ultimosErroresQs = [];
+
+  function terminar(){
+    detenerTimer();
+    limpiarSesionActiva();
+    currentTutorItem = null;
+    var total = st.respuestas.length;
+    // Pedagógicamente: los reactivos resueltos con guía (fromTutor) NO inflan el puntaje real.
+    var aciertos = st.respuestas.filter(function(r){ return r.ok && !r.fromTutor; }).length;
+    var conGuia = st.respuestas.filter(function(r){ return r.fromTutor; }).length;
+    var pct = total ? Math.round(aciertos/total*100) : 0;
+    var dur = (Date.now()-st.inicio)/1000;
+
+    var errIds = {};
+    st.respuestas.forEach(function(r){ if(!r.ok || r.fromTutor) errIds[r.id] = true; });
+    ultimosErroresQs = st.pool.map(function(it){ return it.q; }).filter(function(q){ return !!errIds[q.id]; });
+
+    var porArea = {};
+    st.respuestas.forEach(function(r){
+      if(!porArea[r.area]) porArea[r.area] = { t:0, c:0 };
+      porArea[r.area].t++;
+      if(r.ok && !r.fromTutor) porArea[r.area].c++;
+    });
+
+    var sesion = {
+      id: st.sesionTempId || ("s" + Date.now()),
+      fecha: new Date().toISOString(),
+      modo: st.modo,
+      total: total,
+      aciertos: aciertos,
+      conGuia: conGuia,
+      pct: pct,
+      duracion: Math.round(dur),
+      porArea: porArea
+    };
+
+    var store = loadStore();
+    store.sesiones.unshift(sesion);
+    if(store.sesiones.length > 200) store.sesiones = store.sesiones.slice(0,200);
+    var guardado = saveStore(store);
+
+    if(typeof fetch === "function"){
+      fetch('/api/guardar-sesion', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(sesion)
+      }).catch(function(){});
+    }
+
+    pintarResultado(sesion, guardado, st.respuestas);
+    actualizarResumenHistorial();
+    pintarDominioHome();
+    show("resultado");
+  }
+
+  function pintarResultado(s, guardado, respuestas){
+    $("ring").style.setProperty("--p", s.pct);
+    $("pct").textContent = s.pct + "%";
+    $("aciertos").textContent = s.aciertos + " / " + s.total;
+
+    var v, sub;
+    if(s.pct >= 85){ v = "Desempeño alto"; sub = "Repasa los errores y mantén tu ritmo por reactivo."; }
+    else if(s.pct >= 70){ v = "Desempeño medio"; sub = "Revisa las áreas con menor puntuación y usa Repaso inteligente (SRS)."; }
+    else if(s.pct >= 50){ v = "Por reforzar"; sub = "Repasa los temas que fallaste y vuelve a practicar."; }
+    else { v = "Necesita más práctica"; sub = "Empieza por las áreas con menor puntuación."; }
+    if(s.conGuia > 0){
+      sub += " (" + s.conGuia + " resuelto(s) con guía no se contaron como acierto propio).";
+    }
+    $("verdict").textContent = v;
+    $("verdict-sub").textContent = sub;
+
+    var modoTitulo = (MODOS[s.modo] && MODOS[s.modo].titulo) || s.modo;
+    var segProm = s.total ? Math.round(s.duracion / s.total) : 0;
+    $("meta-sesion").textContent = modoTitulo + " · " + fmtDur(s.duracion) + " (" + segProm + "s/reactivo) · " + fmtFecha(s.fecha);
+
+    // Estimación oficial CENEVAL: ICNE (700–1300) compensatorio por sección + modelo conjuntivo global
+    var cardCen = $("card-ceneval");
+    if(cardCen){
+      var discT = 0, discC = 0, lenT = 0, lenC = 0;
+      var pesosOficiales = { algoritmia:40, base:30, aplicacion:40, inteligente:30 };
+      var sumaPesoDisc = 0, sumaIcneDisc = 0;
+      Object.keys(s.porArea).forEach(function(a){
+        if(a === "lenguaje"){
+          lenT += s.porArea[a].t; lenC += s.porArea[a].c;
+        } else {
+          discT += s.porArea[a].t; discC += s.porArea[a].c;
+          var pA = s.porArea[a].t ? (s.porArea[a].c / s.porArea[a].t * 100) : 0;
+          var wA = pesosOficiales[a] || 35;
+          sumaIcneDisc += estimarICNE(pA) * wA;
+          sumaPesoDisc += wA;
+        }
+      });
+      if(discT > 0 && lenT > 0){
+        var pDisc = Math.round(discC / discT * 100);
+        var pLen = Math.round(lenC / lenT * 100);
+        var icneDisc = sumaPesoDisc ? Math.round(sumaIcneDisc / sumaPesoDisc) : estimarICNE(pDisc);
+        // Lenguaje compensatorio: 30 Comprensión lectora + 30 Redacción indirecta si ambos están presentes
+        var lectT = 0, lectC = 0, redT = 0, redC = 0;
+        (respuestas || []).forEach(function(r){
+          if(r.area === "lenguaje"){
+            if((r.subarea || "").indexOf("5.1") === 0){ lectT++; if(r.ok && !r.fromTutor) lectC++; }
+            else { redT++; if(r.ok && !r.fromTutor) redC++; }
+          }
+        });
+        var icneLen = (lectT > 0 && redT > 0)
+          ? Math.round((estimarICNE(lectC/lectT*100) + estimarICNE(redC/redT*100)) / 2)
+          : estimarICNE(pLen);
+        var nDisc = nivelPorICNE(icneDisc);
+        var nLen = nivelPorICNE(icneLen);
+        var globalCen = "Aún no satisfactorio";
+        if(nDisc === "Sobresaliente" && (nLen === "Sobresaliente" || nLen === "Satisfactorio")){
+          globalCen = "Sobresaliente · Testimonio de Desempeño Sobresaliente (candidato a Premio Ceneval)";
+        } else if(nDisc === "Sobresaliente" || nDisc === "Satisfactorio"){
+          globalCen = "Satisfactorio · Testimonio de Desempeño Satisfactorio";
+        }
+        $("ceneval-grid").innerHTML =
+          '<div class="ceneval-box"><strong>Sección Disciplinar (compensatoria)</strong><div>' + discC + '/' + discT + ' (' + pDisc + '%) <span class="icne-pill">ICNE ~' + icneDisc + '</span> · <b>' + nDisc + '</b></div></div>' +
+          '<div class="ceneval-box"><strong>Sección Lenguaje y Comunicación</strong><div>' + lenC + '/' + lenT + ' (' + pLen + '%) <span class="icne-pill">ICNE ~' + icneLen + '</span> · <b>' + nLen + '</b></div></div>';
+        $("ceneval-verdict").innerHTML = '<strong>Estimación global (modelo conjuntivo oficial):</strong> ' + globalCen +
+          '<br><span class="muted small">Escala ICNE: 700–999 Aún no satisfactorio · 1000–1149 Satisfactorio · 1150–1300 Sobresaliente. Ponderación disciplinar: 40/140 Alg, 30/140 Base, 40/140 App, 30/140 Int.</span>';
+        cardCen.classList.remove("hidden");
+      } else {
+        cardCen.classList.add("hidden");
+      }
+    }
+
+    var bars = $("bars");
+    bars.innerHTML = "";
+    Object.keys(s.porArea).forEach(function(area){
+      var d = s.porArea[area];
+      var p = Math.round(d.c/d.t*100);
+      var icneA = estimarICNE(p);
+      var row = document.createElement("div");
+      row.className = "bar-row";
+      var nom = document.createElement("span");
+      nom.textContent = AREAS[area] ? AREAS[area].corto : area;
+      var track = document.createElement("div");
+      track.className = "bar-track";
+      var fill = document.createElement("div");
+      fill.className = "bar-fill" + (p < 50 ? " low" : (p < 70 ? " mid" : ""));
+      track.appendChild(fill);
+      var num = document.createElement("span");
+      num.className = "bar-num";
+      num.textContent = d.c + "/" + d.t + " · " + p + "% (ICNE ~" + icneA + ")";
+      row.appendChild(nom); row.appendChild(track); row.appendChild(num);
+      bars.appendChild(row);
+      setTimeout(function(){ fill.style.width = p + "%"; }, 30);
+    });
+
+    // Desglose por las 14 subáreas disciplinares + 2 áreas de Lenguaje
+    var cardSub = $("card-subareas");
+    var subBars = $("subareas-bars");
+    if(cardSub && subBars && Array.isArray(respuestas) && respuestas.length){
+      var porSub = {};
+      respuestas.forEach(function(r){
+        var sa = r.subarea || "";
+        if(!sa) return;
+        if(!porSub[sa]) porSub[sa] = { t:0, c:0 };
+        porSub[sa].t++;
+        if(r.ok && !r.fromTutor) porSub[sa].c++;
+      });
+      var keysSub = Object.keys(porSub).sort();
+      if(keysSub.length){
+        subBars.innerHTML = "";
+        keysSub.forEach(function(sa){
+          var ds = porSub[sa];
+          var ps = Math.round(ds.c / ds.t * 100);
+          var rowS = document.createElement("div");
+          rowS.className = "bar-row";
+          rowS.innerHTML =
+            '<span>' + escapeHtml(sa) + '</span>' +
+            '<div class="bar-track"><div class="bar-fill' + (ps < 50 ? ' low' : (ps < 70 ? ' mid' : '')) + '" style="width:' + ps + '%"></div></div>' +
+            '<span class="bar-num">' + ds.c + '/' + ds.t + ' · ' + ps + '%</span>';
+          subBars.appendChild(rowS);
+        });
+        cardSub.classList.remove("hidden");
+      } else {
+        cardSub.classList.add("hidden");
+      }
+    } else if(cardSub){
+      cardSub.classList.add("hidden");
+    }
+
+    // Botón de reintento inmediato de errores
+    var btnReint = $("btn-reintentar-errores");
+    if(btnReint){
+      if(ultimosErroresQs.length > 0){
+        btnReint.textContent = "Reintentar solo los " + ultimosErroresQs.length + " errores de hoy";
+        btnReint.classList.remove("hidden");
+      } else {
+        btnReint.classList.add("hidden");
+      }
+    }
+
+    // Revisión de errores, trampas de confianza y dudas (clickeable para repasar lección)
+    var cardErr = $("card-errores-sesion");
+    if(cardErr && Array.isArray(respuestas)){
+      var revisar = respuestas.filter(function(r){ return !r.ok || r.fromTutor || r.dudo; });
+      // Ordenar primero las trampas de confianza (estaba seguro y falló)
+      revisar.sort(function(a,b){ return (b.trampa ? 1 : 0) - (a.trampa ? 1 : 0); });
+      if(revisar.length){
+        var htmlErr = "";
+        revisar.forEach(function(r, idx){
+          var badgeHtml = r.trampa
+            ? '<span class="badge-trampa">Trampa (creías saberlo)</span>'
+            : (r.fromTutor ? '<span class="badge-duda">Con guía</span>'
+              : (!r.ok ? '<span class="badge-trampa">Error</span>' : '<span class="badge-duda">Acierto con duda</span>'));
+          htmlErr += '<div class="review-item clickable" data-qid="' + escapeHtml(r.id) + '">' +
+            '<b>' + badgeHtml + escapeHtml(r.tema || r.id) + '</b>' +
+            (r.seleccionTxt && !r.ok ? '<div class="muted small">Tu respuesta: ' + escapeHtml(r.seleccionTxt) + '</div>' : '') +
+            '<div style="color:var(--ok);margin-top:4px"><strong>Correcta:</strong> ' + escapeHtml(r.correctaTxt || "") + '</div>' +
+            '<div class="muted small" style="margin-top:4px">' + escapeHtml(r.why || "") + '</div>' +
+          '</div>';
+        });
+        var contErr = $("lista-errores-sesion");
+        contErr.innerHTML = htmlErr;
+        if(contErr.querySelectorAll){
+          contErr.querySelectorAll(".review-item.clickable").forEach(function(el){
+            el.addEventListener("click", function(){
+              var qid = el.getAttribute("data-qid");
+              var foundQ = BANCO.find(function(x){ return x.id === qid; });
+              if(foundQ) abrirTutorDesdeBanco(foundQ);
+            });
+          });
+        }
+        cardErr.classList.remove("hidden");
+      } else {
+        cardErr.classList.add("hidden");
+      }
+    }
+
+    $("guardado-nota").textContent = !guardado
+      ? "La sesión no se pudo guardar (almacenamiento bloqueado)."
+      : (PERSIST ? "Sesión guardada en este navegador."
+                 : "Sesión guardada solo mientras la página esté abierta (almacenamiento bloqueado).");
+  }
+
+  function abrirTutorDesdeBanco(q){
+    if(!q) return;
+    var item = mapearPool([q])[0];
+    st.bloqueado = true;
+    abrirTutorPregunta(item);
+  }
+
+  // ---------- historial ----------
+  function pintarHistorial(){
+    var store = loadStore();
+    var s = store.sesiones;
+
+    var stats = $("stats");
+    if(!s.length){
+      stats.innerHTML = '<div class="empty" style="grid-column:1/-1">Aún no hay sesiones. Empieza con cualquier modo de práctica.</div>';
+    }else{
+      var prom = Math.round(s.reduce(function(a,x){ return a+x.pct; },0)/s.length);
+      var mejor = Math.max.apply(null, s.map(function(x){ return x.pct; }));
+      var ultima = s[0];
+      stats.innerHTML =
+        '<div class="stat"><b>' + s.length + '</b><span>sesiones</span></div>' +
+        '<div class="stat"><b>' + prom + '%</b><span>promedio</span></div>' +
+        '<div class="stat"><b>' + mejor + '%</b><span>mejor sesión</span></div>' +
+        '<div class="stat"><b>' + ultima.pct + '%</b><span>última (' + fmtFecha(ultima.fecha) + ')</span></div>';
+    }
+
+    // Diagnóstico de temas débiles (SRS: trampas, fallos, dudas y vencidos hoy; excluye dominados vigentes)
+    var listaDeb = $("lista-debiles");
+    if(listaDeb){
+      var prog = store.progreso || {};
+      var ahora = Date.now();
+      var debiles = [];
+      BANCO.forEach(function(q){
+        var p = prog[q.id];
+        if(!p) return;
+        var vencido = !!(p.proximoRepaso && p.proximoRepaso <= ahora);
+        var dominado = ((p.caja || 1) >= 4 && !p.ultimaDuda && !p.trampas && !vencido);
+        if(!dominado && (p.trampas > 0 || p.fallos > 0 || p.ultimaDuda || vencido)){
+          var tasa = p.intentos ? Math.round(p.aciertos / p.intentos * 100) : 0;
+          debiles.push({ q:q, trampas:p.trampas||0, fallos:p.fallos||0, intentos:p.intentos||0, tasa:tasa, duda:!!p.ultimaDuda, vencido:vencido });
+        }
+      });
+      debiles.sort(function(a,b){ return (b.trampas - a.trampas) || (b.fallos - a.fallos) || (a.tasa - b.tasa); });
+      if(!debiles.length){
+        listaDeb.innerHTML = '<div class="empty">Aún no hay errores, dudas ni temas vencidos. Conforme practiques, aquí verás tus temas prioritarios.</div>';
+      } else {
+        var mostrar = debiles.slice(0, 10);
+        var htmlDeb = '<div class="muted small" style="margin-bottom:8px">Mostrando ' + mostrar.length + ' de ' + debiles.length + ' temas prioritarios (haz clic para repasar su lección):</div><div class="weak-list">';
+        mostrar.forEach(function(d){
+          var areaNom = AREAS[d.q.area] ? AREAS[d.q.area].corto : d.q.area;
+          var meta = areaNom + ' · ' + d.fallos + ' fallo(s)' + (d.trampas ? ' · trampa de confianza' : '') + (d.duda ? ' · duda' : '') + (d.vencido ? ' · vencido hoy' : '');
+          htmlDeb += '<div class="weak-item clickable" data-qid="' + escapeHtml(d.q.id) + '">' +
+            '<div><strong>' + (d.trampas ? '<span class="badge-trampa">Trampa</span>' : '') + escapeHtml(d.q.tema) + '</strong><div class="muted small">' + escapeHtml(meta) + '</div></div>' +
+            '<span class="pill ' + (d.tasa >= 60 ? 'mid' : 'lo') + '">' + d.tasa + '%</span>' +
+          '</div>';
+        });
+        htmlDeb += '</div>';
+        listaDeb.innerHTML = htmlDeb;
+        if(listaDeb.querySelectorAll){
+          listaDeb.querySelectorAll(".weak-item.clickable").forEach(function(el){
+            el.addEventListener("click", function(){
+              var qid = el.getAttribute("data-qid");
+              var foundQ = BANCO.find(function(x){ return x.id === qid; });
+              if(foundQ) abrirTutorDesdeBanco(foundQ);
+            });
+          });
+        }
+      }
+    }
+
+    var cont = $("tabla-historial");
+    if(!s.length){
+      cont.innerHTML = '<div class="empty">Sin registros.</div>';
+      return;
+    }
+
+    var html = '<table><thead><tr><th>Fecha</th><th>Modo</th><th class="num">Aciertos</th><th class="num">%</th><th class="num">Tiempo</th></tr></thead><tbody>';
+    s.forEach(function(x){
+      var cls = x.pct >= 80 ? "hi" : (x.pct >= 60 ? "mid" : "lo");
+      var modo = (MODOS[x.modo] && MODOS[x.modo].titulo) || x.modo;
+      html += '<tr>' +
+        '<td>' + fmtFecha(x.fecha) + '</td>' +
+        '<td>' + modo + '</td>' +
+        '<td class="num">' + x.aciertos + '/' + x.total + '</td>' +
+        '<td class="num"><span class="pill ' + cls + '">' + x.pct + '%</span></td>' +
+        '<td class="num">' + fmtDur(x.duracion) + '</td>' +
+      '</tr>';
+    });
+    html += '</tbody></table>';
+    cont.innerHTML = html;
+  }
+
+  // ---------- lecciones, chat RAG y biblioteca PDF ----------
+  var bibliotecaCargada = false;
+
+  function switchTab(tab){
+    var isLeccion = (tab === 'leccion');
+    var isChat = (tab === 'chat');
+    var isBib = (tab === 'biblioteca');
+    if($("tab-btn-leccion")) $("tab-btn-leccion").classList.toggle("active", isLeccion);
+    if($("tab-btn-chat")) $("tab-btn-chat").classList.toggle("active", isChat);
+    if($("tab-btn-biblioteca")) $("tab-btn-biblioteca").classList.toggle("active", isBib);
+    if($("pane-leccion")) $("pane-leccion").classList.toggle("hidden", !isLeccion);
+    if($("pane-chat")) $("pane-chat").classList.toggle("hidden", !isChat);
+    if($("pane-biblioteca")) $("pane-biblioteca").classList.toggle("hidden", !isBib);
+    if($("modal-footer")) $("modal-footer").classList.toggle("hidden", !isLeccion);
+    if(isChat){
+      verificarOllamaStatus();
+    } else if(isBib && !bibliotecaCargada){
+      cargarBibliotecaDocs();
+    }
+  }
+
+  function abrirBibliotecaPDF(){
+    if(!st.modo || $("view-quiz").classList.contains("hidden")){
+      currentTutorItem = null;
+      $("modal-area-pill").textContent = "Biblioteca EGEL";
+      $("tutor-tema-title").textContent = "Biblioteca PDF y Agente RAG";
+    }
+    $("modal-tutor").classList.remove("hidden");
+    switchTab('biblioteca');
+    setTimeout(function(){
+      var inp = $("bib-search-input");
+      if(inp && inp.focus) inp.focus();
+    }, 80);
+  }
+
+  function cargarBibliotecaDocs(){
+    var cont = $("bib-docs-list");
+    if(!cont) return;
+    cont.innerHTML = '<div class="muted small">Cargando documentos locales...</div>';
+    fetch('/api/biblioteca')
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        bibliotecaCargada = true;
+        var docs = (data && data.documentos) || [];
+        var head = $("bib-docs-heading");
+        if(head) head.textContent = "Documentos locales indexados (" + docs.length + ")";
+        if(!docs.length){
+          cont.innerHTML = '<div class="muted small">Sin documentos indexados. Coloca PDFs en <code>biblioteca_pdfs/</code> y pulsa Reindexar.</div>';
+          return;
+        }
+        var html = "";
+        docs.forEach(function(d){
+          var areaNom = (AREAS[d.area] && AREAS[d.area].corto) || (d.area === "general" ? "General" : d.area);
+          var badge = d.tipo === "md" ? "Guía MD" : (d.tipo === "pdf_oficial" ? "PDF Oficial" : "Libro PDF");
+          var extra = d.paginas ? (d.paginas + " págs · ") : "";
+          var urlDoc = encodeURI(d.ruta);
+          html += '<div class="bib-item">' +
+            '<div>' +
+              '<div class="bib-item-title">' + escapeHtml(d.titulo) + '</div>' +
+              '<div class="bib-item-meta">' + escapeHtml(badge + " · " + areaNom + " · " + extra + d.fragmentos + " fragmentos") + '</div>' +
+            '</div>' +
+            '<a class="rag-source-link" href="' + urlDoc + '" target="_blank" rel="noopener">Abrir</a>' +
+          '</div>';
+        });
+        cont.innerHTML = html;
+      })
+      .catch(function(){
+        cont.innerHTML = '<div class="muted small">Ejecuta <code>python3 app_server.py</code> para explorar y buscar dentro de los PDFs locales.</div>';
+      });
+  }
+
+  function buscarEnBibliotecaPDF(termino){
+    var box = $("bib-search-results");
+    if(!box) return;
+    var q = (termino || "").trim();
+    if(!q){
+      box.classList.add("hidden");
+      box.innerHTML = "";
+      return;
+    }
+    box.classList.remove("hidden");
+    box.innerHTML = '<div class="muted small">Buscando en guías y PDFs...</div>';
+    fetch('/api/rag/buscar?q=' + encodeURIComponent(q) + '&limit=6')
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        var hits = (data && data.resultados) || [];
+        if(!hits.length){
+          box.innerHTML = '<div class="muted small" style="margin-bottom:10px">Sin coincidencias para "' + escapeHtml(q) + '".</div>';
+          return;
+        }
+        var html = '<div class="bib-section-title">Resultados en tus guías y PDFs (' + hits.length + ')</div><div class="bib-list" style="margin-bottom:14px">';
+        hits.forEach(function(h, idx){
+          var urlDoc = encodeURI(h.ruta);
+          html += '<div class="bib-hit">' +
+            '<div class="bib-hit-head">' +
+              '<strong>' + escapeHtml(h.titulo) + ' <span class="muted small">(' + escapeHtml(h.ubicacion) + ')</span></strong>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+                '<a class="rag-source-link" href="' + urlDoc + '" target="_blank" rel="noopener">Abrir archivo</a>' +
+                '<button type="button" class="rag-source-link btn-ask-rag-hit" data-q="' + escapeHtml(q) + '" data-titulo="' + escapeHtml(h.titulo) + '" style="cursor:pointer">Preguntar a IA</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="bib-hit-body">' + escapeHtml(h.extracto) + '</div>' +
+          '</div>';
+        });
+        html += '</div>';
+        box.innerHTML = html;
+        var askBtns = box.querySelectorAll(".btn-ask-rag-hit");
+        askBtns.forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var queryTerm = btn.getAttribute("data-q") || q;
+            var docTitle = btn.getAttribute("data-titulo") || "";
+            switchTab('chat');
+            enviarMensajeChat("Explícame con claridad para el EGEL Plus COMPU el tema: " + queryTerm + (docTitle ? " (usando referencia de " + docTitle + ")" : ""));
+          });
+        });
+      })
+      .catch(function(){
+        box.innerHTML = '<div class="muted small">No se pudo consultar el buscador RAG local.</div>';
+      });
+  }
+
+  function reindexarBibliotecaPDF(){
+    var btn = $("btn-bib-reindex");
+    if(btn){ btn.disabled = true; btn.textContent = "Indexando..."; }
+    fetch('/api/biblioteca/reindexar', { method: 'POST' })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(d && d.ok){
+          toast("Biblioteca reindexada: " + d.documentos + " documentos (" + d.fragmentos + " fragmentos).");
+          bibliotecaCargada = false;
+          cargarBibliotecaDocs();
+        } else {
+          toast("No se pudo reindexar la biblioteca.");
+        }
+      })
+      .catch(function(){ toast("Error al conectar con el servidor local."); })
+      .finally(function(){
+        if(btn){ btn.disabled = false; btn.textContent = "Reindexar PDFs"; }
+      });
+  }
+
+  function verificarOllamaStatus(silencioso){
+    var dot = $("ollama-status-dot");
+    var txt = $("ollama-status-text");
+    if(!silencioso && txt) txt.textContent = "Conectando con Ollama...";
+    
+    // Probar primero el endpoint proxy del servidor local
+    fetch('/api/status')
+      .then(function(res){ return res.json(); })
+      .then(function(data){
+        if(data && data.ollama && data.ollama.online){
+          ollamaOnline = true;
+          if(dot) dot.className = "dot online";
+          var running = data.ollama.running || [];
+          if(running.length){
+            var active = running.map(function(model){
+              var processor = model.size_vram > 0
+                ? (model.size > 0 && model.size_vram < model.size ? "GPU + CPU" : "GPU")
+                : "CPU";
+              return model.name + " · " + processor;
+            });
+            if(txt) txt.textContent = "En uso: " + active.join(", ");
+          } else {
+            if(txt) txt.textContent = "Ollama conectado · listo";
+          }
+          if(data.ollama.models && data.ollama.models.length){
+            actualizarModelosDropdown(data.ollama.models);
+          }
+        } else {
+          probarOllamaDirecto();
+        }
+      })
+      .catch(function(){
+        probarOllamaDirecto();
+      });
+  }
+
+  // Actualizar estado solo cuando el modal y la pestaña de chat están visibles
+  if(window.setInterval){
+    window.setInterval(function(){
+      if(ollamaOnline && !$("modal-tutor").classList.contains("hidden") && !$("pane-chat").classList.contains("hidden")){
+        verificarOllamaStatus(true);
+      }
+    }, 5000);
+  }
+
+  function probarOllamaDirecto(){
+    var dot = $("ollama-status-dot");
+    var txt = $("ollama-status-text");
+    fetch('http://localhost:11434/api/tags')
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        ollamaOnline = true;
+        dot.className = "dot online";
+        txt.textContent = "Ollama conectado · estado de GPU no disponible";
+        if(d.models) actualizarModelosDropdown(d.models.map(function(m){ return m.name; }));
+      })
+      .catch(function(){
+        ollamaOnline = false;
+        dot.className = "dot offline";
+        txt.textContent = "Ollama desconectado";
+      });
+  }
+
+  function actualizarModelosDropdown(models){
+    var select = $("ollama-model-select");
+    var actual = select.value;
+    var preferido = models.indexOf(actual) >= 0
+      ? actual
+      : (models.indexOf("qwen3:4b-instruct") >= 0 ? "qwen3:4b-instruct" : models[0]);
+    select.innerHTML = "";
+    models.forEach(function(m){
+      var opt = document.createElement("option");
+      opt.value = m;
+      opt.textContent = m;
+      if(m === preferido) opt.selected = true;
+      select.appendChild(opt);
+    });
+  }
+
+  function actualizarChipsChat(){
+    var sinResponder = (st.modo && !$("view-quiz").classList.contains("hidden") && !st.bloqueado);
+    var hayItem = !!(currentTutorItem && currentTutorItem.q);
+    var cTrampas = $("chip-trampas");
+    var cPaso = $("chip-paso");
+    var cAnalogia = $("chip-analogia");
+    var cSimilar = $("chip-similar");
+    if(cTrampas){
+      cTrampas.textContent = !hayItem ? "Resumen EGEL del tema" : (sinResponder ? "Dame una pista sin spoiler" : "Explica las otras opciones");
+    }
+    if(cPaso){
+      cPaso.textContent = !hayItem ? "Trampas frecuentes CENEVAL" : (sinResponder ? "¿Qué regla clave aplica?" : "Muestra los pasos");
+    }
+    if(cAnalogia){
+      cAnalogia.textContent = "Dame una analogía";
+    }
+    if(cSimilar){
+      cSimilar.textContent = "Crea otra pregunta";
+    }
+  }
+
+  function abrirTutorPregunta(item){
+    currentTutorItem = item;
+    var q = item ? item.q : null;
+    if(!q) return;
+
+    var areaInfo = AREAS[q.area];
+    $("modal-area-pill").textContent = areaInfo ? areaInfo.nombre : q.area;
+    $("tutor-tema-title").textContent = q.tema || "Concepto clave del reactivo";
+
+    var leccion = q.leccion || {};
+    $("tutor-desc-concepto").textContent = leccion.concepto || q.why;
+    $("tutor-desc-regla").textContent = leccion.regla || "Identifica el concepto clave y descarta las alternativas trampa.";
+    $("tutor-desc-pasos").textContent = leccion.pasos || ("Respuesta correcta: " + obtenerTextoCorrecto(q) + ". " + q.why);
+
+    // Andamiaje sin spoiler: antes de responder ocultamos los pasos que revelan la respuesta
+    var sinResponder = (st.modo && !$("view-quiz").classList.contains("hidden") && !st.bloqueado);
+    $("tutor-card-razonamiento").classList.toggle("hidden", !!sinResponder);
+    $("tutor-card-ejemplo").classList.add("hidden");
+    $("btn-volver-pregunta-tema").classList.add("hidden");
+    $("btn-tutor-resolver").classList.toggle("hidden", !sinResponder || (item.tipo && item.tipo !== "single"));
+    $("btn-tutor-entendido").textContent = sinResponder ? "Volver e intentar responder" : "Cerrar";
+
+    // Limpiar buscador
+    $("tutor-search-input").value = "";
+    $("tutor-search-list").classList.add("hidden");
+    $("btn-clear-search").classList.add("hidden");
+
+    // Mostrar el tema actual en el chat
+    var log = $("chat-messages");
+    log.innerHTML = 
+      '<div class="chat-bubble bot">' +
+        'Tema: <strong>' + escapeHtml(q.tema || 'reactivo actual') + '</strong>. ' +
+        (sinResponder ? 'Modo socrático activo: te daré pistas sin revelar la respuesta.' : 'Puedes preguntar por qué las otras opciones eran trampas o probar el Modo Feynman.') +
+      '</div>';
+    actualizarChipsChat();
+
+    switchTab('leccion');
+    $("modal-tutor").classList.remove("hidden");
+    $("modal-scroll-body").scrollTop = 0;
+  }
+
+  function abrirTutorTema(temaObj){
+    if(!temaObj) return;
+    var areaInfo = AREAS[temaObj.area];
+    $("modal-area-pill").textContent = areaInfo ? areaInfo.nombre : temaObj.area;
+    $("tutor-tema-title").textContent = temaObj.tema;
+    $("tutor-desc-concepto").textContent = temaObj.concepto;
+    $("tutor-desc-regla").textContent = temaObj.regla;
+    $("tutor-desc-pasos").textContent = temaObj.pasos;
+
+    var enQuizActivo = !!(st.modo && !$("view-quiz").classList.contains("hidden"));
+    var sinResponder = enQuizActivo && !st.bloqueado;
+    var mismoTemaActivo = !!(enQuizActivo && currentTutorItem && currentTutorItem.q && currentTutorItem.q.tema === temaObj.tema);
+
+    if(enQuizActivo && currentTutorItem && !mismoTemaActivo){
+      $("btn-volver-pregunta-tema").classList.remove("hidden");
+    } else {
+      $("btn-volver-pregunta-tema").classList.add("hidden");
+    }
+
+    // Evitar fuga de spoiler si el usuario busca el mismo tema de la pregunta activa antes de contestar
+    if(temaObj.reactivo_ejemplo && !(sinResponder && mismoTemaActivo)){
+      $("tutor-card-ejemplo").classList.remove("hidden");
+      var ej = temaObj.reactivo_ejemplo;
+      var qLimpia = String(ej.q || "").replace(/\{\{\d+\}\}/g, "_____");
+      $("tutor-ejemplo-content").innerHTML =
+        '<p style="margin:0 0 8px;font-weight:600">' + escapeHtml(qLimpia) + '</p>' +
+        '<div style="font-size:13.5px;color:var(--ok);margin-bottom:6px"><strong>Respuesta correcta:</strong> ' + escapeHtml(obtenerTextoCorrecto(ej)) + '</div>' +
+        '<div style="font-size:13px;color:var(--muted)">' + escapeHtml(ej.why) + '</div>';
+    } else {
+      $("tutor-card-ejemplo").classList.add("hidden");
+    }
+
+    if(!enQuizActivo){
+      // En estudio libre sí mostramos los pasos de razonamiento
+      $("tutor-card-razonamiento").classList.toggle("hidden", !temaObj.pasos);
+      $("btn-tutor-resolver").classList.add("hidden");
+      $("btn-tutor-entendido").textContent = "Cerrar";
+    } else {
+      $("tutor-card-razonamiento").classList.toggle("hidden", sinResponder && mismoTemaActivo);
+      var puedeResolver = sinResponder && currentTutorItem && (!currentTutorItem.tipo || currentTutorItem.tipo === "single");
+      $("btn-tutor-resolver").classList.toggle("hidden", !puedeResolver);
+      $("btn-tutor-entendido").textContent = sinResponder ? "Volver a responder" : "Cerrar";
+    }
+    actualizarChipsChat();
+
+    switchTab('leccion');
+    $("modal-tutor").classList.remove("hidden");
+    $("modal-scroll-body").scrollTop = 0;
+  }
+
+  function cerrarTutor(){
+    $("modal-tutor").classList.add("hidden");
+    $("tutor-search-list").classList.add("hidden");
+    $("tutor-search-input").value = "";
+    $("btn-clear-search").classList.add("hidden");
+  }
+
+  function abrirBibliotecaGeneral(){
+    if(!st.modo || $("view-quiz").classList.contains("hidden")){
+      currentTutorItem = null;
+      var log = $("chat-messages");
+      if(log){
+        log.innerHTML = '<div class="chat-bubble bot">Estudio libre activo: pregunta cualquier concepto del EGEL Plus COMPU o busca en tus PDFs locales.</div>';
+      }
+    }
+    var primerTema = (window.BIBLIOTECA_TEMAS && window.BIBLIOTECA_TEMAS[0]) || {
+      tema:"Buscar un tema",
+      area:"algoritmia",
+      concepto:"Busca temas como árboles AVL, direccionamiento IP, modelo OSI, normalización SQL, lógica difusa o queísmo.",
+      regla:"La búsqueda revisa los títulos, conceptos y explicaciones.",
+      pasos:"Escribe un concepto en el campo de búsqueda."
+    };
+    abrirTutorTema(primerTema);
+    setTimeout(function(){
+      var inp = $("tutor-search-input");
+      if(inp && inp.focus) inp.focus();
+    }, 100);
+  }
+
+  function escapeHtml(value){
+    return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+
+  function renderInlineMarkdown(value){
+    var codeParts = [];
+    var html = escapeHtml(value).replace(/`([^`]+)`/g, function(_, code){
+      var marker = "\u0000CODE" + codeParts.length + "\u0000";
+      codeParts.push(code);
+      return marker;
+    });
+    html = html.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+      .replace(/__(.+?)__/g,"<strong>$1</strong>")
+      .replace(/~~(.+?)~~/g,"<del>$1</del>")
+      .replace(/\*(?!\s)([^\*\n]+?)\*/g,"<em>$1</em>")
+      .replace(/(^|[\s(])_(?!\s)([^_\n]+?)_(?=$|[\s.,;:!?)])/g,"$1<em>$2</em>");
+    codeParts.forEach(function(code,index){
+      html = html.replace("\u0000CODE" + index + "\u0000", "<code>" + code + "</code>");
+    });
+    return html;
+  }
+
+  function renderMarkdown(value){
+    var lines = String(value || "").replace(/\r/g,"").split("\n");
+    var output = [], paragraph = [], listType = null, listItems = [], quote = [];
+    function flushParagraph(){
+      if(paragraph.length){ output.push("<p>" + paragraph.map(renderInlineMarkdown).join("<br>") + "</p>"); paragraph = []; }
+    }
+    function flushList(){
+      if(listType){ output.push("<" + listType + ">" + listItems.map(function(item){ return "<li>" + renderInlineMarkdown(item) + "</li>"; }).join("") + "</" + listType + ">"); }
+      listType = null; listItems = [];
+    }
+    function flushQuote(){
+      if(quote.length){ output.push("<blockquote>" + quote.map(function(line){ return "<p>" + renderInlineMarkdown(line) + "</p>"; }).join("") + "</blockquote>"); quote = []; }
+    }
+    function flushTextBlocks(){ flushParagraph(); flushList(); flushQuote(); }
+    function cells(line){ return line.trim().replace(/^\|/g,"").replace(/\|$/g,"").split("|").map(function(cell){ return cell.trim(); }); }
+
+    for(var i=0;i<lines.length;i++){
+      var line = lines[i];
+      if(/^\s*```/.test(line)){
+        flushTextBlocks();
+        var code = [];
+        i++;
+        while(i<lines.length && !/^\s*```/.test(lines[i])) code.push(lines[i++]);
+        output.push("<pre><code>" + escapeHtml(code.join("\n")) + "</code></pre>");
+        continue;
+      }
+      if(!line.trim()){ flushTextBlocks(); continue; }
+      var tableSep = i+1<lines.length && /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(lines[i+1]);
+      if(line.indexOf("|")>=0 && tableSep){
+        flushTextBlocks();
+        var headers = cells(line);
+        output.push("<table><thead><tr>" + headers.map(function(cell){ return "<th>" + renderInlineMarkdown(cell) + "</th>"; }).join("") + "</tr></thead><tbody>");
+        i += 2;
+        while(i<lines.length && lines[i].trim() && lines[i].indexOf("|")>=0){
+          output.push("<tr>" + cells(lines[i]).map(function(cell){ return "<td>" + renderInlineMarkdown(cell) + "</td>"; }).join("") + "</tr>");
+          i++;
+        }
+        output.push("</tbody></table>");
+        i--;
+        continue;
+      }
+      var heading = line.match(/^\s{0,3}(#{1,3})\s+(.+)$/);
+      if(heading){ flushTextBlocks(); var level=heading[1].length; output.push("<h"+level+">"+renderInlineMarkdown(heading[2])+"</h"+level+">"); continue; }
+      if(/^\s{0,3}([-*_]\s*){3,}$/.test(line)){ flushTextBlocks(); output.push("<hr>"); continue; }
+      var quoteLine = line.match(/^\s*&gt;\s?(.*)$/) || line.match(/^\s*>\s?(.*)$/);
+      if(quoteLine){ flushParagraph(); flushList(); quote.push(quoteLine[1]); continue; }
+      var listLine = line.match(/^\s*(?:([-*+])\s+|(\d+\.)\s+)(.+)$/);
+      if(listLine){
+        flushParagraph(); flushQuote();
+        var nextType = listLine[2] ? "ol" : "ul";
+        if(listType && listType!==nextType) flushList();
+        listType = nextType; listItems.push(listLine[3]); continue;
+      }
+      flushList(); flushQuote(); paragraph.push(line);
+    }
+    flushTextBlocks();
+    return output.join("");
+  }
+
+  // ---------- Chat en vivo con Ollama, RAG local y Caché segura ----------
+  var chatAbortCtrl = null;
+  var chatEnCurso = false;
+
+  function setChatBusy(busy){
+    chatEnCurso = !!busy;
+    if($("btn-chat-send")) $("btn-chat-send").disabled = chatEnCurso;
+    if($("btn-chat-stop")) $("btn-chat-stop").classList.toggle("hidden", !chatEnCurso);
+    var chips = $("prompt-chips-row") ? $("prompt-chips-row").querySelectorAll(".chip") : [];
+    chips.forEach(function(c){ c.disabled = chatEnCurso; });
+  }
+
+  function guardarCacheIA(clave, texto, fuentes){
+    // Recargar el store fresco para evitar sobrescribir progreso SRS mientras hacía streaming
+    var fresh = loadStore();
+    if(!fresh.cache_ia) fresh.cache_ia = {};
+    fresh.cache_ia[clave] = { text: texto, sources: fuentes || [], ts: Date.now() };
+    var keys = Object.keys(fresh.cache_ia);
+    if(keys.length > 80){
+      keys.sort(function(a,b){
+        var ta = (fresh.cache_ia[a] && fresh.cache_ia[a].ts) || 0;
+        var tb = (fresh.cache_ia[b] && fresh.cache_ia[b].ts) || 0;
+        return ta - tb;
+      });
+      keys.slice(0, keys.length - 80).forEach(function(oldK){ delete fresh.cache_ia[oldK]; });
+    }
+    saveStore(fresh);
+  }
+
+  function enviarMensajeChat(textoPregunta, forzarRegen){
+    if(!textoPregunta) return;
+    if(chatEnCurso){ toast("Espera a que termine la respuesta actual o pulsa Detener."); return; }
+    var log = $("chat-messages");
+
+    // 1. Burbuja del usuario
+    var uBubble = document.createElement("div");
+    uBubble.className = "chat-bubble user";
+    uBubble.textContent = textoPregunta;
+    log.appendChild(uBubble);
+    log.scrollTop = log.scrollHeight;
+
+    // 2. Contexto y clave de caché (incluye modoSocratico, usarRag, modelo y selección para cero spoilers)
+    var item = currentTutorItem ? currentTutorItem.q : null;
+    var modelo = ($("ollama-model-select") && $("ollama-model-select").value) || "qwen3:4b-instruct";
+    var chkRag = $("chk-usar-rag");
+    var usarRag = chkRag ? !!chkRag.checked : true;
+    var modoSocratico = !!(st.modo && !$("view-quiz").classList.contains("hidden") && !st.bloqueado);
+    var claveCache = [
+      "v2",
+      item ? item.id : "libre",
+      modoSocratico ? "soc" : "full",
+      usarRag ? "rag" : "norag",
+      modelo,
+      (!modoSocratico && st.ultimaSeleccionTxt) ? st.ultimaSeleccionTxt.slice(0, 30) : "",
+      textoPregunta.toLowerCase().trim()
+    ].join("|");
+
+    function mostrarRespuestaTutor(elemento, texto, conCursor){
+      elemento.innerHTML = renderMarkdown(texto);
+      if(conCursor){
+        var cursor = document.createElement("span");
+        cursor.className = "streaming-cursor";
+        elemento.appendChild(cursor);
+      }
+    }
+
+    function anexarFuentesRAG(elemento, fuentes){
+      if(!fuentes || !fuentes.length) return;
+      var wrap = document.createElement("div");
+      wrap.className = "rag-sources";
+      wrap.innerHTML = '<span>Fuentes locales:</span> ' + fuentes.map(function(f){
+        return '<a class="rag-source-link" href="' + encodeURI(f.ruta) + '" target="_blank" rel="noopener">' +
+          escapeHtml(f.titulo + " · " + f.ubicacion) + '</a>';
+      }).join(" ");
+      elemento.appendChild(wrap);
+    }
+
+    var storeRead = loadStore();
+    var cached = (!forzarRegen && storeRead.cache_ia) ? storeRead.cache_ia[claveCache] : null;
+    if(cached){
+      var cachedText = typeof cached === "string" ? cached : (cached.text || "");
+      var cachedSources = (typeof cached === "object" && Array.isArray(cached.sources)) ? cached.sources : [];
+      var cBubble = document.createElement("div");
+      cBubble.className = "chat-bubble bot cache";
+      var headRow = document.createElement("div");
+      var indicadorCache = document.createElement("span");
+      indicadorCache.className = "cache-indicator";
+      indicadorCache.textContent = "Respuesta guardada";
+      var btnRegen = document.createElement("button");
+      btnRegen.type = "button";
+      btnRegen.className = "btn-regen-cache";
+      btnRegen.textContent = "Regenerar";
+      btnRegen.addEventListener("click", function(){ enviarMensajeChat(textoPregunta, true); });
+      headRow.appendChild(indicadorCache);
+      headRow.appendChild(btnRegen);
+      cBubble.appendChild(headRow);
+      var cacheContenido = document.createElement("div");
+      cacheContenido.className = "markdown";
+      cacheContenido.innerHTML = renderMarkdown(cachedText);
+      cBubble.appendChild(cacheContenido);
+      anexarFuentesRAG(cBubble, cachedSources);
+      log.appendChild(cBubble);
+      log.scrollTop = log.scrollHeight;
+      return;
+    }
+
+    // 3. Crear burbuja bot con cursor
+    var bBubble = document.createElement("div");
+    bBubble.className = "chat-bubble bot markdown";
+    mostrarRespuestaTutor(bBubble, "", true);
+    log.appendChild(bBubble);
+    log.scrollTop = log.scrollHeight;
+
+    // 4. Armar el prompt con RAG Grounding
+    var contextoRAG = "";
+    if(item){
+      contextoRAG = "Reactivo de práctica (" + item.tema + "):\n" +
+        (item.texto ? "Contexto: " + item.texto + "\n" : "") +
+        "Pregunta: " + item.q + "\n" +
+        "Opciones: " + item.opts.map(function(o, idx){ return (idx+1) + ") " + o; }).join(" | ") + "\n";
+      if(!modoSocratico){
+        contextoRAG += "Respuesta correcta: " + obtenerTextoCorrecto(item) + "\n" +
+          (st.ultimaSeleccionTxt ? "Opción elegida por el estudiante: " + st.ultimaSeleccionTxt + "\n" : "") +
+          "Explicación disponible: " + item.why + "\n\n";
+      } else {
+        contextoRAG += "Concepto clave: " + (item.leccion ? item.leccion.concepto : "") + "\n\n";
+      }
+    }
+
+    var systemPrompt = modoSocratico
+      ? "Eres un profesor paciente y claro para el EGEL Plus COMPU. El estudiante puede estar aprendiendo el tema desde cero. Responde en español sencillo en máximo 120 palabras siguiendo estos pasos: 1) Explica el concepto base en palabras simples con 1 ejemplo cotidiano concreto (sin jerga sin explicar). 2) Da 1 pista práctica para razonar el problema SIN revelar ni insinuar qué inciso u opción elegir. Reglas estrictas: haz como máximo UNA pregunta corta al final; NUNCA encadenes varias preguntas ni repitas la misma idea con otras palabras."
+      : "Eres un profesor paciente y experto del examen EGEL Plus en Ciencias Computacionales (COMPU). Responde en español claro, directo y desde cero para ayudar al estudiante a alcanzar Sobresaliente. Usa 1 ejemplo o analogía cotidiana, explica por qué funciona la respuesta correcta, señala la trampa típica de CENEVAL y evita rodeos o repeticiones. Apóyate en el material de referencia local sin inventar datos. Si el estudiante pide Modo Feynman, evalúa qué acertó, qué le faltó y cómo mejorarlo.";
+    
+    var fullPrompt = contextoRAG + "Pregunta del estudiante:\n" + textoPregunta;
+    var ragQuery = (item ? (item.tema + " " + textoPregunta) : textoPregunta);
+    var ragArea = item ? item.area : "";
+    var ragSources = [];
+
+    setChatBusy(true);
+    chatAbortCtrl = (typeof AbortController === "function") ? new AbortController() : null;
+    var fetchOpts = function(bodyObj){
+      var o = {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(bodyObj)
+      };
+      if(chatAbortCtrl) o.signal = chatAbortCtrl.signal;
+      return o;
+    };
+
+    fetch("/api/chat", fetchOpts({
+      model: modelo,
+      prompt: fullPrompt,
+      system: systemPrompt,
+      usar_rag: usarRag,
+      rag_query: ragQuery,
+      area: ragArea,
+      think: false,
+      stream: true
+    })).then(function(response){
+      if(!response.ok){
+        return fetch('http://localhost:11434/api/generate', fetchOpts({
+          model: modelo,
+          prompt: fullPrompt,
+          system: systemPrompt,
+          think: false,
+          stream: true
+        }));
+      }
+      var hdr = response.headers && response.headers.get ? response.headers.get('X-RAG-Sources') : null;
+      if(hdr){
+        try{ ragSources = JSON.parse(decodeURIComponent(hdr)); }catch(e){ ragSources = []; }
+      }
+      return response;
+    }).then(function(resp){
+      var reader = resp.body.getReader();
+      var decoder = new TextDecoder("utf-8");
+      var accumulated = "";
+      var ndjsonBuf = "";
+
+      function procesarLineas(final){
+        var parts = ndjsonBuf.split('\n');
+        ndjsonBuf = final ? "" : parts.pop();
+        parts.forEach(function(l){
+          var trimmed = l.trim();
+          if(!trimmed) return;
+          try{
+            var parsed = JSON.parse(trimmed);
+            if(parsed.response){
+              accumulated += parsed.response;
+              mostrarRespuestaTutor(bBubble, accumulated, !final);
+              log.scrollTop = log.scrollHeight;
+            }
+          }catch(e){}
+        });
+      }
+
+      function readChunk(){
+        reader.read().then(function(result){
+          if(result.done){
+            ndjsonBuf += decoder.decode();
+            procesarLineas(true);
+            mostrarRespuestaTutor(bBubble, accumulated || "(Sin respuesta del modelo)", false);
+            anexarFuentesRAG(bBubble, ragSources);
+            if(accumulated.trim()) guardarCacheIA(claveCache, accumulated, ragSources);
+            setChatBusy(false);
+            chatAbortCtrl = null;
+            return;
+          }
+          ndjsonBuf += decoder.decode(result.value, {stream: true});
+          procesarLineas(false);
+          readChunk();
+        }).catch(function(err){
+          setChatBusy(false);
+          chatAbortCtrl = null;
+          if(err && err.name === "AbortError"){
+            mostrarRespuestaTutor(bBubble, accumulated + "\n\n*(Generación detenida)*", false);
+            anexarFuentesRAG(bBubble, ragSources);
+          } else {
+            bBubble.textContent = "Error durante la lectura del stream: " + (err ? err.message : "");
+          }
+        });
+      }
+      readChunk();
+    }).catch(function(err){
+      setChatBusy(false);
+      chatAbortCtrl = null;
+      if(err && err.name === "AbortError"){
+        bBubble.textContent = "Consulta cancelada.";
+      } else {
+        bBubble.textContent = "No se pudo conectar con Ollama: " + err.message;
+      }
+    });
+  }
+
+  // ---------- Flashcards rápidas (100% offline) ----------
+  var flashDeck = [];
+  var flashIdx = 0;
+  var flashVolteada = false;
+
+  function construirFlashDeck(area){
+    var fuente = (window.BIBLIOTECA_TEMAS || []).slice();
+    if(area && area !== "todas"){
+      fuente = fuente.filter(function(t){ return t.area === area; });
+    }
+    flashDeck = shuffle(fuente);
+    flashIdx = 0;
+    pintarFlashcard();
+  }
+  function pintarFlashcard(){
+    var modal = $("modal-flashcards");
+    if(!modal) return;
+    if(!flashDeck.length){
+      if($("flash-title")) $("flash-title").textContent = "Sin tarjetas disponibles en esta área.";
+      return;
+    }
+    var card = flashDeck[flashIdx];
+    flashVolteada = false;
+    var areaNom = (AREAS[card.area] && AREAS[card.area].nombre) || card.area;
+    if($("flash-area-pill")) $("flash-area-pill").textContent = areaNom;
+    if($("flash-counter")) $("flash-counter").textContent = (flashIdx + 1) + " / " + flashDeck.length;
+    if($("flash-side-label")) $("flash-side-label").textContent = "Frente · Intenta recordar el concepto y la regla clave";
+    if($("flash-title")) $("flash-title").textContent = card.tema;
+    if($("flash-concepto")) $("flash-concepto").textContent = card.concepto;
+    if($("flash-regla")) $("flash-regla").innerHTML = "<strong>Clave EGEL:</strong> " + escapeHtml(card.regla);
+    if($("flash-back")) $("flash-back").classList.add("hidden");
+    if($("flash-tap-hint")) $("flash-tap-hint").classList.remove("hidden");
+  }
+  function voltearFlashcard(){
+    flashVolteada = !flashVolteada;
+    if($("flash-back")) $("flash-back").classList.toggle("hidden", !flashVolteada);
+    if($("flash-tap-hint")) $("flash-tap-hint").classList.toggle("hidden", flashVolteada);
+    if($("flash-side-label")) $("flash-side-label").textContent = flashVolteada ? "Reverso · Concepto y regla para el examen" : "Frente · Intenta recordar el concepto y la regla clave";
+  }
+  function avanzarFlashcard(repasarPronto){
+    if(!flashDeck.length) return;
+    var actual = flashDeck[flashIdx];
+    if(repasarPronto && flashDeck.length > 3){
+      // Reinsertar 3 posiciones más adelante para repetición inmediata
+      flashDeck.splice(Math.min(flashIdx + 4, flashDeck.length), 0, actual);
+    }
+    flashIdx = (flashIdx + 1) % flashDeck.length;
+    pintarFlashcard();
+  }
+  function abrirFlashcards(){
+    var sel = $("flash-area-filter");
+    construirFlashDeck(sel ? sel.value : "todas");
+    if($("modal-flashcards")) $("modal-flashcards").classList.remove("hidden");
+  }
+  function cerrarFlashcards(){
+    if($("modal-flashcards")) $("modal-flashcards").classList.add("hidden");
+  }
+
+  // ---------- eventos ----------
+  $("btn-theme-toggle").addEventListener("click", function(){
+    var dark = document.documentElement && document.documentElement.getAttribute("data-theme") === "dark";
+    applyTheme(!dark, true);
+  });
+  $("btn-next").addEventListener("click", siguiente);
+
+  $("btn-salir").addEventListener("click", function(){
+    if(confirm("¿Salir de la sesión? Podrás reanudarla luego desde el inicio si lo deseas.")){
+      detenerTimer();
+      currentTutorItem = null;
+      show("inicio");
+      actualizarResumenHistorial();
+      verificarSesionPendiente();
+      pintarDominioHome();
+    }
+  });
+
+  if($("btn-reanudar-sesion")) $("btn-reanudar-sesion").addEventListener("click", reanudarSesionActiva);
+  if($("btn-descartar-sesion")) $("btn-descartar-sesion").addEventListener("click", function(){
+    limpiarSesionActiva();
+    toast("Sesión pendiente descartada.");
+  });
+  if($("btn-practicar-area-debil")) $("btn-practicar-area-debil").addEventListener("click", function(){
+    iniciar(areaMasDebilKey);
+  });
+  if($("btn-reintentar-errores")) $("btn-reintentar-errores").addEventListener("click", function(){
+    if(!ultimosErroresQs.length) return;
+    var poolErr = mapearPool(mezclarConGrupos(ultimosErroresQs.slice()));
+    iniciarConPool("repaso_errores", poolErr, "Reintento de errores (" + poolErr.length + ")");
+  });
+
+  $("btn-repetir").addEventListener("click", function(){
+    if(MODOS[st.modo]) iniciar(st.modo);
+    else iniciar("repaso_srs");
+  });
+  $("btn-inicio").addEventListener("click", function(){
+    show("inicio");
+    actualizarResumenHistorial();
+    verificarSesionPendiente();
+    pintarDominioHome();
+  });
+
+  function abrirHistorial(){ pintarHistorial(); show("historial"); }
+  $("btn-historial").addEventListener("click", abrirHistorial);
+  $("btn-historial-2").addEventListener("click", abrirHistorial);
+  $("btn-volver").addEventListener("click", function(){
+    show("inicio");
+    actualizarResumenHistorial();
+    verificarSesionPendiente();
+    pintarDominioHome();
+  });
+  var btnPractDeb = $("btn-practicar-debiles");
+  if(btnPractDeb) btnPractDeb.addEventListener("click", function(){ iniciar("repaso_srs"); });
+
+  if($("btn-exportar-json")) $("btn-exportar-json").addEventListener("click", function(){
+    try{
+      var dataStr = JSON.stringify(loadStore(), null, 2);
+      var blob = new Blob([dataStr], {type: "application/json"});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "egel_progreso_" + new Date().toISOString().slice(0,10) + ".json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast("Respaldo JSON descargado.");
+    }catch(e){ toast("No se pudo exportar el respaldo."); }
+  });
+  if($("btn-importar-json") && $("inp-importar-json")){
+    $("btn-importar-json").addEventListener("click", function(){ $("inp-importar-json").click(); });
+    $("inp-importar-json").addEventListener("change", function(e){
+      var file = e.target.files && e.target.files[0];
+      if(!file) return;
+      var reader = new FileReader();
+      reader.onload = function(){
+        try{
+          var parsed = JSON.parse(String(reader.result || "{}"));
+          if(!parsed || !Array.isArray(parsed.sesiones)) throw new Error("Formato inválido");
+          if(!parsed.progreso) parsed.progreso = {};
+          if(!parsed.cache_ia) parsed.cache_ia = {};
+          saveStore(parsed);
+          pintarHistorial();
+          actualizarResumenHistorial();
+          pintarDominioHome();
+          toast("Respaldo importado (" + parsed.sesiones.length + " sesiones).");
+        }catch(err){
+          toast("El archivo seleccionado no es un respaldo válido.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+  }
+
+  $("btn-borrar").addEventListener("click", function(){
+    if(confirm("¿Borrar todas las sesiones y progreso SRS guardados? Esta acción no se puede deshacer.")){
+      saveStore({ v:1, sesiones:[], cache_ia:{}, progreso:{} });
+      limpiarSesionActiva();
+      pintarHistorial();
+      actualizarResumenHistorial();
+      pintarDominioHome();
+      toast("Historial borrado.");
+    }
+  });
+
+  // Eventos Flashcards
+  if($("btn-abrir-flashcards")) $("btn-abrir-flashcards").addEventListener("click", abrirFlashcards);
+  if($("btn-cerrar-flashcards")) $("btn-cerrar-flashcards").addEventListener("click", cerrarFlashcards);
+  if($("flash-stage")) $("flash-stage").addEventListener("click", voltearFlashcard);
+  if($("btn-flash-voltear")) $("btn-flash-voltear").addEventListener("click", voltearFlashcard);
+  if($("btn-flash-repasar")) $("btn-flash-repasar").addEventListener("click", function(){ avanzarFlashcard(true); });
+  if($("btn-flash-domino")) $("btn-flash-domino").addEventListener("click", function(){ avanzarFlashcard(false); });
+  if($("flash-area-filter")) $("flash-area-filter").addEventListener("change", function(e){ construirFlashDeck(e.target.value); });
+  if($("modal-flashcards")) $("modal-flashcards").addEventListener("click", function(e){
+    if(e.target === $("modal-flashcards")) cerrarFlashcards();
+  });
+
+  // Eventos del modal tutor y pestañas
+  $("tab-btn-leccion").addEventListener("click", function(){ switchTab('leccion'); });
+  $("tab-btn-chat").addEventListener("click", function(){ actualizarChipsChat(); switchTab('chat'); });
+  if($("tab-btn-biblioteca")) $("tab-btn-biblioteca").addEventListener("click", function(){ switchTab('biblioteca'); });
+  if($("btn-abrir-biblioteca-pdf")) $("btn-abrir-biblioteca-pdf").addEventListener("click", abrirBibliotecaPDF);
+  if($("btn-buscar-tema-pdf")) $("btn-buscar-tema-pdf").addEventListener("click", function(){
+    var tit = $("tutor-tema-title") ? $("tutor-tema-title").textContent : "";
+    switchTab('biblioteca');
+    if($("bib-search-input")) $("bib-search-input").value = tit;
+    buscarEnBibliotecaPDF(tit);
+  });
+  if($("btn-bib-buscar")) $("btn-bib-buscar").addEventListener("click", function(){
+    var inp = $("bib-search-input");
+    buscarEnBibliotecaPDF(inp ? inp.value : "");
+  });
+  if($("bib-search-input")) $("bib-search-input").addEventListener("keydown", function(e){
+    if(e.key === "Enter") buscarEnBibliotecaPDF(e.target.value);
+  });
+  if($("btn-bib-reindex")) $("btn-bib-reindex").addEventListener("click", reindexarBibliotecaPDF);
+  $("btn-cerrar-tutor").addEventListener("click", cerrarTutor);
+  $("btn-tutor-entendido").addEventListener("click", cerrarTutor);
+  if($("modal-tutor")) $("modal-tutor").addEventListener("click", function(e){
+    if(e.target === $("modal-tutor")) cerrarTutor();
+  });
+  $("btn-recheck-ollama").addEventListener("click", function(){ verificarOllamaStatus(false); });
+  if($("btn-chat-stop")) $("btn-chat-stop").addEventListener("click", function(){
+    if(chatAbortCtrl) chatAbortCtrl.abort();
+  });
+
+  $("btn-tutor-resolver").addEventListener("click", function(){
+    if(!st.modo || $("view-quiz").classList.contains("hidden")) {
+      cerrarTutor();
+      return;
+    }
+    cerrarTutor();
+    var item = st.pool[st.idx];
+    if(item && !st.bloqueado && (!item.tipo || item.tipo === "single")){
+      responder(item.correcta, true);
+    }
+  });
+
+  $("btn-tutor-top").addEventListener("click", function(){
+    if(currentTutorItem) abrirTutorPregunta(currentTutorItem);
+  });
+
+  $("btn-explorar-biblioteca").addEventListener("click", abrirBibliotecaGeneral);
+  $("btn-tutor-resultado").addEventListener("click", abrirBibliotecaGeneral);
+
+  $("btn-volver-pregunta-tema").addEventListener("click", function(){
+    if(currentTutorItem) abrirTutorPregunta(currentTutorItem);
+  });
+
+  // Eventos de chat con Ollama
+  $("btn-chat-send").addEventListener("click", function(){
+    var inp = $("chat-user-input");
+    var val = inp.value.trim();
+    if(val){
+      enviarMensajeChat(val);
+      inp.value = "";
+    }
+  });
+
+  $("chat-user-input").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+      var val = e.target.value.trim();
+      if(val){
+        enviarMensajeChat(val);
+        e.target.value = "";
+      }
+    }
+  });
+
+  // Botones de acción rápida / chips (dinámicos + Modo Feynman)
+  if($("chip-desde-cero")) $("chip-desde-cero").addEventListener("click", function(){
+    enviarMensajeChat("Explícame este tema desde cero con palabras muy simples y un ejemplo cotidiano, como si nunca lo hubiera visto.");
+  });
+  $("chip-trampas").addEventListener("click", function(){
+    var txt = $("chip-trampas").textContent;
+    if(txt.indexOf("pista") >= 0) enviarMensajeChat("Dame una pista conceptual sin decirme la opción correcta.");
+    else if(txt.indexOf("Resumen") >= 0) enviarMensajeChat("Dame un resumen de los puntos más evaluados en el EGEL Plus COMPU sobre " + ($("tutor-tema-title").textContent || "este tema") + ".");
+    else enviarMensajeChat("Explica por qué las otras opciones no son correctas.");
+  });
+  $("chip-analogia").addEventListener("click", function(){
+    enviarMensajeChat("Dame una analogía breve para este concepto.");
+  });
+  $("chip-similar").addEventListener("click", function(){
+    enviarMensajeChat("Crea una pregunta similar tipo CENEVAL sobre este tema.");
+  });
+  $("chip-paso").addEventListener("click", function(){
+    var txt = $("chip-paso").textContent;
+    if(txt.indexOf("regla") >= 0) enviarMensajeChat("¿Qué regla clave aplica en este tipo de problema? (sin revelar la respuesta)");
+    else if(txt.indexOf("Trampas") >= 0) enviarMensajeChat("¿Cuáles son las trampas más frecuentes de CENEVAL en este tema?");
+    else enviarMensajeChat("Explica paso a paso cómo resolver este reactivo.");
+  });
+  if($("chip-feynman")) $("chip-feynman").addEventListener("click", function(){
+    var inp = $("chat-user-input");
+    if(!inp) return;
+    var pref = "Evalúa mi explicación (Modo Feynman): ";
+    if(inp.value.indexOf(pref) !== 0) inp.value = pref + inp.value;
+    inp.focus();
+    toast("Escribe en 1–2 líneas tu explicación y presiona Enter para que el agente la evalúe.");
+  });
+
+  // Buscador de temas en el modal (con escapeHtml)
+  var searchTimeout = null;
+  $("tutor-search-input").addEventListener("input", function(e){
+    var val = e.target.value.trim();
+    $("btn-clear-search").classList.toggle("hidden", !val);
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(function(){
+      var resultados = window.buscarTemasEnBiblioteca ? window.buscarTemasEnBiblioteca(val) : [];
+      var lista = $("tutor-search-list");
+      if(!val || resultados.length === 0){
+        if(val.length >= 2){
+          lista.innerHTML = '<div class="tutor-search-empty">No se encontraron temas con "' + escapeHtml(val) + '". Prueba con: hash, pila, AVL, OSI, ACID, normalización, KNN, dequeísmo...</div>';
+          lista.classList.remove("hidden");
+        } else {
+          lista.classList.add("hidden");
+        }
+        return;
+      }
+      var html = '';
+      resultados.slice(0, 10).forEach(function(item, idx){
+        var areaNom = (AREAS[item.area] && AREAS[item.area].corto) || item.area;
+        html += '<div class="tutor-search-item" data-idx="' + idx + '">' +
+          '<div class="item-title">' + escapeHtml(item.tema) + '</div>' +
+          '<span class="item-area">' + escapeHtml(areaNom) + '</span>' +
+        '</div>';
+      });
+      lista.innerHTML = html;
+      lista.classList.remove("hidden");
+
+      var itemEls = lista.querySelectorAll(".tutor-search-item");
+      itemEls.forEach(function(el, i){
+        el.addEventListener("click", function(){
+          abrirTutorTema(resultados[i]);
+          lista.classList.add("hidden");
+        });
+      });
+    }, 120);
+  });
+
+  $("btn-clear-search").addEventListener("click", function(){
+    $("tutor-search-input").value = "";
+    $("tutor-search-list").classList.add("hidden");
+    $("btn-clear-search").classList.add("hidden");
+    $("tutor-search-input").focus();
+  });
+
+  // ---------- calculadora científica no programable, conversor y borrador ----------
+  function abrirCalculadora(){
+    var m = $("modal-calc");
+    if(!m) return;
+    m.classList.remove("hidden");
+    if($("calc-expr") && !$("calc-pane-sci").classList.contains("hidden")) $("calc-expr").focus();
+  }
+  function cerrarCalculadora(){
+    if($("modal-calc")) $("modal-calc").classList.add("hidden");
+  }
+  function cambiarTabCalc(tab){
+    ["sci","bases","pad"].forEach(function(t){
+      if($("calc-tab-" + t)) $("calc-tab-" + t).classList.toggle("active", t === tab);
+      if($("calc-pane-" + t)) $("calc-pane-" + t).classList.toggle("hidden", t !== tab);
+    });
+  }
+  function evaluarExpresionCalc(raw){
+    var expr = String(raw || "").trim();
+    if(!expr) return "0";
+    if(!/^[0-9+\-*/^().,\s_a-zA-Z]+$/.test(expr)) return "Expresión no válida";
+    var fact = function(n){
+      n = Math.round(n);
+      if(n < 0 || n > 170) return NaN;
+      var r = 1; for(var i=2;i<=n;i++) r *= i; return r;
+    };
+    var nCr = function(n, r){ return (r < 0 || r > n) ? 0 : Math.round(fact(n) / (fact(r) * fact(n - r))); };
+    var nPr = function(n, r){ return (r < 0 || r > n) ? 0 : Math.round(fact(n) / fact(n - r)); };
+    var jsExpr = expr
+      .replace(/\^/g, "**")
+      .replace(/\bpi\b/gi, "Math.PI")
+      .replace(/\be\b/g, "Math.E")
+      .replace(/\blog2\s*\(/gi, "Math.log2(")
+      .replace(/\blog10\s*\(/gi, "Math.log10(")
+      .replace(/\bln\s*\(/gi, "Math.log(")
+      .replace(/\bsqrt\s*\(/gi, "Math.sqrt(")
+      .replace(/\babs\s*\(/gi, "Math.abs(")
+      .replace(/\bsin\s*\(/gi, "Math.sin(")
+      .replace(/\bcos\s*\(/gi, "Math.cos(")
+      .replace(/\btan\s*\(/gi, "Math.tan(");
+    // Validar que solo queden identificadores permitidos
+    var stripped = jsExpr.replace(/\b(Math\.(PI|E|log2|log10|log|sqrt|abs|sin|cos|tan)|fact|nCr|nPr)\b/g, "");
+    if(/[a-zA-Z_$]/.test(stripped)) return "Función no soportada";
+    try{
+      var val = (new Function("fact","nCr","nPr","return (" + jsExpr + ");"))(fact, nCr, nPr);
+      if(typeof val !== "number" || !isFinite(val)) return "Error matemático";
+      return String(Math.round(val * 1e10) / 1e10);
+    }catch(e){
+      return "Error de sintaxis";
+    }
+  }
+  function actualizarBasesDesde(valInt, origen){
+    if(isNaN(valInt) || valInt < 0){ return; }
+    if(origen !== "dec" && $("conv-dec")) $("conv-dec").value = valInt.toString(10);
+    if(origen !== "bin" && $("conv-bin")) $("conv-bin").value = valInt.toString(2);
+    if(origen !== "hex" && $("conv-hex")) $("conv-hex").value = valInt.toString(16).toUpperCase();
+    if(origen !== "oct" && $("conv-oct")) $("conv-oct").value = valInt.toString(8);
+  }
+  function actualizarCIDR(){
+    var inp = $("conv-cidr"), out = $("conv-cidr-out");
+    if(!inp || !out) return;
+    var p = clamp(parseInt(inp.value, 10) || 24, 1, 32);
+    var hostBits = 32 - p;
+    var totalIps = Math.pow(2, hostBits);
+    var utiles = hostBits >= 2 ? (totalIps - 2) : (hostBits === 1 ? 2 : 1);
+    var mask = (p === 0) ? 0 : (~0 << hostBits) >>> 0;
+    var maskStr = [(mask >>> 24) & 255, (mask >>> 16) & 255, (mask >>> 8) & 255, mask & 255].join(".");
+    out.textContent = "/" + p + " → Máscara " + maskStr + " · " + hostBits + " bits host · " + totalIps + " IPs · " + utiles + " hosts útiles";
+  }
+
+  if($("btn-prev")) $("btn-prev").addEventListener("click", anterior);
+  if($("btn-flag-top")) $("btn-flag-top").addEventListener("click", toggleBanderaSimulacro);
+  if($("btn-map-top")) $("btn-map-top").addEventListener("click", function(){
+    if($("sim-map-drawer")){
+      $("sim-map-drawer").classList.toggle("hidden");
+      pintarMapaSimulacro();
+    }
+  });
+  if($("btn-sim-close-map")) $("btn-sim-close-map").addEventListener("click", function(){
+    if($("sim-map-drawer")) $("sim-map-drawer").classList.add("hidden");
+  });
+  if($("btn-sim-filter")) $("btn-sim-filter").addEventListener("click", function(){
+    st.simSoloPendientes = !st.simSoloPendientes;
+    pintarMapaSimulacro();
+  });
+  if($("btn-entregar-sim")) $("btn-entregar-sim").addEventListener("click", function(){ entregarSimulacro(false); });
+  if($("btn-calc-top")) $("btn-calc-top").addEventListener("click", abrirCalculadora);
+  if($("btn-cerrar-calc")) $("btn-cerrar-calc").addEventListener("click", cerrarCalculadora);
+  if($("modal-calc")) $("modal-calc").addEventListener("click", function(e){
+    if(e.target === $("modal-calc")) cerrarCalculadora();
+  });
+  if($("calc-tab-sci")) $("calc-tab-sci").addEventListener("click", function(){ cambiarTabCalc("sci"); });
+  if($("calc-tab-bases")) $("calc-tab-bases").addEventListener("click", function(){ cambiarTabCalc("bases"); });
+  if($("calc-tab-pad")) $("calc-tab-pad").addEventListener("click", function(){ cambiarTabCalc("pad"); });
+  if($("calc-keys")){
+    var cBtns = $("calc-keys").querySelectorAll(".calc-btn");
+    cBtns.forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var inp = $("calc-expr");
+        if(!inp) return;
+        var act = btn.getAttribute ? btn.getAttribute("data-act") : "";
+        var ins = btn.getAttribute ? btn.getAttribute("data-ins") : "";
+        if(act === "clear"){ inp.value = ""; if($("calc-result")) $("calc-result").textContent = "= 0"; }
+        else if(act === "back"){ inp.value = inp.value.slice(0, -1); }
+        else if(act === "eval"){ if($("calc-result")) $("calc-result").textContent = "= " + evaluarExpresionCalc(inp.value); }
+        else if(ins){ inp.value += ins; }
+        if($("calc-result") && act !== "clear" && act !== "eval"){
+          var prev = evaluarExpresionCalc(inp.value);
+          if(prev.indexOf("Error") < 0 && prev.indexOf("no ") < 0) $("calc-result").textContent = "= " + prev;
+        }
+        inp.focus();
+      });
+    });
+  }
+  if($("calc-expr")) $("calc-expr").addEventListener("keydown", function(e){
+    if(e.key === "Enter" && $("calc-result")){
+      $("calc-result").textContent = "= " + evaluarExpresionCalc(e.target.value);
+      e.preventDefault();
+    }
+  });
+  if($("conv-dec")) $("conv-dec").addEventListener("input", function(e){ actualizarBasesDesde(parseInt(e.target.value.trim(), 10), "dec"); });
+  if($("conv-bin")) $("conv-bin").addEventListener("input", function(e){ actualizarBasesDesde(parseInt(e.target.value.trim(), 2), "bin"); });
+  if($("conv-hex")) $("conv-hex").addEventListener("input", function(e){ actualizarBasesDesde(parseInt(e.target.value.trim(), 16), "hex"); });
+  if($("conv-oct")) $("conv-oct").addEventListener("input", function(e){ actualizarBasesDesde(parseInt(e.target.value.trim(), 8), "oct"); });
+  if($("conv-cidr")) $("conv-cidr").addEventListener("input", actualizarCIDR);
+  if($("btn-clear-pad")) $("btn-clear-pad").addEventListener("click", function(){ if($("calc-scratchpad")) $("calc-scratchpad").value = ""; });
+
+  // Atajos de teclado (con protección de modificadores e inputs)
+  document.addEventListener("keydown", function(e){
+    var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+    var enInput = (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT");
+
+    if($("modal-calc") && !$("modal-calc").classList.contains("hidden")){
+      if(e.key === "Escape"){ cerrarCalculadora(); e.preventDefault(); }
+      return;
+    }
+
+    if($("modal-flashcards") && !$("modal-flashcards").classList.contains("hidden")){
+      if(e.key === "Escape"){ cerrarFlashcards(); e.preventDefault(); }
+      else if(e.key === " " && !enInput){ voltearFlashcard(); e.preventDefault(); }
+      else if(e.key === "ArrowRight" && !enInput){ avanzarFlashcard(false); e.preventDefault(); }
+      else if(e.key === "ArrowLeft" && !enInput){ avanzarFlashcard(true); e.preventDefault(); }
+      return;
+    }
+
+    if(!$("modal-tutor").classList.contains("hidden")){
+      if(e.key === "Escape"){
+        cerrarTutor();
+        e.preventDefault();
+      }
+      return;
+    }
+
+    if($("view-quiz").classList.contains("hidden")) return;
+    if(enInput || e.ctrlKey || e.metaKey || e.altKey) return;
+
+    if(e.key === "c" || e.key === "C"){
+      abrirCalculadora();
+      e.preventDefault();
+      return;
+    }
+
+    if(st.simulacro && (e.key === "f" || e.key === "F")){
+      toggleBanderaSimulacro();
+      e.preventDefault();
+      return;
+    }
+
+    if(st.simulacro && (e.key === "m" || e.key === "M")){
+      if($("sim-map-drawer")){
+        $("sim-map-drawer").classList.toggle("hidden");
+        pintarMapaSimulacro();
+      }
+      e.preventDefault();
+      return;
+    }
+
+    if(st.simulacro && e.key === "ArrowLeft"){
+      anterior();
+      e.preventDefault();
+      return;
+    }
+
+    if(st.simulacro && e.key === "ArrowRight"){
+      siguiente();
+      e.preventDefault();
+      return;
+    }
+
+    if(e.key === "e" || e.key === "E"){
+      if(!st.simulacro && currentTutorItem){
+        abrirTutorPregunta(currentTutorItem);
+        e.preventDefault();
+      }
+      return;
+    }
+
+    if(e.key === "d" || e.key === "D"){
+      if(!st.bloqueado && pintarPregunta._toggleDudo){
+        pintarPregunta._toggleDudo();
+        e.preventDefault();
+      }
+      return;
+    }
+
+    if(e.key >= "1" && e.key <= "5"){
+      var i = parseInt(e.key, 10) - 1;
+      var botones = pintarPregunta._botones || [];
+      if(botones[i] && !botones[i].disabled){
+        botones[i].click();
+        e.preventDefault();
+      }
+    } else if(e.key === "Enter"){
+      var activeTag = document.activeElement && document.activeElement.tagName ? document.activeElement.tagName.toUpperCase() : "";
+      var activeId = document.activeElement ? document.activeElement.id : "";
+      if(activeTag === "BUTTON" && (activeId === "btn-salir" || activeId === "btn-tutor-top" || activeId === "btn-tutor-banner")){
+        return; // No secuestrar Enter si el foco está en un botón distinto
+      }
+      if(!st.bloqueado && pintarPregunta._confirmarInnov){
+        pintarPregunta._confirmarInnov();
+        e.preventDefault();
+      } else if(!$("btn-next").disabled){
+        siguiente();
+        e.preventDefault();
+      }
+    }
+  });
+
+  // ---------- arranque ----------
+  pintarModos();
+  actualizarResumenHistorial();
+  verificarSesionPendiente();
+  pintarDominioHome();
+  verificarOllamaStatus(false);
+  if(!PERSIST){
+    toast("El navegador no soporta persistencia completa en esta ventana.");
+  }
+})();
+</script>
+</body>
+</html>
