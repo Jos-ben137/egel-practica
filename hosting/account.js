@@ -34,7 +34,7 @@
   function lock() {
     document.documentElement.classList.add("egel-account-locked");
     if (!gate.open) gate.showModal();
-    message.textContent = "Comprobando la cuenta de SARA…";
+    message.textContent = "Comprobando tu sesión…";
   }
 
   async function verifyOwner(resume = true) {
@@ -77,7 +77,7 @@
         body: JSON.stringify({revision, state}),
       });
       if (response.status === 401 || response.status === 403) {
-        status.textContent = "Guardado pendiente. Comprueba tu cuenta de SARA.";
+        status.textContent = "Guardado pendiente. Comprueba tu sesión.";
         void verifyOwner(false);
         return;
       }
@@ -85,7 +85,7 @@
         blocked = true;
         status.textContent = response.status === 409
           ? "El avance cambió en otra pestaña. Exporta tu respaldo antes de recargar."
-          : "Guardado detenido. Exporta tu respaldo y vuelve a entrar con SARA.";
+          : "Guardado detenido. Exporta tu respaldo y vuelve a iniciar sesión.";
         return;
       }
       if (!response.ok) throw Error("save");

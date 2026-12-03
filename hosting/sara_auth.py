@@ -62,8 +62,8 @@ class Config:
 @lru_cache(maxsize=1)
 def config():
     cfg = Config(os.environ["EGEL_ORIGIN"].rstrip("/"),
-                 os.getenv("SARA_PORTAL_URL", "https://auth.ici-labs.com").rstrip("/"),
-                 os.getenv("SARA_IDENTITY_URL", "http://127.0.0.1:8005").rstrip("/"),
+                 os.environ["SARA_PORTAL_URL"].rstrip("/"),
+                 os.environ["SARA_IDENTITY_URL"].rstrip("/"),
                  os.getenv("SARA_CLIENT_ID", "egel-web"), os.getenv("SARA_AUDIENCE", "egel"))
     for origin, schemes in ((cfg.origin, {"https"}), (cfg.portal, {"https"}), (cfg.api, {"https", "http"})):
         url = urlsplit(origin)

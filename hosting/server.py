@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("EGEL_PROGRESS_DB", "/data/progreso.sqlite3"))
 LIBRARY = Path(os.environ.get("EGEL_LIBRARY_DB", "/app/biblioteca.sqlite3"))
 MAX_STATE = 6 * 1024 * 1024
-SESSION_PANEL = """<div class="account-panel"><span id="account-save-status" role="status" aria-live="polite">Avance de tu cuenta SARA</span>
-<button id="account-logout" type="button" class="btn ghost small">Salir de SARA</button></div>"""
+SESSION_PANEL = """<div class="account-panel"><span id="account-save-status" role="status" aria-live="polite">Guardado automático</span>
+<button id="account-logout" type="button" class="btn ghost small">Cerrar sesión</button></div>"""
 
 
 def connect():
@@ -176,7 +176,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self.dispatch()
         except auth.IdentityUnavailable:
-            self.reply(503, {"error": "SARA no está disponible."})
+            self.reply(503, {"error": "No se pudo comprobar la sesión."})
         except OverflowError:
             self.reply(413, {"error": "El respaldo excede el tamaño permitido."})
         except (ValueError, RecursionError):
