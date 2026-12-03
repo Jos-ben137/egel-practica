@@ -12,7 +12,7 @@ Esta carpeta permite indexar libros técnicos y guías en PDF dentro de la base 
    - `03_aplicacion_*.pdf` — Ingeniería de software, lenguajes, bases de datos y seguridad
    - `04_inteligente_*.pdf` — Inteligencia artificial, minería de datos y cómputo distribuido
    - `05_lenguaje_*.pdf` — Comprensión lectora y redacción indirecta
-2. Descarga la **Guía oficial para el sustentante EGEL Plus COMPU** desde [ceneval.edu.mx](https://ceneval.edu.mx/) si deseas indexarla también en la raíz del proyecto.
+2. Descarga la **Guía oficial para el sustentante EGEL Plus COMPU** desde el [catálogo de Ceneval](https://ceneval.edu.mx/examenes-egreso-egel/) y colócala en esta carpeta si deseas consultarla con la aplicación. Los PDF de la raíz quedan fuera del catálogo del tutor.
 3. Ejecuta el indexador (o pulsa **Reindexar PDFs** dentro de la aplicación):
    ```bash
    python3 index_biblioteca.py

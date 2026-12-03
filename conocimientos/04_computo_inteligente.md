@@ -31,7 +31,7 @@
 
 ---
 
-## 4.2 Redes Neuronales y Deep Learning
+## Redes neuronales y aprendizaje profundo (4.1 Inteligencia artificial)
 
 * **Limitación del Perceptrón Simple:** Solo clasifica problemas **linealmente separables**. No puede resolver la función lógica **XOR** (demostrado por Minsky y Papert).
 * **Perceptrón Multicapa (MLP):** Agrega capas ocultas con funciones de activación no lineales, convirtiéndose en un aproximador universal de funciones capaz de modelar cualquier frontera de decisión.
@@ -46,18 +46,18 @@
 
 ---
 
-## 4.3 Minería de Datos y Machine Learning
+## 4.2 Minería de Datos y Machine Learning
 
 ### Proceso KDD (Knowledge Discovery in Databases)
 1. **Selección de Datos:** Identificar subconjuntos y fuentes de interés.
 2. **Preprocesamiento:** Limpieza de ruido, manejo de valores atípicos (*outliers*) e imputación de nulos (media/mediana para continuas, moda para categóricas).
-3. **Transformación:** Estandarización **Z-score** (media = 0, desv = 1; robusta a outliers) o normalización **Min-Max** (rango $[0, 1]$).
+3. **Transformación:** Estandarización **Z-score** (media 0 y desviación estándar 1 en una variable no constante de la muestra usada para ajustarla; sensible a valores atípicos) o normalización **Min-Max** (rango $[0, 1]$).
 4. **Minería de Datos:** Aplicación del algoritmo de aprendizaje (clasificación, regresión, clustering).
 5. **Evaluación / Interpretación:** Validación de patrones útiles extraídos.
 
 ### Algoritmos de Machine Learning
 * **Supervisado (Tiene etiquetas $Y$):**
-  * **Árboles de Decisión (ID3, C4.5):** Selecciona el atributo con **mayor Ganancia de Información** (mayor reducción en la entropía de Shannon) o menor impureza Gini.
+  * **Árboles de decisión.** ID3 evalúa la ganancia de información. C4.5 incorpora la razón de ganancia para ajustar el efecto del número de particiones. CART puede emplear impureza de Gini para clasificar.
   * **KNN (K Vecinos Más Cercanos):** Clasificador perezoso basado en distancia euclidiana. Asigna la clase mayoritaria entre los $K$ vecinos más próximos.
 * **No Supervisado (Sin etiquetas):**
   * **K-Means:** Agrupa en $K$ clusters asignando puntos al centroide más cercano. El número óptimo de $K$ se determina con el **Método del Codo (Elbow Method)** analizando la inercia (WCSS).
@@ -72,7 +72,7 @@
 
 ---
 
-## 4.4 Cómputo Distribuido y Nube
+## 4.3 Cómputo Distribuido y Nube
 
 * **Teorema CAP (Brewer):** En un sistema distribuido con partición de red ($P$), solo se puede garantizar **Consistencia ($C$) o Disponibilidad ($A$)**, pero no ambas simultáneamente.
 * **Modelos de Nube:**

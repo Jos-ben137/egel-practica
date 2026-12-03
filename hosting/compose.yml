@@ -1,0 +1,36 @@
+name: egel-practica
+services:
+  web:
+    image: egel-practica:${RELEASE:?Indica la versión desplegada}
+    build:
+      context: ..
+      dockerfile: hosting/Dockerfile
+    restart: unless-stopped
+    init: true
+    env_file: ${EGEL_CONFIG:?Indica el archivo de configuración privado}
+    volumes:
+      - type: bind
+        source: ${EGEL_DATA:?Indica el directorio de datos persistentes}
+        target: /data
+        bind:
+          create_host_path: false
+    ports:
+      - "127.0.0.1:${EGEL_PORT:-8000}:8000"
+    networks: [identity, gateway]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 160
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/salud',timeout=3).close()"]
+      interval: 15s
+      start_period: 5s
+      timeout: 5s
+      retries: 3
+networks:
+  identity:
+    external: true
+    name: ${EGEL_IDENTITY_NETWORK:?Indica la red del proveedor}
+  gateway:
+    external: true
+    name: ${EGEL_GATEWAY_NETWORK:?Indica la red del gateway}

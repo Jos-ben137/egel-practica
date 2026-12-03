@@ -39,7 +39,8 @@ LENGUAJE_QS = [
       'concepto': 'La fórmula retórica "no X, sino Y" se llama estructura adversativa excluyente: sirve para rechazar una creencia común equivocada (X) y sustituirla de inmediato por la causa verdadera (Y).',
       'regla': '"No... sino..." = refutar una suposición errónea y posicionar la afirmación correcta.',
       'pasos': 'Rechaza el acceso como causa y precisa que la causa son las habilidades.'
-    }
+    },
+    'subarea': '5.1 Comprensión lectora',
   },
   {
     'id': 'e04', 'area': 'lenguaje', 'tema': 'Redacción indirecta: Dequeísmo',
@@ -127,17 +128,18 @@ LENGUAJE_QS = [
       'concepto': 'Los textos argumentativos (como un ensayo, editorial o propuesta técnica) tienen como función principal convencer o persuadir al lector de que la postura defendida es la correcta.',
       'regla': 'Narrativo = contar una historia en el tiempo. Descriptivo = decir cómo es algo. Argumentativo = persuadir o convencer con razones.',
       'pasos': '"Convencer / adoptar una postura" = Persuadir mediante argumentos.'
-    }
+    },
+    'subarea': '5.1 Comprensión lectora',
   },
   {
     'id': 'e12', 'area': 'lenguaje', 'tema': 'Sintaxis: Uso indebido del gerundio de posterioridad',
-    'q': '¿Cuál oración evita el gerundio incorrecto de posterioridad?',
-    'opts': ['Salió de casa, llegando a la escuela a las ocho.', 'Salió de casa y llegó a la escuela a las ocho.', 'Estudió toda la noche, aprobando el examen una semana después.'], 'a': 1,
-    'why': 'El gerundio no debe expresar una acción posterior; deben usarse dos verbos coordinados.',
+    'q': 'Una técnica entregó un informe el lunes. El viernes se inscribió en un curso ajeno al informe. ¿Qué oración expresa con claridad esa cronología?',
+    'opts': ['El lunes entregó el informe, inscribiéndose el viernes en el curso.', 'El lunes entregó el informe y el viernes se inscribió en el curso.', 'Habiéndose inscrito el viernes en el curso, entregó el informe el lunes anterior.'], 'a': 1,
+    'why': 'Los verbos coordinados expresan dos acciones independientes en el orden indicado. El gerundio compuesto de la tercera opción invierte la relación temporal.',
     'leccion': {
-      'concepto': 'En español, el gerundio (-ando, -iendo) solo puede expresar acciones simultáneas o inmediatamente anteriores. Si una acción ocurre DESPUÉS de la otra (primero salió y luego llegó), el gerundio es un error grave de posterioridad.',
-      'regla': 'El gerundio NUNCA debe expresar una consecuencia o acción posterior. Se deben usar dos verbos conjugados unidos por "y".',
-      'pasos': 'Incorrecto: *"chocó, muriendo después"*. Correcto: *"chocó y murió después"*.'
+      'concepto': 'El gerundio puede expresar simultaneidad, sucesión inmediata o una consecuencia lógica. Aquí median varios días y ninguno de los dos hechos explica el otro.',
+      'regla': 'Cuando las acciones están separadas y carecen de vínculo lógico, usa verbos conjugados para expresar la secuencia.',
+      'pasos': 'Localiza qué ocurrió el lunes y qué ocurrió el viernes. Verifica que la redacción preserve ese orden.'
     }
   },
 
@@ -227,33 +229,33 @@ LENGUAJE_QS = [
     'id': 'e20', 'area': 'lenguaje', 'tema': 'Concordancia gramatical: Verbo impersonal "Haber"',
     'q': 'Identifique la oración redactada correctamente:',
     'opts': ['Hubo varios intentos fallidos antes de desplegar el parche.', 'Hubieron varios intentos fallidos antes de desplegar el parche.', 'Habían habido varios intentos fallidos en el servidor.'], 'a': 0,
-    'why': '"Hubo" es la forma correcta del verbo impersonal; "hubieron" solo es correcto como auxiliar en el pretérito anterior ("hubieron terminado"), nunca como impersonal.',
+    'why': 'En el sentido de existir u ocurrir, haber es impersonal y se conjuga en tercera persona del singular, también en tiempos compuestos.',
     'leccion': {
-      'concepto': 'Esta es una de las preguntas fijas del CENEVAL. El verbo "haber" denotando existencia NUNCA se conjuga en plural.',
-      'regla': 'Siempre se dice: "Hubo varios intentos", "Había tres servidores", "Habrá diez convocatorias". NUNCA *"Hubieron"* ni *"Habían"*.',
+      'concepto': 'En «hubo varios intentos», la cantidad de intentos no cambia la forma del verbo impersonal.',
+      'regla': 'Para expresar existencia se escribe «había tres servidores», «ha habido averías» o «habrá dos convocatorias».',
       'pasos': 'Descarta inmediatamente cualquier opción que use "hubieron" o "habían" de existencia.'
     }
   },
   {
     'id': 'e21', 'area': 'lenguaje', 'tema': 'Sintaxis: Corrección del gerundio de posterioridad',
-    'q': '¿Cuál de las siguientes opciones corrige el uso incorrecto del gerundio de posterioridad?',
+    'q': '¿Qué opción narra, mediante dos verbos conjugados, la falla del servidor y su reparación dos días después?',
     'opts': ['El servidor falló durante la madrugada y fue reparado dos días después por el equipo.', 'El servidor falló durante la madrugada, siendo reparado dos días después por el equipo.', 'El servidor falló durante la madrugada, habiendo sido reparado dos días después.'], 'a': 0,
-    'why': 'La reparación ocurrió dos días después de la falla; el gerundio no debe expresar acciones claramente posteriores, por lo que se coordinan dos verbos con "y".',
+    'why': '«Falló» y «fue reparado» sitúan cada hecho en su momento. Las otras versiones introducen la reparación con un gerundio.',
     'leccion': {
-      'concepto': 'El gerundio ("-ando", "-iendo") solo puede expresar acciones simultáneas o inmediatamente anteriores (o consecuencia inmediata), pero nunca un hecho ocurrido mucho después ("dos días después").',
-      'regla': 'Fórmula correcta para acciones sucesivas separadas en el tiempo: Verbo 1 + y + Verbo 2 ("falló y fue reparado").',
-      'pasos': 'Evita el gerundio de posterioridad ("siendo reparado dos días después") y elige los verbos coordinados ("y fue reparado").'
+      'concepto': 'Una coordinación permite asignar una fecha distinta a cada acción. El gerundio compuesto «habiendo sido reparado» normalmente indica una acción anterior al verbo principal.',
+      'regla': 'Si el informe pide dos predicados conjugados, identifica el verbo de cada predicado y verifica su orden temporal.',
+      'pasos': 'Comprueba que se narre primero la falla y después la reparación.'
     }
   },
   {
-    'id': 'e22', 'area': 'lenguaje', 'tema': 'Sintaxis: Gerundio adjetival o especificativo (incorrecto)',
-    'q': 'Identifique la opción que evita el uso incorrecto del gerundio con valor de adjetivo especificativo:',
-    'opts': ['Se publicó un manual que explica los protocolos de respaldo.', 'Se publicó un manual explicando los protocolos de respaldo.', 'Se aprobó una normativa regulando el acceso remoto al servidor.'], 'a': 0,
-    'why': 'La RAE condena el gerundio especificativo modificando a un sustantivo ("manual explicando"); debe sustituirse por una oración de relativo ("que explica").',
+    'id': 'e22', 'area': 'lenguaje', 'tema': 'Sintaxis: oraciones de relativo y relaciones temporales',
+    'q': '¿Qué redacción emplea una oración de relativo para especificar el contenido del manual?',
+    'opts': ['Se publicó un manual que explica los protocolos de respaldo.', 'El equipo explicó los protocolos mientras publicaba el manual.', 'Se explicaron los protocolos después de publicar el manual.'], 'a': 0,
+    'why': 'La subordinada «que explica los protocolos de respaldo» modifica directamente a «un manual». Las otras dos opciones expresan cuándo ocurrió una acción.',
     'leccion': {
-      'concepto': 'El llamado "gerundio del BOE" o adjetival ("ley regulando...", "manual explicando...") es un error sintáctico grave en español normativo (salvo excepciones fijadas como "agua hirviendo" o "clavo ardiendo").',
-      'regla': 'Sustantivo + gerundio especificativo es incorrecto -> reemplázalo por "que + verbo conjugado" ("manual que explica").',
-      'pasos': 'Descarta "manual explicando" y "normativa regulando"; elige la oración de relativo "que explica".'
+      'concepto': 'Una oración de relativo puede precisar el contenido de un documento. Un gerundio puede expresar una acción simultánea o aparecer en otras construcciones admitidas, como «una foto del equipo trabajando».',
+      'regla': 'Para precisar qué documento se publica, busca una subordinada que describa ese sustantivo.',
+      'pasos': 'Identifica «manual» y busca qué parte de la frase indica lo que el manual explica.'
     }
   },
   {
@@ -673,25 +675,25 @@ LENGUAJE_QS = [
     }
   },
   {
-    'id': 'e58', 'area': 'lenguaje', 'tema': 'Redacción indirecta (Gramatical - DPD 2005): Concordancia con distinto género',
-    'q': 'Elija el enunciado que presenta concordancia gramatical correcta según la norma académica (DPD):',
-    'opts': ['La chamarra y el pantalón los compraron en una tienda deportiva.', 'El zapato y la blusa blanca se dañaron y las tuvieron que reparar.', 'El vestido y las medias son negras; lucen elegantes.'], 'a': 0,
-    'why': 'Cuando un pronombre o adjetivo se refiere a dos sustantivos coordinados de distinto género gramatical (femenino + masculino), debe concordar en plural masculino ("los", "negros").',
+    'id': 'e58', 'area': 'lenguaje', 'tema': 'Redacción indirecta: concordancia de género y número',
+    'q': 'El catálogo y la revista se enviaron al mismo taller. ¿Qué oración concuerda con ambos documentos?',
+    'opts': ['El catálogo y la revista quedaron encuadernados.', 'El catálogo y la revista quedaron encuadernadas.', 'El catálogo y la revista quedó encuadernado.'], 'a': 0,
+    'why': 'El sujeto coordinado exige un verbo plural. El participio se refiere a dos sustantivos de distinto género y toma el masculino plural.',
     'leccion': {
-      'concepto': 'Según el Diccionario panhispánico de dudas (2005) —referencia oficial del EGEL Plus—, si se coordinan sustantivos de distinto género, el adjetivo o pronombre que los abarca a ambos adopta el plural masculino.',
-      'regla': 'Sustantivo femenino + sustantivo masculino -> concordancia en masculino plural ("los compraron", "son negros").',
-      'pasos': 'Verifica el pronombre/adjetivo: "las tuvieron" y "son negras" excluyen al sustantivo masculino; solo "los compraron" concuerda bien.'
+      'concepto': 'En «el catálogo y la revista», los dos sustantivos forman conjuntamente el sujeto de «quedaron».',
+      'regla': 'Cuando un adjetivo predicativo se aplica a dos nombres coordinados de distinto género, usa el masculino plural.',
+      'pasos': 'Comprueba primero el número de «quedaron» y luego el género y el número de «encuadernados».'
     }
   },
   {
     'id': 'e59', 'area': 'lenguaje', 'tema': 'Redacción indirecta (Ortográfica): Tilde diacrítica en monosílabos (mí/mi, tú/tu, él/el, sé/se)',
-    'q': 'Elija el enunciado con la acentuación correcta:',
-    'opts': ['Traje mi computadora para trabajar en tú casa toda la tarde.', 'En mi humilde opinión, no sé si estás listo para dirigir el equipo.', 'Mí jefe se olvidó de el y no le entregó el reporte.'], 'a': 1,
-    'why': '"Mi" sin tilde es posesivo ("mi opinión") y "sé" con tilde es del verbo saber. En las otras opciones "tú casa" y "Mí jefe" llevan tilde indebida en posesivos, y "de el" omitió la tilde del pronombre "él".',
+    'q': 'Una editora quiere indicar que conoce la fecha de entrega del manuscrito. ¿Qué mensaje emplea correctamente las tildes?',
+    'opts': ['Ya se que tú manuscrito llega el martes.', 'Ya sé que tu manuscrito llega el martes.', 'Ya sé que tú manuscrito llega el martes.'], 'a': 1,
+    'why': '«Sé» expresa lo que sabe la editora. El posesivo «tu» acompaña al sustantivo «manuscrito» y se escribe sin tilde.',
     'leccion': {
-      'concepto': 'La tilde diacrítica distingue monosílabos de igual escritura pero distinta categoría gramatical.',
-      'regla': 'Posesivos NUNCA llevan tilde (mi casa, tu casa). Pronombres personales SÍ llevan tilde (para mí, tú, él). Verbo saber/ser: "sé" lleva tilde.',
-      'pasos': '"mi opinión" (posesivo, sin tilde) + "no sé" (verbo saber, con tilde) = correcto.'
+      'concepto': 'La tilde diacrítica distingue «sé», forma de saber o ser, de «se», pronombre. También distingue «tú», pronombre, de «tu», posesivo.',
+      'regla': 'Reconoce la función de cada palabra antes de decidir si lleva tilde.',
+      'pasos': 'Sustituye «sé» por «conozco» y el grupo «tu manuscrito» por «el manuscrito tuyo» para identificar las funciones.'
     }
   },
   {

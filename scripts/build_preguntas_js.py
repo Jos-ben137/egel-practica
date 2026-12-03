@@ -3,6 +3,7 @@
 Assembles and generates the final preguntas.js
 """
 import json
+import re
 from bank_algoritmia import ALGORITMIA_QS
 from bank_base import BASE_QS
 from bank_aplicacion import APLICACION_QS
@@ -28,9 +29,9 @@ def inferir_subarea(q):
             return '1.2 Estructuras de datos'
         return '1.1 Análisis y diseño de algoritmos'
     if area == 'base':
-        if any(k in txt for k in ['compilador', 'sintáctic', 'sintactic', 'léxic', 'lexic', 'semántic', 'semantic', 'gramática', 'gramatica', 'autómata', 'automata', 'chomsky', 'turing', 'kleene', 'símbolos', 'simbolos', 'tac', 'll vs lr']):
+        if any(k in txt for k in ['compilador', 'sintáctic', 'sintactic', 'léxic', 'lexic', 'semántic', 'semantic', 'gramática', 'gramatica', 'autómata', 'automata', 'chomsky', 'turing', 'kleene', 'símbolos', 'simbolos', 'll vs lr']) or re.search(r'\btac\b', txt):
             return '2.2 Compiladores'
-        if any(k in txt for k in ['red', 'osi', 'tcp', 'udp', 'ip', 'cidr', 'subred', 'dns', 'dhcp', 'arp', 'icmp', 'ospf', 'bgp', 'qos', 'firewall', 'tls', 'ipsec', 'enlace']):
+        if any(k in txt for k in ['subred', 'enrutamiento', 'enlace']) or re.search(r'\b(red|redes|osi|tcp|udp|ip|ipv4|ipv6|cidr|dns|dhcp|arp|icmp|ospf|bgp|qos|firewall|tls|ipsec)\b', txt):
             return '2.3 Redes de computadoras'
         return '2.1 Arquitectura y sistemas operativos'
     if area == 'aplicacion':
@@ -42,7 +43,7 @@ def inferir_subarea(q):
             return '3.2 Lenguajes de programación'
         return '3.1 Ingeniería de software'
     if area == 'inteligente':
-        if any(k in txt for k in ['distribuid', 'nube', 'cloud', 'iaas', 'paas', 'saas', 'grid', 'mapreduce', 'cap', 'rpc', 'balanceo', 'tolerancia a fallas', 'mpi', 'paralel', 'carrera']):
+        if any(k in txt for k in ['distribuid', 'nube', 'cloud', 'iaas', 'paas', 'saas', 'grid', 'mapreduce', 'rpc', 'balanceo', 'tolerancia a fallas', 'mpi', 'paralel', 'carrera']) or re.search(r'\bcap\b', txt):
             return '4.3 Cómputo distribuido'
         if any(k in txt for k in ['minería', 'mineria', 'kdd', 'preprocesamiento', 'faltantes', 'escalamiento', 'pca', 'selección de variables', 'seleccion de variables', 'k-means', 'dendrograma', 'agrupamiento', 'clustering', 'f1-score', 'recall', 'precisión', 'precision', 'matriz de confusión', 'overfitting', 'sobreajuste', 'knn', 'euclidiana', 'patrones', 'semejanza', 'árboles de decisión', 'entropía', 'entropia']):
             return '4.2 Minería de datos'

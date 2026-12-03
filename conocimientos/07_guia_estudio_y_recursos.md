@@ -1,6 +1,6 @@
 # 📚 Biblioteca de Referencia, Normativas ISO y Recursos EGEL Plus COMPU
 
-Esta guía resume las normativas clave citadas en la **Guía Oficial EGEL Plus COMPU (Diciembre 2026)** y el catálogo de libros y documentos abiertos descargados localmente para consulta offline y RAG del Tutor IA.
+Esta guía resume las normativas clave citadas en la **Guía Oficial EGEL Plus COMPU (Diciembre 2026)** y una selección de lecturas para ampliar el estudio. Puedes incorporar ejemplares locales a la biblioteca del tutor.
 
 ---
 
@@ -13,7 +13,7 @@ Esta guía resume las normativas clave citadas en la **Guía Oficial EGEL Plus C
 
 ### ISO/IEC 25000 (SQuaRE — Calidad de Software)
 - Familia de estándares que sustituye a ISO/IEC 9126 para evaluar la calidad del producto de software.
-- **ISO/IEC 25010** define **8 características de calidad del producto**:
+- La edición **ISO/IEC 25010:2011** describía las ocho características siguientes. La edición de 2023 organiza el modelo de calidad en nueve características. [ISO/IEC 25010:2023](https://www.iso.org/standard/78176.html)
   1. Adecuación funcional
   2. Eficiencia de desempeño
   3. Compatibilidad
@@ -79,7 +79,7 @@ Esta guía resume las normativas clave citadas en la **Guía Oficial EGEL Plus C
 
 ## 5. Catálogo de Libros Abiertos y Fuentes Oficiales Recomendadas
 
-### Descargados localmente en `biblioteca_pdfs/` (Acceso 100% offline + RAG)
+### Lecturas que puedes añadir a `biblioteca_pdfs/`
 - **Área 1 · Algoritmia**:
   - *Algorithms* — Jeff Erickson (UIUC, CC BY 4.0)
   - *Open Data Structures (Python)* — Pat Morin (CC BY 2.5)
@@ -98,7 +98,7 @@ Esta guía resume las normativas clave citadas en la **Guía Oficial EGEL Plus C
   - *Think Stats (2nd Ed.)* — Allen B. Downey (probabilidad y análisis de datos)
 
 ### Enlaces web oficiales de alta calidad (consulta complementaria)
-- **Guía Oficial CENEVAL EGEL Plus**: https://ceneval.edu.mx/
+- **Guía Oficial CENEVAL EGEL Plus**: [Catálogo por periodo de aplicación](https://ceneval.edu.mx/examenes-egreso-egel/)
 - **Operating Systems: Three Easy Pieces (OSTEP)**: https://pages.cs.wisc.edu/~remzi/OSTEP/
 - **Computer Networks: A Systems Approach (CC BY 4.0)**: https://book.systemsapproach.org/
 - **Crafting Interpreters (Robert Nystrom)**: https://craftinginterpreters.com/

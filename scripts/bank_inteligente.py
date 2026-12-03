@@ -7,13 +7,13 @@ INTELIGENTE_QS = [
   # --- d01 a d12 originales enriquecidos ---
   {
     'id': 'd01', 'area': 'inteligente', 'tema': 'Algoritmo de búsqueda A*: Heurística admisible',
-    'q': 'Para que el algoritmo A* garantice encontrar la solución óptima, la heurística debe ser:',
+    'q': 'A* busca en un árbol finito con aristas de costo positivo y se detiene al extraer una meta. Si la heurística vale cero en las metas, ¿qué propiedad es suficiente para garantizar una solución de costo mínimo?',
     'opts': ['Admisible, es decir, que nunca sobreestime el costo real', 'Constante en todos los nodos', 'Calculada con números enteros'], 'a': 0,
     'why': 'Si la heurística no sobreestima, A* explora de forma que no descarta caminos óptimos.',
     'leccion': {
       'concepto': 'A* combina el costo ya recorrido g(n) con una estimación de lo que falta h(n): f(n) = g(n) + h(n). Para garantizar que no tome un atajo mediocre y descarte el camino perfecto, la estimación del futuro nunca debe exagerar (sobreestimar) la distancia real.',
       'regla': 'Una heurística es ADMISIBLE si h(n) <= h*(n) (el costo real al objetivo). Si es admisible en árboles o consistente en grafos, A* garantiza el camino óptimo.',
-      'pasos': 'Garantía de optimidad en A* = heurística admisible (nunca sobreestima).'
+      'pasos': 'En esta búsqueda en árbol, comprueba que la heurística sea una cota inferior del costo restante.'
     }
   },
   {
@@ -233,7 +233,7 @@ INTELIGENTE_QS = [
     'opts': ['Convertir un vector de números reales en una distribución de probabilidades que suman exactamente 1', 'Eliminar los pesos sinápticos negativos durante la propagación hacia adelante', 'Acelerar el cálculo matricial mediante aproximación polinomial de Taylor'], 'a': 0,
     'why': 'Calcula e^(z_i) / ∑ e^(z_j), transformando las salidas en probabilidades normalizadas para cada clase.',
     'leccion': {
-      'concepto': 'Si una red clasifica fotos entre perro, gato o pájaro, la última capa da puntuaciones brutas (ej. [2.1, 0.5, 4.8]). Softmax las transforma en porcentajes que suman 100% (ej. [6.2%, 1.3%, 92.5%]), indicando con 92.5% de probabilidad que es un pájaro.',
+      'concepto': 'Una red asigna puntuaciones a tres clases. Softmax toma la exponencial de cada puntuación y divide cada resultado por la suma de esas exponenciales. Con tres puntuaciones iguales asigna un tercio a cada clase.',
       'regla': 'Softmax = capa de salida multiclase. Genera probabilidades entre 0 y 1 cuya suma es exactamente 1.',
       'pasos': 'Salida multiclase que suma 1 = Softmax.'
     }
@@ -284,9 +284,9 @@ INTELIGENTE_QS = [
   },
   {
     'id': 'd26', 'area': 'inteligente', 'tema': 'Escalamiento de características: Min-Max vs Z-Score',
-    'q': 'La estandarización Z-score transforma una variable para que tenga:',
+    'q': 'Al calcular el Z-score con la media y la desviación estándar de una variable no constante, ¿qué propiedades tienen los valores estandarizados de esa misma muestra?',
     'opts': ['Media igual a 0 y desviación estándar igual a 1', 'Un rango cerrado estricto entre 0 y 1', 'Valores exclusivamente enteros positivos mayores a cero'], 'a': 0,
-    'why': 'Fórmula: z = (x - μ) / σ. Es más robusta ante la presencia de valores atípicos (outliers) que la escala Min-Max.',
+    'why': 'Restar la media centra la muestra en cero. Dividir por su desviación estándar da dispersión unitaria. Ambas estadísticas son sensibles a los valores atípicos.',
     'leccion': {
       'concepto': 'Si mezclas salarios ($50,000) con edades (25 años), los algoritmos de distancia le darán todo el peso al salario. El Z-score resta la media y divide entre la desviación estándar, centrando todo en cero con dispersión 1.',
       'regla': 'Z-score = Media = 0, Desviación Estándar = 1. Min-Max = comprime al rango [0, 1].',
@@ -627,6 +627,20 @@ INTELIGENTE_QS = [
       'concepto': 'En datasets desbalanceados (fraude, diagnóstico médico, intrusiones), la exactitud enmascara fallos graves sobre la clase minoritaria.',
       'regla': 'Clases desbalanceadas -> priorizar Recall, Precisión y F1-Score (no confiar solo en Accuracy).',
       'pasos': 'Calcula qué pasaría si el modelo dijera "no fraude" a todo: acertaría 950/1000 = 95%, pero fallaría 100% de los fraudes.'
+    },
+    'subarea': '4.2 Minería de datos',
+  },
+  {
+    'id': 'd53', 'area': 'inteligente', 'subarea': '4.3 Cómputo distribuido',
+    'tema': 'Replicación de datos: intersección de cuórums',
+    'q': 'Un registro se replica en cinco nodos. Una escritura se confirma cuando tres réplicas la almacenan. ¿Cuántas réplicas distintas como mínimo debe consultar una lectura para que al menos una pertenezca al conjunto que confirmó la escritura?',
+    'opts': ['Dos réplicas', 'Cuatro réplicas', 'Tres réplicas'],
+    'a': 2,
+    'why': 'Fuera del grupo de tres réplicas que confirmó la escritura quedan dos. Una lectura de dos podría consultar solo esas dos. Toda selección de tres incluye al menos una del grupo de escritura.',
+    'leccion': {
+      'concepto': 'Un cuórum es el conjunto de réplicas cuya participación exige una operación. Los conjuntos de lectura y escritura pueden solaparse aunque consulten nodos distintos.',
+      'regla': 'Si N es el número de réplicas, R el tamaño del cuórum de lectura y W el de escritura, R + W > N garantiza una intersección.',
+      'pasos': 'Con N = 5 y W = 3, resuelve R + 3 > 5. El menor entero que cumple la desigualdad es 3.'
     }
   }
 ]

@@ -102,7 +102,8 @@ APLICACION_QS = [
       'concepto': 'Si envías la orden "hablar()" a un Perro, ladra; si se la envías a un Gato, maúlla. Es la misma llamada al método, pero cada clase derivada responde con su propio comportamiento.',
       'regla': 'Polimorfismo ("muchas formas"): un mismo método se comporta de manera distinta según el tipo concreto del objeto que lo ejecuta.',
       'pasos': 'Mismo mensaje, diferente comportamiento = Polimorfismo.'
-    }
+    },
+    'subarea': '3.2 Lenguajes de programación',
   },
   {
     'id': 'c10', 'area': 'aplicacion', 'tema': 'Paradigmas de programación: Paradigma Funcional',
@@ -153,11 +154,11 @@ APLICACION_QS = [
   {
     'id': 'c14', 'area': 'aplicacion', 'tema': 'Normalización de bases de datos: Segunda Forma Normal (2FN)',
     'q': 'Una tabla en 1FN pasa a Segunda Forma Normal (2FN) cuando se elimina:',
-    'opts': ['Cualquier dependencia funcional parcial de los atributos no clave respecto a una clave primaria compuesta', 'Toda columna que contenga valores nulos en más del 50% de las filas', 'La presencia de claves foráneas que apunten a tablas secundarias'], 'a': 0,
-    'why': 'En 2FN, todo atributo que no sea clave debe depender de la totalidad de la clave primaria, no solo de una parte.',
+    'opts': ['Las dependencias parciales de atributos no primos respecto de cualquier clave candidata', 'Las columnas con valores nulos en más de la mitad de las filas', 'Las claves foráneas que apuntan a otras tablas'], 'a': 0,
+    'why': 'Un atributo no primo no pertenece a ninguna clave candidata. La 2FN exige que dependa de cada clave candidata completa.',
     'leccion': {
-      'concepto': 'Aplica cuando la clave primaria está compuesta por dos campos (ej. IdEstudiante + IdCurso). Si el campo "NombreEstudiante" depende solo de IdEstudiante y le da igual el IdCurso, es una dependencia parcial que viola la 2FN.',
-      'regla': '2FN = 1FN + sin dependencias parciales de la clave primaria compuesta (dependencia funcional completa).',
+      'concepto': 'En una matrícula con clave (estudiante, curso), el nombre del estudiante depende solo de estudiante. Esa dependencia parcial infringe la 2FN.',
+      'regla': 'Para cada clave candidata compuesta, comprueba si un subconjunto propio determina un atributo no primo.',
       'pasos': 'Eliminar dependencias parciales de la clave = 2FN.'
     }
   },
@@ -218,13 +219,13 @@ APLICACION_QS = [
   },
   {
     'id': 'c20', 'area': 'aplicacion', 'tema': 'Transacciones: Niveles de aislamiento ACID y Lectura Fantasma',
-    'q': 'En el estándar SQL, la anomalía de "Lectura Fantasma" (Phantom Read) se previene únicamente con el nivel de aislamiento:',
+    'q': '¿Qué nivel de aislamiento del estándar SQL garantiza que una transacción no observe lecturas fantasma?',
     'opts': ['Serializable', 'Read Committed', 'Read Uncommitted'], 'a': 0,
-    'why': 'Serializable es el nivel más estricto; bloquea rangos de claves para que otra transacción no inserte filas intermedias.',
+    'why': 'En una ejecución serializable, repetir una consulta dentro de la transacción no revela filas nuevas debidas a operaciones concurrentes. El motor puede usar bloqueo o detectar conflictos entre versiones.',
     'leccion': {
       'concepto': 'Una lectura fantasma ocurre cuando ejecutas dos veces "contar usuarios de México" y en la segunda salen 11 en vez de 10 porque otra transacción insertó un nuevo registro en medio.',
       'regla': 'Niveles de aislamiento: Read Uncommitted -> Read Committed (evita lecturas sucias) -> Repeatable Read (evita lecturas no repetibles) -> Serializable (evita lecturas fantasma).',
-      'pasos': 'Máximo aislamiento que erradica la lectura fantasma = Serializable.'
+      'pasos': 'Distingue la garantía del estándar de la técnica que emplea el motor para proporcionarla.'
     }
   },
   {
@@ -264,7 +265,7 @@ APLICACION_QS = [
     'id': 'c24', 'area': 'aplicacion', 'tema': 'Marco Scrum: Roles y responsabilidades',
     'q': 'En un equipo Scrum, la responsabilidad principal del Product Owner es:',
     'opts': ['Maximizar el valor del producto y gestionar las prioridades del Product Backlog', 'Asignar las tareas diarias a los desarrolladores y medir sus horas', 'Resolver conflictos técnicos de bajo nivel y administrar la base de datos'], 'a': 0,
-    'why': 'Es la voz del cliente/negocio y el único autorizado para ordenar y priorizar las historias de usuario.',
+    'why': 'El Product Owner responde por el valor del producto y el orden del Product Backlog. Puede delegar trabajo de gestión y conserva la responsabilidad por el resultado.',
     'leccion': {
       'concepto': 'El Product Owner (PO) es el dueño de la visión: habla con los clientes, decide qué funciones aportan más dinero o valor y ordena el Product Backlog. No da órdenes de programación; dice "QUÉ" hacer, no "CÓMO".',
       'regla': 'Product Owner = maximizar valor del producto y priorizar el Product Backlog. Scrum Master = facilitar el marco y remover impedimentos. Developers = construir el incremento con calidad.',
@@ -351,11 +352,11 @@ APLICACION_QS = [
   {
     'id': 'c32', 'area': 'aplicacion', 'tema': 'Pruebas de software: Análisis de Valores Límite',
     'q': 'La técnica de prueba de caja negra "Análisis de Valores Límite" se fundamenta en que:',
-    'opts': ['La gran mayoría de los defectos se concentran en los extremos de los rangos de entrada válidos e inválidos', 'El código debe tener una cobertura del 100% de caminos en el grafo de control', 'Las pruebas deben ejecutarse exclusivamente con valores aleatorios extremos generados por IA'], 'a': 0,
+    'opts': ['Un error en un límite puede asignar un valor a la partición equivocada', 'Cada camino del código debe ejecutarse al menos una vez', 'Basta una entrada elegida al azar de cada partición'], 'a': 0,
     'why': 'Los programadores suelen cometer errores con operadores relacionales (usar < en vez de <= en los bordes).',
     'leccion': {
-      'concepto': 'Si un campo acepta edades de 18 a 65 años, probar con 30 difícilmente encontrará un error. Los errores ocurren en los bordes: ¿qué pasa con 17, 18, 19, 64, 65 y 66? Probar los límites es la técnica más rentable.',
-      'regla': 'Análisis de valores límite (BVA): probar exactamente en el límite, justo antes y justo después (min-1, min, max, max+1).',
+      'concepto': 'Si un campo acepta edades de 18 a 65 inclusive, las entradas 17, 18, 65 y 66 permiten distinguir fallos en los dos extremos.',
+      'regla': 'Identifica las particiones y prueba las fronteras y sus valores vecinos.',
       'pasos': 'Pruebas en los extremos de los rangos = Valores Límite.'
     }
   },
@@ -371,14 +372,14 @@ APLICACION_QS = [
     }
   },
   {
-    'id': 'c34', 'area': 'aplicacion', 'tema': 'Criptografía y seguridad: Firma Digital',
-    'q': 'Una firma digital sobre un documento electrónico se genera mediante:',
-    'opts': ['El cifrado del resumen criptográfico (hash) del documento con la llave privada del emisor', 'El cifrado del texto completo con la llave pública del destinatario', 'La incrustación de una imagen escaneada de la rúbrica autógrafa del autor'], 'a': 0,
-    'why': 'Cualquiera puede verificarla con la llave pública del emisor, garantizando autenticidad, integridad y no repudio.',
+    'id': 'c34', 'area': 'aplicacion', 'tema': 'Criptografía y seguridad: verificación de firmas digitales',
+    'q': 'Un equipo recibe un informe firmado con Ed25519. ¿Qué combinación permite verificar si procede del titular de la clave y conserva su contenido?',
+    'opts': ['El informe, la firma y la clave pública auténtica del firmante', 'El informe, la firma y la clave privada del destinatario', 'El informe, su resumen y la clave pública del destinatario'], 'a': 0,
+    'why': 'La verificación comprueba la firma sobre el mensaje con la clave pública correspondiente a la clave privada que firmó. Para atribuirla a una persona, hay que comprobar también a quién pertenece la clave.',
     'leccion': {
-      'concepto': 'Para firmar digitalmente: 1) Se calcula el hash (huella digital) del documento. 2) El autor cifra ese hash con su LLAVE PRIVADA secreta. Cualquiera con la LLAVE PÚBLICA del autor puede desencriptarlo y comprobar que nadie alteró una sola letra.',
-      'regla': 'Firma digital: Hash cifrado con la Llave PRIVADA del firmante. Garantiza: Integridad, Autenticidad y No Repudio.',
-      'pasos': 'Firmar = cifrar con tu llave privada. Verificar firma = usar la llave pública del firmante.'
+      'concepto': 'Un algoritmo de firma recibe una clave privada y un mensaje. El algoritmo de verificación comprueba con la clave pública si la firma corresponde a ese mensaje.',
+      'regla': 'Firma con la clave privada del firmante. Verifica con su clave pública auténtica.',
+      'pasos': 'Identifica al firmante, comprueba su clave pública y proporciona al verificador el informe recibido y la firma.'
     }
   },
   {
@@ -416,9 +417,9 @@ APLICACION_QS = [
   },
   {
     'id': 'c38', 'area': 'aplicacion', 'tema': 'Concurrencia en BD distribuidas: Bloqueo en dos fases riguroso (2PL)',
-    'q': 'Un sistema distribuido de venta de boletos requiere un mecanismo de control de concurrencia que impida liberar cualquier candado de lectura o escritura hasta después de confirmar o abortar la transacción. ¿Cómo se denomina este protocolo?',
-    'opts': ['Protocolo de estampas de tiempo', 'Bloqueo en dos fases riguroso (Rigorous 2PL)', 'Control de concurrencia optimista'], 'a': 1,
-    'why': 'El bloqueo en dos fases riguroso (Rigorous 2PL) retiene todos los candados (compartidos y exclusivos) hasta el COMMIT o ROLLBACK, garantizando seriabilidad estricta.',
+    'q': 'En una prueba de concurrencia, una transacción conserva tanto sus bloqueos compartidos como sus bloqueos exclusivos hasta que confirma o revierte sus cambios. ¿Qué variante del bloqueo en dos fases exige ese comportamiento?',
+    'opts': ['Básico, con liberación de bloqueos durante la fase decreciente', 'Riguroso, con todos los bloqueos retenidos hasta terminar', 'Estricto, con solo los bloqueos exclusivos obligatoriamente retenidos'], 'a': 1,
+    'why': 'El protocolo riguroso retiene ambos tipos de bloqueo. En la variante estricta basta con retener los exclusivos hasta el fin de la transacción.',
     'leccion': {
       'concepto': '2PL tiene fase de crecimiento (adquiere candados) y fase de decrecimiento (libera). En 2PL estricto se retienen los de escritura hasta el final; en 2PL riguroso se retienen TODOS (lectura y escritura) hasta terminar.',
       'regla': 'Retener candados de lectura y escritura hasta terminar la transacción = Bloqueo en dos fases riguroso (Rigorous 2PL).',
@@ -478,7 +479,8 @@ APLICACION_QS = [
       'concepto': 'SQuaRE significa Systems and software Quality Requirements and Evaluation. Permite medir objetivamente si un software tiene calidad.',
       'regla': 'Calidad de producto de software = ISO/IEC 25000 (SQuaRE).',
       'pasos': 'Busca siempre SQuaRE / 25000 cuando se hable de atributos de calidad de software.'
-    }
+    },
+    'subarea': '3.1 Ingeniería de software',
   },
   {
     'id': 'c44', 'area': 'aplicacion', 'tema': 'Usabilidad: Heurísticas de evaluación de Jakob Nielsen',
@@ -601,7 +603,7 @@ APLICACION_QS = [
   {
     'id': 'c52', 'area': 'aplicacion', 'tipo': 'inline_choice',
     'tema': 'Reactivo de innovación (inline choice): Cifrado simétrico y firma digital',
-    'q': 'Para cifrar grandes volúmenes de archivos almacenados en disco con alta velocidad se prefiere el cifrado {{0}}. En contraste, para generar una firma digital que garantice autenticidad y no repudio, el emisor cifra el resumen (hash) del documento con su {{1}}.',
+    'q': 'Para cifrar grandes volúmenes de archivos en disco con rapidez se prefiere el cifrado {{0}}. Para firmar un archivo con un algoritmo como Ed25519, el emisor usa su {{1}}.',
     'huecos': [
       {'opts': ['simétrico (ej. AES)', 'asimétrico puro (ej. RSA sobre todo el archivo)', 'en Base64', 'hash irreversible (ej. SHA-256)'], 'a': 0},
       {'opts': ['clave pública', 'clave privada', 'contraseña del Wi-Fi', 'dirección MAC'], 'a': 1}
@@ -609,7 +611,7 @@ APLICACION_QS = [
     'opts': ['simétrico (ej. AES) y clave privada'], 'a': 0,
     'why': 'El cifrado simétrico (AES) es órdenes de magnitud más rápido para datos masivos. La firma digital se crea con la clave privada del emisor para que cualquiera pueda verificarla con la clave pública del emisor.',
     'leccion': {
-      'concepto': 'Confidencialidad masiva usa criptografía simétrica; autenticidad e integridad con no repudio usan firma digital (hash + criptografía asimétrica).',
+      'concepto': 'El cifrado simétrico protege la confidencialidad de los datos. La firma digital vincula un mensaje con una clave y permite detectar alteraciones.',
       'regla': 'Firma digital: Emisor firma con SU clave PRIVADA -> Receptor verifica con clave PÚBLICA del emisor.',
       'pasos': 'Volumen grande = simétrico (AES). Firma digital = clave privada del firmante.'
     }
@@ -704,14 +706,15 @@ APLICACION_QS = [
   {
     'id': 'c58', 'area': 'aplicacion',
     'tema': 'Relación de elementos: Funciones de un Sistema Manejador de Bases de Datos (SGBD)',
-    'q': 'Relacione cada función de un SGBD con la responsabilidad que cumple:\n1. Administración de seguridad\n2. Administración de respaldo y recuperación\n3. Control de concurrencia\n4. Administración de la integridad de datos\n\na) Garantiza acceso simultáneo de múltiples usuarios preservando consistencia\nb) Restaura la base de datos a un estado válido tras fallas de hardware o energía\nc) Aplica reglas y restricciones para minimizar redundancia y evitar datos inválidos\nd) Controla autenticación, privilegios y privacidad de los usuarios',
+    'q': 'Relacione cada función de un SGBD con la responsabilidad que cumple:\n1. Administración de seguridad\n2. Administración de respaldo y recuperación\n3. Control de concurrencia\n4. Administración de la integridad de datos\n\na) Garantiza acceso simultáneo de múltiples usuarios preservando consistencia\nb) Restaura la base de datos a un estado válido tras fallas de hardware o energía\nc) Aplica reglas y restricciones para impedir valores inválidos y referencias sin correspondencia\nd) Controla autenticación, privilegios y privacidad de los usuarios',
     'opts': ['1d, 2b, 3a, 4c', '1b, 2d, 3a, 4c', '1d, 2a, 3c, 4b'], 'a': 0,
     'why': 'Seguridad = autenticación/privilegios (1d); Respaldo y recuperación = restaurar ante fallas (2b); Concurrencia = acceso simultáneo consistente (3a); Integridad = reglas/restricciones de validez (4c).',
     'leccion': {
       'concepto': 'La Guía oficial del EGEL Plus COMPU incluye reactivos de relación de columnas sobre las funciones esenciales de un SGBD.',
       'regla': 'Seguridad (permisos) | Respaldo (fallas) | Concurrencia (múltiples usuarios) | Integridad (reglas y consistencia).',
       'pasos': 'Asocia palabras clave directas: fallas -> recuperación (2b) y simultáneo -> concurrencia (3a).'
-    }
+    },
+    'subarea': '3.3 Bases de datos',
   },
   {
     'id': 'c59', 'area': 'aplicacion', 'subarea': '3.2 Lenguajes de programación',
@@ -783,6 +786,19 @@ APLICACION_QS = [
       'concepto': 'Los lenguajes gestionan el heap manualmente (C/C++), por propiedad en compilación (Rust) o automáticamente en ejecución mediante Garbage Collection (Java, C#, Go, Python).',
       'regla': 'Liberación automática de objetos inalcanzables en el heap = Recolector de basura (GC).',
       'pasos': 'Objetos sin referencias alcanzables liberados en tiempo de ejecución = Garbage Collector.'
+    }
+  },
+  {
+    'id': 'c65', 'area': 'aplicacion', 'subarea': '3.4 Seguridad informática',
+    'tema': 'Control de acceso: principio de mínimo privilegio',
+    'q': 'Un servicio genera cada noche un informe de ventas. Solo tiene que consultar una vista con los importes por sucursal. ¿Qué permiso debe recibir su cuenta?',
+    'opts': ['Lectura de todas las tablas del esquema de ventas', 'Lectura y escritura sobre las tablas que alimentan la vista', 'Lectura únicamente de la vista de importes por sucursal'],
+    'a': 2,
+    'why': 'Consultar la vista basta para generar el informe. Leer las tablas subyacentes o modificar datos amplía el acceso más allá de la tarea.',
+    'leccion': {
+      'concepto': 'El principio de mínimo privilegio limita las operaciones y los recursos a los que puede acceder cada identidad.',
+      'regla': 'Concede la operación necesaria sobre el recurso más acotado que permita cumplir la tarea.',
+      'pasos': 'Identifica la operación de consulta y el recurso que contiene los importes. Comprueba que el permiso se limita a ambos.'
     }
   }
 ]

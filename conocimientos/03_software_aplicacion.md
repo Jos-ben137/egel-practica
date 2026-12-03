@@ -3,7 +3,7 @@
 
 ---
 
-## 3.1 Bases de Datos Relacionales y Normalización
+## 3.3 Bases de Datos Relacionales y Normalización
 
 ### Formas Normales
 * **1FN (Primera Forma Normal):**
@@ -46,7 +46,7 @@
 
 ---
 
-## 3.2 Ingeniería de Software y Metodologías
+## 3.1 Ingeniería de Software y Metodologías
 
 ### Modelos de Ciclo de Vida
 * **Modelo en Cascada (Waterfall):** Secuencial y lineal (Requisitos $\to$ Diseño $\to$ Implementación $\to$ Pruebas $\to$ Mantenimiento). Rígido ante cambios y entrega software funcional en etapas muy tardías.
@@ -54,7 +54,7 @@
 
 ### Marco Scrum
 * **Roles:**
-  * **Product Owner (PO):** Maximiza el valor del producto, gestiona y prioriza el **Product Backlog** (representa la voz del negocio/cliente).
+  * **Product Owner (PO):** Maximiza el valor del producto, responde por el orden del **Product Backlog**. Puede delegar este trabajo y conserva la responsabilidad por el resultado. [Scrum Guide](https://scrumguides.org/scrum-guide.html#product-owner)
   * **Scrum Master (SM):** Facilita el marco de trabajo, remueve impedimentos y protege al equipo de interferencias externas.
   * **Developers:** Equipo multidisciplinario autoorganizado que construye el incremento de software.
 * **Artefactos:** Product Backlog (requisitos priorizados), Sprint Backlog (compromiso del sprint), Incremento (software potencialmente desplegable que cumple la Definición de Terminado DoD).
@@ -70,7 +70,7 @@
 
 ---
 
-## 3.3 Principios de Diseño, POO y Paradigmas
+## Diseño de software y programación orientada a objetos
 
 ### Principios SOLID
 * **S - Single Responsibility Principle (SRP):** Una clase debe tener una sola razón para cambiar (una única responsabilidad bien definida).
@@ -88,7 +88,7 @@
 * **Pruebas Unitarias:** Verifican componentes aislados (funciones/clases) en el nivel más granular.
 * **Pruebas de Integración:** Verifican la interacción entre módulos integrados.
 * **Pruebas de Regresión:** Verifican que modificaciones recientes no hayan roto funcionalidades que antes servían.
-* **Caja Negra (Funcional):** Sin mirar el código. **Análisis de Valores Límite (BVA)** prueba en los extremos (min-1, min, max, max+1) donde estadísticamente se concentra la mayor cantidad de errores.
+* **Caja Negra (Funcional):** Sin mirar el código. **Análisis de Valores Límite (BVA)** prueba en los extremos (min-1, min, max, max+1) para detectar errores al incluir o excluir valores en el borde de una partición.
 * **Caja Blanca (Estructural):** Evalúa caminos lógicos internos y complejidad ciclomática de McCabe ($V(G) = E - N + 2P$).
 
 ---
@@ -98,6 +98,6 @@
 * **Criptografía Simétrica vs Asimétrica:**
   * **Simétrica (AES, DES):** 1 sola llave secreta compartida para cifrar y descifrar. Muy rápida.
   * **Asimétrica (RSA, ECC):** Par de llaves (Llave Pública para cifrar / Llave Privada secreta para descifrar).
-* **Firma Digital:** Se calcula el hash criptográfico del mensaje (SHA-256) y se cifra con la **llave PRIVADA del emisor**. Cualquiera valida con la llave PÚBLICA del firmante. Garantiza **autenticidad, integridad y no repudio**.
+* **Firma digital.** El algoritmo firma el mensaje con la clave privada del emisor. Con la clave pública auténtica se verifica que la firma corresponde al mensaje recibido. [NIST FIPS 186-5](https://csrc.nist.gov/pubs/fips/186-5/final)
 * **Inyección SQL (SQLi):** Se mitiga obligatoriamente usando **Sentencias Preparadas (Prepared Statements con consultas parametrizadas)** que tratan la entrada del usuario como dato puro y no código ejecutable.
 * **Cross-Site Request Forgery (CSRF):** Se mitiga usando **Tokens anti-CSRF** aleatorios y únicos validados por petición en el servidor.

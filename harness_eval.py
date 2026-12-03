@@ -7,7 +7,6 @@ y genera un reporte de evaluación en Markdown.
 import os
 import urllib.request
 import urllib.error
-import sqlite3
 import json
 import time
 import sys
@@ -26,7 +25,7 @@ def extraer_opcion(respuesta):
     try:
         data = json.loads(respuesta)
         opcion = data.get("opcion_elegida") if isinstance(data, dict) else None
-        if isinstance(opcion, int) and opcion in (1, 2, 3):
+        if type(opcion) is int and opcion in (1, 2, 3):
             return opcion - 1
     except (json.JSONDecodeError, TypeError):
         pass
@@ -78,6 +77,32 @@ def consultar_llm(prompt, model=DEFAULT_MODEL, system="", backend="ollama"):
         res = json.loads(resp.read().decode('utf-8'))
         return res.get('response', '')
 
+def preparar_muestra(banco, limite_por_area, semilla):
+    por_area = {}
+    for q in banco:
+        if q.get('tipo', 'single') == 'single':
+            por_area.setdefault(q['area'], []).append(q)
+
+    # Mantener la selección reproducible aunque se modifique la presentación.
+    muestreo = random.Random(semilla)
+    orden = random.Random(f"opciones:{semilla}")
+    muestra = []
+    for qs in por_area.values():
+        elegidas = muestreo.sample(qs, min(limite_por_area, len(qs)))
+        muestra.extend(elegidas)
+
+    ciclo = orden.sample(range(3), 3)
+    posiciones = [ciclo[i % 3] for i in range(len(muestra))]
+    orden.shuffle(posiciones)
+    preparadas = []
+    for q, posicion in zip(muestra, posiciones):
+        opciones = [opcion for i, opcion in enumerate(q["opts"]) if i != q["a"]]
+        orden.shuffle(opciones)
+        opciones.insert(posicion, q["opts"][q["a"]])
+        preparadas.append({**q, "opts": opciones, "a": posicion})
+    return preparadas
+
+
 def evaluar_modelo(model_name=DEFAULT_MODEL, limite_por_area=3, semilla=2026):
     backend = resolver_backend(model_name)
     print(f"\n===========================================================")
@@ -91,16 +116,7 @@ def evaluar_modelo(model_name=DEFAULT_MODEL, limite_por_area=3, semilla=2026):
     banco_match = re.search(r"const BANCO =\s*(\[[\s\S]*?\]);\s*const BIBLIOTECA_TEMAS", text)
     banco = json.loads(banco_match.group(1))
 
-    # Tomar muestra estratificada por área (solo reactivos de opción única 1-3)
-    por_area = {}
-    for q in banco:
-        if q.get('tipo', 'single') == 'single':
-            por_area.setdefault(q['area'], []).append(q)
-
-    muestra = []
-    rng = random.Random(semilla)
-    for area, qs in por_area.items():
-        muestra.extend(rng.sample(qs, min(limite_por_area, len(qs))))
+    muestra = preparar_muestra(banco, limite_por_area, semilla)
 
     print(f"Total reactivos a evaluar en este benchmark: {len(muestra)} ({limite_por_area} por área)\n")
 
@@ -170,23 +186,24 @@ def evaluar_modelo(model_name=DEFAULT_MODEL, limite_por_area=3, semilla=2026):
 * **Modelo evaluado:** `{model_name}`
 * **Fecha:** {time.strftime('%Y-%m-%d %H:%M:%S')}
 * **Reactivos intentados:** {len(muestra)}
-* **Respuestas válidas:** {evaluables}
+* **Respuestas recibidas:** {evaluables}
+* **Respuestas sin opción reconocida:** {sum(r.get("eleccion") == 0 for r in resultados)} (cuentan como errores)
+* **Cobertura:** muestra de opción única estratificada por área de práctica. La posición del acierto se balancea entre las tres opciones.
 * **Semilla de muestreo:** {semilla}
 * **Tiempo total invertido:** {round(total_tiempo, 1)} segundos ({round(total_tiempo/len(muestra), 2)} seg/reactivo)
-* **Precisión global:** **{pct_global}%** ({total_aciertos}/{evaluables} respuestas válidas)
+* **Precisión global:** **{pct_global}%** ({total_aciertos}/{evaluables} respuestas recibidas)
 
 ---
 
 ## 📈 Desglose por Área del Examen
 
-| Área | Total Reactivos | Aciertos | % Precisión | Desempeño |
-| :--- | :---: | :---: | :---: | :--- |
+| Área | Respuestas recibidas | Aciertos | % Precisión |
+| :--- | :---: | :---: | :---: |
 """
     for area, tot in total_por_area.items():
         ac = aciertos_por_area.get(area, 0)
         p = round(ac / tot * 100, 1) if tot else 0
-        desemp = "🟢 Sobresaliente" if p >= 80 else ("🟡 Satisfactorio" if p >= 60 else "🔴 Aún no satisfactorio")
-        reporte_md += f"| **{area.capitalize()}** | {tot} | {ac} | {p}% | {desemp} |\n"
+        reporte_md += f"| **{area.capitalize()}** | {tot} | {ac} | {p}% |\n"
 
     reporte_md += """
 ---

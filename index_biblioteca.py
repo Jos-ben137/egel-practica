@@ -3,8 +3,7 @@
 index_biblioteca.py - Indexador offline de guías Markdown y PDFs para RAG local (SQLite FTS5).
 Indexa:
   1. conocimientos/*.md (guías de estudio EGEL en español)
-  2. PDFs oficiales en la raíz (Guía CENEVAL, Plan de estudio)
-  3. Todos los PDFs en biblioteca_pdfs/ (libros abiertos y apuntes)
+  2. PDFs que se incorporen a biblioteca_pdfs/ para consulta
 
 Sin dependencias externas de Python: usa únicamente stdlib + pdftotext/pdfinfo (poppler-utils).
 """
@@ -201,17 +200,6 @@ def recolectar_documentos():
                 "fuente": "Guía local EGEL",
             })
 
-    for p in sorted(PROJECT_DIR.glob("*.pdf")):
-        docs.append({
-            "path": p,
-            "rel": p.relative_to(PROJECT_DIR).as_posix(),
-            "titulo": limpiar_titulo(p),
-            "area": "general",
-            "tipo": "pdf_oficial",
-            "prioridad": 2,
-            "fuente": "Documento oficial / Plan EGEL",
-        })
-
     if BIBLIOTECA_DIR.exists():
         for p in sorted(BIBLIOTECA_DIR.glob("*.pdf")):
             docs.append({
@@ -221,7 +209,7 @@ def recolectar_documentos():
                 "area": detectar_area(p.name),
                 "tipo": "pdf",
                 "prioridad": 1,
-                "fuente": "Biblioteca abierta (PDF)",
+                "fuente": "PDF de consulta local",
             })
     return docs
 
@@ -317,6 +305,7 @@ def buscar_rag(query, area=None, limite=5, db_path=DB_PATH):
                    bm25(rag_chunks, 2.0, 1.0) - (prioridad * 1.6) - (CASE WHEN ? != '' AND area = ? THEN 2.0 ELSE 0 END) AS score
             FROM rag_chunks
             WHERE rag_chunks MATCH ?
+              AND (doc_ruta GLOB 'conocimientos/*.md' OR doc_ruta GLOB 'biblioteca_pdfs/*.pdf')
             ORDER BY score ASC
             LIMIT ?
         """
@@ -361,8 +350,9 @@ def listar_biblioteca(db_path=DB_PATH):
         cur.execute("""
             SELECT ruta, titulo, area, tipo, paginas, tamano_kb, fragmentos, fuente
             FROM biblioteca_docs
+            WHERE ruta GLOB 'conocimientos/*.md' OR ruta GLOB 'biblioteca_pdfs/*.pdf'
             ORDER BY
-                CASE tipo WHEN 'pdf_oficial' THEN 0 WHEN 'md' THEN 1 ELSE 2 END,
+                CASE tipo WHEN 'md' THEN 0 ELSE 1 END,
                 area, titulo
         """)
         rows = [

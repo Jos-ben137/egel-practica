@@ -28,7 +28,7 @@ const BANCO = [
       "regla": "Requisito obligatorio: el arreglo DEBE estar ordenado. Complejidad temporal promedio y peor caso: O(log n).",
       "pasos": "1. Comparar con el centro. 2. Descartar la mitad donde seguro no está. 3. Repetir: partir sucesivamente a la mitad equivale al logaritmo en base 2."
     },
-    "subarea": "1.2 Estructuras de datos"
+    "subarea": "1.1 Análisis y diseño de algoritmos"
   },
   {
     "id": "a02",
@@ -66,7 +66,7 @@ const BANCO = [
       "regla": "La búsqueda, inserción y borrado promedio en una tabla hash se hace en tiempo constante O(1).",
       "pasos": "La tabla hash no ordena datos; su superpoder es el acceso instantáneo O(1) mediante la clave."
     },
-    "subarea": "1.3 Matemáticas discretas"
+    "subarea": "1.2 Estructuras de datos"
   },
   {
     "id": "a04",
@@ -123,7 +123,7 @@ const BANCO = [
       "regla": "Regla de oro: En un ABB, el recorrido Inorden siempre produce los elementos ordenados de menor a mayor.",
       "pasos": "Asocia: \"Inorden\" = \"En orden ascendente\". Preorden empieza en raíz; Postorden termina en raíz."
     },
-    "subarea": "1.3 Matemáticas discretas"
+    "subarea": "1.2 Estructuras de datos"
   },
   {
     "id": "a07",
@@ -370,7 +370,7 @@ const BANCO = [
       "regla": "La altura de un montículo de n nodos es log₂ n. Por eso la inserción y extracción toman O(log n).",
       "pasos": "Acceso al extremo = O(1). Reorganizar el árbol al insertar o eliminar = O(log n)."
     },
-    "subarea": "1.3 Matemáticas discretas"
+    "subarea": "1.2 Estructuras de datos"
   },
   {
     "id": "a20",
@@ -408,7 +408,7 @@ const BANCO = [
       "regla": "Un ABB no balanceado con datos ordenados degenera en una lista con altura lineal O(n), degradando la búsqueda a O(n).",
       "pasos": "Para garantizar O(log n) siempre, se crearon árboles auto-balanceados como los árboles AVL o Rojo-Negro."
     },
-    "subarea": "1.3 Matemáticas discretas"
+    "subarea": "1.2 Estructuras de datos"
   },
   {
     "id": "a22",
@@ -465,7 +465,7 @@ const BANCO = [
       "regla": "Número máximo de nodos para altura h: 2^(h+1) - 1. Ejemplo: altura 2 tiene 1 + 2 + 4 = 7 nodos = 2³ - 1.",
       "pasos": "Haz una prueba mental con h=1 (raíz y dos hijos = 3 nodos): 2^(1+1) - 1 = 4 - 1 = 3."
     },
-    "subarea": "1.3 Matemáticas discretas"
+    "subarea": "1.2 Estructuras de datos"
   },
   {
     "id": "a25",
@@ -769,7 +769,7 @@ const BANCO = [
       "regla": "Heapsort garantiza O(n log n) en TODOS los casos (mejor, promedio y peor) y ordena in-situ sin memoria extra O(1).",
       "pasos": "A diferencia de Quicksort, Heapsort NUNCA degenera a O(n²); siempre mantiene O(n log n)."
     },
-    "subarea": "1.2 Estructuras de datos"
+    "subarea": "1.1 Análisis y diseño de algoritmos"
   },
   {
     "id": "a41",
@@ -845,7 +845,7 @@ const BANCO = [
       "regla": "Kruskal = ordena TODAS las aristas y va agregando las más baratas evitando ciclos (Union-Find). Prim = crece el árbol desde un vértice inicial.",
       "pasos": "Kruskal se enfoca en aristas ordenadas; Prim se enfoca en vértices vecinos."
     },
-    "subarea": "1.2 Estructuras de datos"
+    "subarea": "1.1 Análisis y diseño de algoritmos"
   },
   {
     "id": "a45",
@@ -994,7 +994,7 @@ const BANCO = [
     "why": "El cuantificador universal \"todos los E son A\" siempre usa implicación (→); usar conjunción (∧) afirmaría erróneamente que todo objeto del universo es estudiante.",
     "leccion": {
       "concepto": "En lógica de primer orden, restringir un \"para todo\" a un subconjunto se escribe como condicional: si x pertenece al grupo E, entonces cumple A.",
-      "regla": "Regla de oro CENEVAL: Universal (∀) va con implicación (→). Existencial (∃) va con conjunción (∧): ∃x (E(x) ∧ A(x)).",
+      "regla": "Para expresar «todos los E son A» se usa ∀x (E(x) → A(x)). Para «algún E es A» se usa ∃x (E(x) ∧ A(x)). La conectiva depende de lo afirmado.",
       "pasos": "\"Todos los estudiantes...\" -> ∀x con implicación -> ∀x (E(x) → A(x))."
     },
     "subarea": "1.4 Lógica computacional"
@@ -1192,7 +1192,7 @@ const BANCO = [
       "regla": "AVL = BST ordenado (inorden ascendente) + altura O(log n) garantizada.",
       "pasos": "Descarta propiedades de Heap (árbol completo a la izquierda) y de arreglos (acceso O(1) por índice)."
     },
-    "subarea": "1.3 Matemáticas discretas"
+    "subarea": "1.2 Estructuras de datos"
   },
   {
     "id": "a60",
@@ -1221,7 +1221,7 @@ const BANCO = [
       "regla": "Kruskal: Ordenar aristas -> Inicializar conjuntos -> Verificar ciclo -> Unir y añadir -> Parar en V − 1 aristas.",
       "pasos": "Ordena desde la preparación global (ordenar aristas y crear conjuntos) hasta el ciclo voraz y la condición de paro."
     },
-    "subarea": "1.2 Estructuras de datos"
+    "subarea": "1.1 Análisis y diseño de algoritmos"
   },
   {
     "id": "a61",
@@ -1285,7 +1285,7 @@ const BANCO = [
       "regla": "Búsqueda exacta y conteo de frecuencias -> Tabla Hash O(1) promedio. Rangos, mínimo/máximo y orden -> BST/AVL.",
       "pasos": "Selecciona las dos tareas de igualdad exacta y descarta consultas de rango, orden o garantías imposibles de peor caso."
     },
-    "subarea": "1.3 Matemáticas discretas"
+    "subarea": "1.2 Estructuras de datos"
   },
   {
     "id": "a63",
@@ -1312,7 +1312,7 @@ const BANCO = [
       "regla": "Operando -> push. Operador -> pop derecho, pop izquierdo, calcular y push resultado.",
       "pasos": "Sigue el orden de lectura de \"5 3 + 2 *\": primero apila 5 y 3, resuelve +, apila 2 y resuelve *."
     },
-    "subarea": "1.4 Lógica computacional"
+    "subarea": "1.2 Estructuras de datos"
   },
   {
     "id": "a64",
@@ -1354,7 +1354,7 @@ const BANCO = [
       "regla": "Aplica Kruskal: elige las V − 1 aristas más baratas que no cierren ciclos.",
       "pasos": "Toma (B-C)=1, (D-E)=1, (A-B)=2 y (C-D)=2. Ya tienes 4 aristas para 5 vértices sin ciclos -> suma = 6."
     },
-    "subarea": "1.2 Estructuras de datos"
+    "subarea": "1.1 Análisis y diseño de algoritmos"
   },
   {
     "id": "a66",
@@ -1373,7 +1373,7 @@ const BANCO = [
       "regla": "Subproblemas independientes = Divide y vencerás; superpuestos = Dinámica; óptimo local = Voraz; poda/retroceso = Backtracking.",
       "pasos": "Empareja primero los más inequívocos (3a y 4d) y descarta opciones incompatibles al instante."
     },
-    "subarea": "1.3 Matemáticas discretas"
+    "subarea": "1.1 Análisis y diseño de algoritmos"
   },
   {
     "id": "b01",
@@ -1620,7 +1620,7 @@ const BANCO = [
       "regla": "Harvard = buses separados para instrucciones y datos (permite acceso simultáneo). Von Neumann = memoria y bus compartidos.",
       "pasos": "Ventaja de Harvard: elimina el cuello de botella de Von Neumann al procesar código y datos en paralelo."
     },
-    "subarea": "2.3 Redes de computadoras"
+    "subarea": "2.1 Arquitectura y sistemas operativos"
   },
   {
     "id": "b14",
@@ -1658,7 +1658,7 @@ const BANCO = [
       "regla": "Paginación = tamaño FIJO (produce fragmentación interna). Segmentación = tamaño VARIABLE lógico (produce fragmentación externa).",
       "pasos": "Páginas = tamaño fijo del hardware. Segmentos = tamaño variable lógico del programa."
     },
-    "subarea": "2.2 Compiladores"
+    "subarea": "2.1 Arquitectura y sistemas operativos"
   },
   {
     "id": "b16",
@@ -1674,10 +1674,10 @@ const BANCO = [
     "why": "Ocurre cuando la suma de los conjuntos de trabajo de los procesos activos supera la memoria física disponible.",
     "leccion": {
       "concepto": "Imagina tener tantos programas abiertos que la RAM no puede mantener lo básico de ninguno. La computadora se congela porque el disco duro se la pasa metiendo y sacando páginas sin avanzar trabajo real.",
-      "regla": "Thrashing (hiperpaginación) = el CPU cae a rendimiento casi cero porque pasa el 99% del tiempo esperando operaciones de E/S de paginación.",
+      "regla": "Hay hiperpaginación cuando atender fallos de página consume buena parte del tiempo que debería dedicarse a ejecutar el programa.",
       "pasos": "Causa: grado de multiprogramación demasiado alto. Solución: suspender algunos procesos temporalmente."
     },
-    "subarea": "2.3 Redes de computadoras"
+    "subarea": "2.1 Arquitectura y sistemas operativos"
   },
   {
     "id": "b17",
@@ -1696,7 +1696,7 @@ const BANCO = [
       "regla": "TLB = caché de alta velocidad dentro del CPU para la traducción de direcciones de memoria (página virtual -> marco físico).",
       "pasos": "Acierto en TLB (TLB Hit) = traducción instantánea en 1 ciclo de reloj."
     },
-    "subarea": "2.3 Redes de computadoras"
+    "subarea": "2.1 Arquitectura y sistemas operativos"
   },
   {
     "id": "b18",
@@ -1791,7 +1791,7 @@ const BANCO = [
       "regla": "Mutex = valor 0 o 1 (exclusión mutua estricta). Semáforo contador = valor N entero (gestiona N unidades de un recurso).",
       "pasos": "Semáforo contador = N recursos disponibles."
     },
-    "subarea": "2.3 Redes de computadoras"
+    "subarea": "2.1 Arquitectura y sistemas operativos"
   },
   {
     "id": "b23",
@@ -2076,7 +2076,7 @@ const BANCO = [
       "regla": "Principio fundamental de HCI: el sistema siempre debe informar al usuario qué está haciendo mediante retroalimentación visible en un tiempo razonable.",
       "pasos": "Busca la opción que proporcione visibilidad del estado y retroalimentación al usuario."
     },
-    "subarea": "2.2 Compiladores"
+    "subarea": "2.1 Arquitectura y sistemas operativos"
   },
   {
     "id": "b38",
@@ -2095,7 +2095,7 @@ const BANCO = [
       "regla": "Journaling = recuperación rápida y consistencia tras fallos. Inodo = estructura que guarda metadatos y punteros a bloques (sin el nombre del archivo).",
       "pasos": "Asocia journaling con consistencia y recuperación ante fallos inesperados."
     },
-    "subarea": "2.3 Redes de computadoras"
+    "subarea": "2.1 Arquitectura y sistemas operativos"
   },
   {
     "id": "b39",
@@ -2209,7 +2209,7 @@ const BANCO = [
       "regla": "Hard Real-Time: perder un deadline es catastrófico (aviónica, bolsas de aire). Soft Real-Time: degrada calidad pero no falla (streaming de video).",
       "pasos": "Seguridad crítica con plazos innegociables = Tiempo real estricto."
     },
-    "subarea": "2.3 Redes de computadoras"
+    "subarea": "2.1 Arquitectura y sistemas operativos"
   },
   {
     "id": "b45",
@@ -2414,7 +2414,7 @@ const BANCO = [
       "regla": "Mnemotecnia clásica de arquitectura: IF -> ID -> EX -> MEM -> WB.",
       "pasos": "Primero se trae la instrucción, se decodifica, se opera en ALU, se accede a RAM si aplica y al final se escribe en el registro."
     },
-    "subarea": "2.3 Redes de computadoras"
+    "subarea": "2.1 Arquitectura y sistemas operativos"
   },
   {
     "id": "b52",
@@ -2440,7 +2440,7 @@ const BANCO = [
       "regla": "Compartido por hilos: código, heap, archivos abiertos. Privado por hilo: stack, registros y PC.",
       "pasos": "Elige espacio de direcciones compartido y cambio de contexto ligero; descarta pila compartida y ausencia de sincronización."
     },
-    "subarea": "2.3 Redes de computadoras"
+    "subarea": "2.1 Arquitectura y sistemas operativos"
   },
   {
     "id": "b53",
@@ -2653,7 +2653,7 @@ const BANCO = [
       "regla": "Polimorfismo (\"muchas formas\"): un mismo método se comporta de manera distinta según el tipo concreto del objeto que lo ejecuta.",
       "pasos": "Mismo mensaje, diferente comportamiento = Polimorfismo."
     },
-    "subarea": "3.3 Bases de datos"
+    "subarea": "3.2 Lenguajes de programación"
   },
   {
     "id": "c10",
@@ -2737,15 +2737,15 @@ const BANCO = [
     "tema": "Normalización de bases de datos: Segunda Forma Normal (2FN)",
     "q": "Una tabla en 1FN pasa a Segunda Forma Normal (2FN) cuando se elimina:",
     "opts": [
-      "Cualquier dependencia funcional parcial de los atributos no clave respecto a una clave primaria compuesta",
-      "Toda columna que contenga valores nulos en más del 50% de las filas",
-      "La presencia de claves foráneas que apunten a tablas secundarias"
+      "Las dependencias parciales de atributos no primos respecto de cualquier clave candidata",
+      "Las columnas con valores nulos en más de la mitad de las filas",
+      "Las claves foráneas que apuntan a otras tablas"
     ],
     "a": 0,
-    "why": "En 2FN, todo atributo que no sea clave debe depender de la totalidad de la clave primaria, no solo de una parte.",
+    "why": "Un atributo no primo no pertenece a ninguna clave candidata. La 2FN exige que dependa de cada clave candidata completa.",
     "leccion": {
-      "concepto": "Aplica cuando la clave primaria está compuesta por dos campos (ej. IdEstudiante + IdCurso). Si el campo \"NombreEstudiante\" depende solo de IdEstudiante y le da igual el IdCurso, es una dependencia parcial que viola la 2FN.",
-      "regla": "2FN = 1FN + sin dependencias parciales de la clave primaria compuesta (dependencia funcional completa).",
+      "concepto": "En una matrícula con clave (estudiante, curso), el nombre del estudiante depende solo de estudiante. Esa dependencia parcial infringe la 2FN.",
+      "regla": "Para cada clave candidata compuesta, comprueba si un subconjunto propio determina un atributo no primo.",
       "pasos": "Eliminar dependencias parciales de la clave = 2FN."
     },
     "subarea": "3.3 Bases de datos"
@@ -2849,18 +2849,18 @@ const BANCO = [
     "id": "c20",
     "area": "aplicacion",
     "tema": "Transacciones: Niveles de aislamiento ACID y Lectura Fantasma",
-    "q": "En el estándar SQL, la anomalía de \"Lectura Fantasma\" (Phantom Read) se previene únicamente con el nivel de aislamiento:",
+    "q": "¿Qué nivel de aislamiento del estándar SQL garantiza que una transacción no observe lecturas fantasma?",
     "opts": [
       "Serializable",
       "Read Committed",
       "Read Uncommitted"
     ],
     "a": 0,
-    "why": "Serializable es el nivel más estricto; bloquea rangos de claves para que otra transacción no inserte filas intermedias.",
+    "why": "En una ejecución serializable, repetir una consulta dentro de la transacción no revela filas nuevas debidas a operaciones concurrentes. El motor puede usar bloqueo o detectar conflictos entre versiones.",
     "leccion": {
       "concepto": "Una lectura fantasma ocurre cuando ejecutas dos veces \"contar usuarios de México\" y en la segunda salen 11 en vez de 10 porque otra transacción insertó un nuevo registro en medio.",
       "regla": "Niveles de aislamiento: Read Uncommitted -> Read Committed (evita lecturas sucias) -> Repeatable Read (evita lecturas no repetibles) -> Serializable (evita lecturas fantasma).",
-      "pasos": "Máximo aislamiento que erradica la lectura fantasma = Serializable."
+      "pasos": "Distingue la garantía del estándar de la técnica que emplea el motor para proporcionarla."
     },
     "subarea": "3.3 Bases de datos"
   },
@@ -2932,7 +2932,7 @@ const BANCO = [
       "Resolver conflictos técnicos de bajo nivel y administrar la base de datos"
     ],
     "a": 0,
-    "why": "Es la voz del cliente/negocio y el único autorizado para ordenar y priorizar las historias de usuario.",
+    "why": "El Product Owner responde por el valor del producto y el orden del Product Backlog. Puede delegar trabajo de gestión y conserva la responsabilidad por el resultado.",
     "leccion": {
       "concepto": "El Product Owner (PO) es el dueño de la visión: habla con los clientes, decide qué funciones aportan más dinero o valor y ordena el Product Backlog. No da órdenes de programación; dice \"QUÉ\" hacer, no \"CÓMO\".",
       "regla": "Product Owner = maximizar valor del producto y priorizar el Product Backlog. Scrum Master = facilitar el marco y remover impedimentos. Developers = construir el incremento con calidad.",
@@ -3079,15 +3079,15 @@ const BANCO = [
     "tema": "Pruebas de software: Análisis de Valores Límite",
     "q": "La técnica de prueba de caja negra \"Análisis de Valores Límite\" se fundamenta en que:",
     "opts": [
-      "La gran mayoría de los defectos se concentran en los extremos de los rangos de entrada válidos e inválidos",
-      "El código debe tener una cobertura del 100% de caminos en el grafo de control",
-      "Las pruebas deben ejecutarse exclusivamente con valores aleatorios extremos generados por IA"
+      "Un error en un límite puede asignar un valor a la partición equivocada",
+      "Cada camino del código debe ejecutarse al menos una vez",
+      "Basta una entrada elegida al azar de cada partición"
     ],
     "a": 0,
     "why": "Los programadores suelen cometer errores con operadores relacionales (usar < en vez de <= en los bordes).",
     "leccion": {
-      "concepto": "Si un campo acepta edades de 18 a 65 años, probar con 30 difícilmente encontrará un error. Los errores ocurren en los bordes: ¿qué pasa con 17, 18, 19, 64, 65 y 66? Probar los límites es la técnica más rentable.",
-      "regla": "Análisis de valores límite (BVA): probar exactamente en el límite, justo antes y justo después (min-1, min, max, max+1).",
+      "concepto": "Si un campo acepta edades de 18 a 65 inclusive, las entradas 17, 18, 65 y 66 permiten distinguir fallos en los dos extremos.",
+      "regla": "Identifica las particiones y prueba las fronteras y sus valores vecinos.",
       "pasos": "Pruebas en los extremos de los rangos = Valores Límite."
     },
     "subarea": "3.1 Ingeniería de software"
@@ -3114,19 +3114,19 @@ const BANCO = [
   {
     "id": "c34",
     "area": "aplicacion",
-    "tema": "Criptografía y seguridad: Firma Digital",
-    "q": "Una firma digital sobre un documento electrónico se genera mediante:",
+    "tema": "Criptografía y seguridad: verificación de firmas digitales",
+    "q": "Un equipo recibe un informe firmado con Ed25519. ¿Qué combinación permite verificar si procede del titular de la clave y conserva su contenido?",
     "opts": [
-      "El cifrado del resumen criptográfico (hash) del documento con la llave privada del emisor",
-      "El cifrado del texto completo con la llave pública del destinatario",
-      "La incrustación de una imagen escaneada de la rúbrica autógrafa del autor"
+      "El informe, la firma y la clave pública auténtica del firmante",
+      "El informe, la firma y la clave privada del destinatario",
+      "El informe, su resumen y la clave pública del destinatario"
     ],
     "a": 0,
-    "why": "Cualquiera puede verificarla con la llave pública del emisor, garantizando autenticidad, integridad y no repudio.",
+    "why": "La verificación comprueba la firma sobre el mensaje con la clave pública correspondiente a la clave privada que firmó. Para atribuirla a una persona, hay que comprobar también a quién pertenece la clave.",
     "leccion": {
-      "concepto": "Para firmar digitalmente: 1) Se calcula el hash (huella digital) del documento. 2) El autor cifra ese hash con su LLAVE PRIVADA secreta. Cualquiera con la LLAVE PÚBLICA del autor puede desencriptarlo y comprobar que nadie alteró una sola letra.",
-      "regla": "Firma digital: Hash cifrado con la Llave PRIVADA del firmante. Garantiza: Integridad, Autenticidad y No Repudio.",
-      "pasos": "Firmar = cifrar con tu llave privada. Verificar firma = usar la llave pública del firmante."
+      "concepto": "Un algoritmo de firma recibe una clave privada y un mensaje. El algoritmo de verificación comprueba con la clave pública si la firma corresponde a ese mensaje.",
+      "regla": "Firma con la clave privada del firmante. Verifica con su clave pública auténtica.",
+      "pasos": "Identifica al firmante, comprueba su clave pública y proporciona al verificador el informe recibido y la firma."
     },
     "subarea": "3.4 Seguridad informática"
   },
@@ -3191,14 +3191,14 @@ const BANCO = [
     "id": "c38",
     "area": "aplicacion",
     "tema": "Concurrencia en BD distribuidas: Bloqueo en dos fases riguroso (2PL)",
-    "q": "Un sistema distribuido de venta de boletos requiere un mecanismo de control de concurrencia que impida liberar cualquier candado de lectura o escritura hasta después de confirmar o abortar la transacción. ¿Cómo se denomina este protocolo?",
+    "q": "En una prueba de concurrencia, una transacción conserva tanto sus bloqueos compartidos como sus bloqueos exclusivos hasta que confirma o revierte sus cambios. ¿Qué variante del bloqueo en dos fases exige ese comportamiento?",
     "opts": [
-      "Protocolo de estampas de tiempo",
-      "Bloqueo en dos fases riguroso (Rigorous 2PL)",
-      "Control de concurrencia optimista"
+      "Básico, con liberación de bloqueos durante la fase decreciente",
+      "Riguroso, con todos los bloqueos retenidos hasta terminar",
+      "Estricto, con solo los bloqueos exclusivos obligatoriamente retenidos"
     ],
     "a": 1,
-    "why": "El bloqueo en dos fases riguroso (Rigorous 2PL) retiene todos los candados (compartidos y exclusivos) hasta el COMMIT o ROLLBACK, garantizando seriabilidad estricta.",
+    "why": "El protocolo riguroso retiene ambos tipos de bloqueo. En la variante estricta basta con retener los exclusivos hasta el fin de la transacción.",
     "leccion": {
       "concepto": "2PL tiene fase de crecimiento (adquiere candados) y fase de decrecimiento (libera). En 2PL estricto se retienen los de escritura hasta el final; en 2PL riguroso se retienen TODOS (lectura y escritura) hasta terminar.",
       "regla": "Retener candados de lectura y escritura hasta terminar la transacción = Bloqueo en dos fases riguroso (Rigorous 2PL).",
@@ -3299,7 +3299,7 @@ const BANCO = [
       "regla": "Calidad de producto de software = ISO/IEC 25000 (SQuaRE).",
       "pasos": "Busca siempre SQuaRE / 25000 cuando se hable de atributos de calidad de software."
     },
-    "subarea": "3.4 Seguridad informática"
+    "subarea": "3.1 Ingeniería de software"
   },
   {
     "id": "c44",
@@ -3509,7 +3509,7 @@ const BANCO = [
     "area": "aplicacion",
     "tipo": "inline_choice",
     "tema": "Reactivo de innovación (inline choice): Cifrado simétrico y firma digital",
-    "q": "Para cifrar grandes volúmenes de archivos almacenados en disco con alta velocidad se prefiere el cifrado {{0}}. En contraste, para generar una firma digital que garantice autenticidad y no repudio, el emisor cifra el resumen (hash) del documento con su {{1}}.",
+    "q": "Para cifrar grandes volúmenes de archivos en disco con rapidez se prefiere el cifrado {{0}}. Para firmar un archivo con un algoritmo como Ed25519, el emisor usa su {{1}}.",
     "huecos": [
       {
         "opts": [
@@ -3536,7 +3536,7 @@ const BANCO = [
     "a": 0,
     "why": "El cifrado simétrico (AES) es órdenes de magnitud más rápido para datos masivos. La firma digital se crea con la clave privada del emisor para que cualquiera pueda verificarla con la clave pública del emisor.",
     "leccion": {
-      "concepto": "Confidencialidad masiva usa criptografía simétrica; autenticidad e integridad con no repudio usan firma digital (hash + criptografía asimétrica).",
+      "concepto": "El cifrado simétrico protege la confidencialidad de los datos. La firma digital vincula un mensaje con una clave y permite detectar alteraciones.",
       "regla": "Firma digital: Emisor firma con SU clave PRIVADA -> Receptor verifica con clave PÚBLICA del emisor.",
       "pasos": "Volumen grande = simétrico (AES). Firma digital = clave privada del firmante."
     },
@@ -3679,7 +3679,7 @@ const BANCO = [
     "id": "c58",
     "area": "aplicacion",
     "tema": "Relación de elementos: Funciones de un Sistema Manejador de Bases de Datos (SGBD)",
-    "q": "Relacione cada función de un SGBD con la responsabilidad que cumple:\n1. Administración de seguridad\n2. Administración de respaldo y recuperación\n3. Control de concurrencia\n4. Administración de la integridad de datos\n\na) Garantiza acceso simultáneo de múltiples usuarios preservando consistencia\nb) Restaura la base de datos a un estado válido tras fallas de hardware o energía\nc) Aplica reglas y restricciones para minimizar redundancia y evitar datos inválidos\nd) Controla autenticación, privilegios y privacidad de los usuarios",
+    "q": "Relacione cada función de un SGBD con la responsabilidad que cumple:\n1. Administración de seguridad\n2. Administración de respaldo y recuperación\n3. Control de concurrencia\n4. Administración de la integridad de datos\n\na) Garantiza acceso simultáneo de múltiples usuarios preservando consistencia\nb) Restaura la base de datos a un estado válido tras fallas de hardware o energía\nc) Aplica reglas y restricciones para impedir valores inválidos y referencias sin correspondencia\nd) Controla autenticación, privilegios y privacidad de los usuarios",
     "opts": [
       "1d, 2b, 3a, 4c",
       "1b, 2d, 3a, 4c",
@@ -3692,7 +3692,7 @@ const BANCO = [
       "regla": "Seguridad (permisos) | Respaldo (fallas) | Concurrencia (múltiples usuarios) | Integridad (reglas y consistencia).",
       "pasos": "Asocia palabras clave directas: fallas -> recuperación (2b) y simultáneo -> concurrencia (3a)."
     },
-    "subarea": "3.4 Seguridad informática"
+    "subarea": "3.3 Bases de datos"
   },
   {
     "id": "c59",
@@ -3809,10 +3809,29 @@ const BANCO = [
     }
   },
   {
+    "id": "c65",
+    "area": "aplicacion",
+    "subarea": "3.4 Seguridad informática",
+    "tema": "Control de acceso: principio de mínimo privilegio",
+    "q": "Un servicio genera cada noche un informe de ventas. Solo tiene que consultar una vista con los importes por sucursal. ¿Qué permiso debe recibir su cuenta?",
+    "opts": [
+      "Lectura de todas las tablas del esquema de ventas",
+      "Lectura y escritura sobre las tablas que alimentan la vista",
+      "Lectura únicamente de la vista de importes por sucursal"
+    ],
+    "a": 2,
+    "why": "Consultar la vista basta para generar el informe. Leer las tablas subyacentes o modificar datos amplía el acceso más allá de la tarea.",
+    "leccion": {
+      "concepto": "El principio de mínimo privilegio limita las operaciones y los recursos a los que puede acceder cada identidad.",
+      "regla": "Concede la operación necesaria sobre el recurso más acotado que permita cumplir la tarea.",
+      "pasos": "Identifica la operación de consulta y el recurso que contiene los importes. Comprueba que el permiso se limita a ambos."
+    }
+  },
+  {
     "id": "d01",
     "area": "inteligente",
     "tema": "Algoritmo de búsqueda A*: Heurística admisible",
-    "q": "Para que el algoritmo A* garantice encontrar la solución óptima, la heurística debe ser:",
+    "q": "A* busca en un árbol finito con aristas de costo positivo y se detiene al extraer una meta. Si la heurística vale cero en las metas, ¿qué propiedad es suficiente para garantizar una solución de costo mínimo?",
     "opts": [
       "Admisible, es decir, que nunca sobreestime el costo real",
       "Constante en todos los nodos",
@@ -3823,7 +3842,7 @@ const BANCO = [
     "leccion": {
       "concepto": "A* combina el costo ya recorrido g(n) con una estimación de lo que falta h(n): f(n) = g(n) + h(n). Para garantizar que no tome un atajo mediocre y descarte el camino perfecto, la estimación del futuro nunca debe exagerar (sobreestimar) la distancia real.",
       "regla": "Una heurística es ADMISIBLE si h(n) <= h*(n) (el costo real al objetivo). Si es admisible en árboles o consistente en grafos, A* garantiza el camino óptimo.",
-      "pasos": "Garantía de optimidad en A* = heurística admisible (nunca sobreestima)."
+      "pasos": "En esta búsqueda en árbol, comprueba que la heurística sea una cota inferior del costo restante."
     },
     "subarea": "4.1 Inteligencia artificial"
   },
@@ -3882,7 +3901,7 @@ const BANCO = [
       "regla": "Capas ocultas + activación no lineal = capacidad de resolver problemas no linealmente separables (Aproximador Universal de Funciones).",
       "pasos": "Separar clases no lineales = Capas ocultas en MLP."
     },
-    "subarea": "4.3 Cómputo distribuido"
+    "subarea": "4.1 Inteligencia artificial"
   },
   {
     "id": "d05",
@@ -4167,7 +4186,7 @@ const BANCO = [
       "regla": "El perceptrón simple NO puede resolver el problema del XOR porque carece de separabilidad lineal. Se resuelve agregando capas ocultas (MLP).",
       "pasos": "Fallo del perceptrón simple = Función XOR / no linealmente separable."
     },
-    "subarea": "4.3 Cómputo distribuido"
+    "subarea": "4.1 Inteligencia artificial"
   },
   {
     "id": "d20",
@@ -4201,11 +4220,11 @@ const BANCO = [
     "a": 0,
     "why": "Calcula e^(z_i) / ∑ e^(z_j), transformando las salidas en probabilidades normalizadas para cada clase.",
     "leccion": {
-      "concepto": "Si una red clasifica fotos entre perro, gato o pájaro, la última capa da puntuaciones brutas (ej. [2.1, 0.5, 4.8]). Softmax las transforma en porcentajes que suman 100% (ej. [6.2%, 1.3%, 92.5%]), indicando con 92.5% de probabilidad que es un pájaro.",
+      "concepto": "Una red asigna puntuaciones a tres clases. Softmax toma la exponencial de cada puntuación y divide cada resultado por la suma de esas exponenciales. Con tres puntuaciones iguales asigna un tercio a cada clase.",
       "regla": "Softmax = capa de salida multiclase. Genera probabilidades entre 0 y 1 cuya suma es exactamente 1.",
       "pasos": "Salida multiclase que suma 1 = Softmax."
     },
-    "subarea": "4.3 Cómputo distribuido"
+    "subarea": "4.1 Inteligencia artificial"
   },
   {
     "id": "d22",
@@ -4287,14 +4306,14 @@ const BANCO = [
     "id": "d26",
     "area": "inteligente",
     "tema": "Escalamiento de características: Min-Max vs Z-Score",
-    "q": "La estandarización Z-score transforma una variable para que tenga:",
+    "q": "Al calcular el Z-score con la media y la desviación estándar de una variable no constante, ¿qué propiedades tienen los valores estandarizados de esa misma muestra?",
     "opts": [
       "Media igual a 0 y desviación estándar igual a 1",
       "Un rango cerrado estricto entre 0 y 1",
       "Valores exclusivamente enteros positivos mayores a cero"
     ],
     "a": 0,
-    "why": "Fórmula: z = (x - μ) / σ. Es más robusta ante la presencia de valores atípicos (outliers) que la escala Min-Max.",
+    "why": "Restar la media centra la muestra en cero. Dividir por su desviación estándar da dispersión unitaria. Ambas estadísticas son sensibles a los valores atípicos.",
     "leccion": {
       "concepto": "Si mezclas salarios ($50,000) con edades (25 años), los algoritmos de distancia le darán todo el peso al salario. El Z-score resta la media y divide entre la desviación estándar, centrando todo en cero con dispersión 1.",
       "regla": "Z-score = Media = 0, Desviación Estándar = 1. Min-Max = comprime al rango [0, 1].",
@@ -4357,7 +4376,7 @@ const BANCO = [
       "regla": "Recall (Sensibilidad) = evitar Falsos Negativos (crítico en medicina y fraude). Precisión = evitar Falsas Alarmas (Falsos Positivos, ej. en spam).",
       "pasos": "No dejar escapar ningún caso positivo real = Recall."
     },
-    "subarea": "4.3 Cómputo distribuido"
+    "subarea": "4.2 Minería de datos"
   },
   {
     "id": "d30",
@@ -4870,7 +4889,26 @@ const BANCO = [
       "regla": "Clases desbalanceadas -> priorizar Recall, Precisión y F1-Score (no confiar solo en Accuracy).",
       "pasos": "Calcula qué pasaría si el modelo dijera \"no fraude\" a todo: acertaría 950/1000 = 95%, pero fallaría 100% de los fraudes."
     },
-    "subarea": "4.1 Inteligencia artificial"
+    "subarea": "4.2 Minería de datos"
+  },
+  {
+    "id": "d53",
+    "area": "inteligente",
+    "subarea": "4.3 Cómputo distribuido",
+    "tema": "Replicación de datos: intersección de cuórums",
+    "q": "Un registro se replica en cinco nodos. Una escritura se confirma cuando tres réplicas la almacenan. ¿Cuántas réplicas distintas como mínimo debe consultar una lectura para que al menos una pertenezca al conjunto que confirmó la escritura?",
+    "opts": [
+      "Dos réplicas",
+      "Cuatro réplicas",
+      "Tres réplicas"
+    ],
+    "a": 2,
+    "why": "Fuera del grupo de tres réplicas que confirmó la escritura quedan dos. Una lectura de dos podría consultar solo esas dos. Toda selección de tres incluye al menos una del grupo de escritura.",
+    "leccion": {
+      "concepto": "Un cuórum es el conjunto de réplicas cuya participación exige una operación. Los conjuntos de lectura y escritura pueden solaparse aunque consulten nodos distintos.",
+      "regla": "Si N es el número de réplicas, R el tamaño del cuórum de lectura y W el de escritura, R + W > N garantiza una intersección.",
+      "pasos": "Con N = 5 y W = 3, resuelve R + 3 > 5. El menor entero que cumple la desigualdad es 3."
+    }
   },
   {
     "id": "e01",
@@ -4933,7 +4971,7 @@ const BANCO = [
       "regla": "\"No... sino...\" = refutar una suposición errónea y posicionar la afirmación correcta.",
       "pasos": "Rechaza el acceso como causa y precisa que la causa son las habilidades."
     },
-    "subarea": "5.2 Redacción indirecta"
+    "subarea": "5.1 Comprensión lectora"
   },
   {
     "id": "e04",
@@ -5085,24 +5123,24 @@ const BANCO = [
       "regla": "Narrativo = contar una historia en el tiempo. Descriptivo = decir cómo es algo. Argumentativo = persuadir o convencer con razones.",
       "pasos": "\"Convencer / adoptar una postura\" = Persuadir mediante argumentos."
     },
-    "subarea": "5.2 Redacción indirecta"
+    "subarea": "5.1 Comprensión lectora"
   },
   {
     "id": "e12",
     "area": "lenguaje",
     "tema": "Sintaxis: Uso indebido del gerundio de posterioridad",
-    "q": "¿Cuál oración evita el gerundio incorrecto de posterioridad?",
+    "q": "Una técnica entregó un informe el lunes. El viernes se inscribió en un curso ajeno al informe. ¿Qué oración expresa con claridad esa cronología?",
     "opts": [
-      "Salió de casa, llegando a la escuela a las ocho.",
-      "Salió de casa y llegó a la escuela a las ocho.",
-      "Estudió toda la noche, aprobando el examen una semana después."
+      "El lunes entregó el informe, inscribiéndose el viernes en el curso.",
+      "El lunes entregó el informe y el viernes se inscribió en el curso.",
+      "Habiéndose inscrito el viernes en el curso, entregó el informe el lunes anterior."
     ],
     "a": 1,
-    "why": "El gerundio no debe expresar una acción posterior; deben usarse dos verbos coordinados.",
+    "why": "Los verbos coordinados expresan dos acciones independientes en el orden indicado. El gerundio compuesto de la tercera opción invierte la relación temporal.",
     "leccion": {
-      "concepto": "En español, el gerundio (-ando, -iendo) solo puede expresar acciones simultáneas o inmediatamente anteriores. Si una acción ocurre DESPUÉS de la otra (primero salió y luego llegó), el gerundio es un error grave de posterioridad.",
-      "regla": "El gerundio NUNCA debe expresar una consecuencia o acción posterior. Se deben usar dos verbos conjugados unidos por \"y\".",
-      "pasos": "Incorrecto: *\"chocó, muriendo después\"*. Correcto: *\"chocó y murió después\"*."
+      "concepto": "El gerundio puede expresar simultaneidad, sucesión inmediata o una consecuencia lógica. Aquí median varios días y ninguno de los dos hechos explica el otro.",
+      "regla": "Cuando las acciones están separadas y carecen de vínculo lógico, usa verbos conjugados para expresar la secuencia.",
+      "pasos": "Localiza qué ocurrió el lunes y qué ocurrió el viernes. Verifica que la redacción preserve ese orden."
     },
     "subarea": "5.2 Redacción indirecta"
   },
@@ -5254,10 +5292,10 @@ const BANCO = [
       "Habían habido varios intentos fallidos en el servidor."
     ],
     "a": 0,
-    "why": "\"Hubo\" es la forma correcta del verbo impersonal; \"hubieron\" solo es correcto como auxiliar en el pretérito anterior (\"hubieron terminado\"), nunca como impersonal.",
+    "why": "En el sentido de existir u ocurrir, haber es impersonal y se conjuga en tercera persona del singular, también en tiempos compuestos.",
     "leccion": {
-      "concepto": "Esta es una de las preguntas fijas del CENEVAL. El verbo \"haber\" denotando existencia NUNCA se conjuga en plural.",
-      "regla": "Siempre se dice: \"Hubo varios intentos\", \"Había tres servidores\", \"Habrá diez convocatorias\". NUNCA *\"Hubieron\"* ni *\"Habían\"*.",
+      "concepto": "En «hubo varios intentos», la cantidad de intentos no cambia la forma del verbo impersonal.",
+      "regla": "Para expresar existencia se escribe «había tres servidores», «ha habido averías» o «habrá dos convocatorias».",
       "pasos": "Descarta inmediatamente cualquier opción que use \"hubieron\" o \"habían\" de existencia."
     },
     "subarea": "5.2 Redacción indirecta"
@@ -5266,37 +5304,37 @@ const BANCO = [
     "id": "e21",
     "area": "lenguaje",
     "tema": "Sintaxis: Corrección del gerundio de posterioridad",
-    "q": "¿Cuál de las siguientes opciones corrige el uso incorrecto del gerundio de posterioridad?",
+    "q": "¿Qué opción narra, mediante dos verbos conjugados, la falla del servidor y su reparación dos días después?",
     "opts": [
       "El servidor falló durante la madrugada y fue reparado dos días después por el equipo.",
       "El servidor falló durante la madrugada, siendo reparado dos días después por el equipo.",
       "El servidor falló durante la madrugada, habiendo sido reparado dos días después."
     ],
     "a": 0,
-    "why": "La reparación ocurrió dos días después de la falla; el gerundio no debe expresar acciones claramente posteriores, por lo que se coordinan dos verbos con \"y\".",
+    "why": "«Falló» y «fue reparado» sitúan cada hecho en su momento. Las otras versiones introducen la reparación con un gerundio.",
     "leccion": {
-      "concepto": "El gerundio (\"-ando\", \"-iendo\") solo puede expresar acciones simultáneas o inmediatamente anteriores (o consecuencia inmediata), pero nunca un hecho ocurrido mucho después (\"dos días después\").",
-      "regla": "Fórmula correcta para acciones sucesivas separadas en el tiempo: Verbo 1 + y + Verbo 2 (\"falló y fue reparado\").",
-      "pasos": "Evita el gerundio de posterioridad (\"siendo reparado dos días después\") y elige los verbos coordinados (\"y fue reparado\")."
+      "concepto": "Una coordinación permite asignar una fecha distinta a cada acción. El gerundio compuesto «habiendo sido reparado» normalmente indica una acción anterior al verbo principal.",
+      "regla": "Si el informe pide dos predicados conjugados, identifica el verbo de cada predicado y verifica su orden temporal.",
+      "pasos": "Comprueba que se narre primero la falla y después la reparación."
     },
     "subarea": "5.2 Redacción indirecta"
   },
   {
     "id": "e22",
     "area": "lenguaje",
-    "tema": "Sintaxis: Gerundio adjetival o especificativo (incorrecto)",
-    "q": "Identifique la opción que evita el uso incorrecto del gerundio con valor de adjetivo especificativo:",
+    "tema": "Sintaxis: oraciones de relativo y relaciones temporales",
+    "q": "¿Qué redacción emplea una oración de relativo para especificar el contenido del manual?",
     "opts": [
       "Se publicó un manual que explica los protocolos de respaldo.",
-      "Se publicó un manual explicando los protocolos de respaldo.",
-      "Se aprobó una normativa regulando el acceso remoto al servidor."
+      "El equipo explicó los protocolos mientras publicaba el manual.",
+      "Se explicaron los protocolos después de publicar el manual."
     ],
     "a": 0,
-    "why": "La RAE condena el gerundio especificativo modificando a un sustantivo (\"manual explicando\"); debe sustituirse por una oración de relativo (\"que explica\").",
+    "why": "La subordinada «que explica los protocolos de respaldo» modifica directamente a «un manual». Las otras dos opciones expresan cuándo ocurrió una acción.",
     "leccion": {
-      "concepto": "El llamado \"gerundio del BOE\" o adjetival (\"ley regulando...\", \"manual explicando...\") es un error sintáctico grave en español normativo (salvo excepciones fijadas como \"agua hirviendo\" o \"clavo ardiendo\").",
-      "regla": "Sustantivo + gerundio especificativo es incorrecto -> reemplázalo por \"que + verbo conjugado\" (\"manual que explica\").",
-      "pasos": "Descarta \"manual explicando\" y \"normativa regulando\"; elige la oración de relativo \"que explica\"."
+      "concepto": "Una oración de relativo puede precisar el contenido de un documento. Un gerundio puede expresar una acción simultánea o aparecer en otras construcciones admitidas, como «una foto del equipo trabajando».",
+      "regla": "Para precisar qué documento se publica, busca una subordinada que describa ese sustantivo.",
+      "pasos": "Identifica «manual» y busca qué parte de la frase indica lo que el manual explica."
     },
     "subarea": "5.2 Redacción indirecta"
   },
@@ -5998,19 +6036,19 @@ const BANCO = [
   {
     "id": "e58",
     "area": "lenguaje",
-    "tema": "Redacción indirecta (Gramatical - DPD 2005): Concordancia con distinto género",
-    "q": "Elija el enunciado que presenta concordancia gramatical correcta según la norma académica (DPD):",
+    "tema": "Redacción indirecta: concordancia de género y número",
+    "q": "El catálogo y la revista se enviaron al mismo taller. ¿Qué oración concuerda con ambos documentos?",
     "opts": [
-      "La chamarra y el pantalón los compraron en una tienda deportiva.",
-      "El zapato y la blusa blanca se dañaron y las tuvieron que reparar.",
-      "El vestido y las medias son negras; lucen elegantes."
+      "El catálogo y la revista quedaron encuadernados.",
+      "El catálogo y la revista quedaron encuadernadas.",
+      "El catálogo y la revista quedó encuadernado."
     ],
     "a": 0,
-    "why": "Cuando un pronombre o adjetivo se refiere a dos sustantivos coordinados de distinto género gramatical (femenino + masculino), debe concordar en plural masculino (\"los\", \"negros\").",
+    "why": "El sujeto coordinado exige un verbo plural. El participio se refiere a dos sustantivos de distinto género y toma el masculino plural.",
     "leccion": {
-      "concepto": "Según el Diccionario panhispánico de dudas (2005) —referencia oficial del EGEL Plus—, si se coordinan sustantivos de distinto género, el adjetivo o pronombre que los abarca a ambos adopta el plural masculino.",
-      "regla": "Sustantivo femenino + sustantivo masculino -> concordancia en masculino plural (\"los compraron\", \"son negros\").",
-      "pasos": "Verifica el pronombre/adjetivo: \"las tuvieron\" y \"son negras\" excluyen al sustantivo masculino; solo \"los compraron\" concuerda bien."
+      "concepto": "En «el catálogo y la revista», los dos sustantivos forman conjuntamente el sujeto de «quedaron».",
+      "regla": "Cuando un adjetivo predicativo se aplica a dos nombres coordinados de distinto género, usa el masculino plural.",
+      "pasos": "Comprueba primero el número de «quedaron» y luego el género y el número de «encuadernados»."
     },
     "subarea": "5.2 Redacción indirecta"
   },
@@ -6018,18 +6056,18 @@ const BANCO = [
     "id": "e59",
     "area": "lenguaje",
     "tema": "Redacción indirecta (Ortográfica): Tilde diacrítica en monosílabos (mí/mi, tú/tu, él/el, sé/se)",
-    "q": "Elija el enunciado con la acentuación correcta:",
+    "q": "Una editora quiere indicar que conoce la fecha de entrega del manuscrito. ¿Qué mensaje emplea correctamente las tildes?",
     "opts": [
-      "Traje mi computadora para trabajar en tú casa toda la tarde.",
-      "En mi humilde opinión, no sé si estás listo para dirigir el equipo.",
-      "Mí jefe se olvidó de el y no le entregó el reporte."
+      "Ya se que tú manuscrito llega el martes.",
+      "Ya sé que tu manuscrito llega el martes.",
+      "Ya sé que tú manuscrito llega el martes."
     ],
     "a": 1,
-    "why": "\"Mi\" sin tilde es posesivo (\"mi opinión\") y \"sé\" con tilde es del verbo saber. En las otras opciones \"tú casa\" y \"Mí jefe\" llevan tilde indebida en posesivos, y \"de el\" omitió la tilde del pronombre \"él\".",
+    "why": "«Sé» expresa lo que sabe la editora. El posesivo «tu» acompaña al sustantivo «manuscrito» y se escribe sin tilde.",
     "leccion": {
-      "concepto": "La tilde diacrítica distingue monosílabos de igual escritura pero distinta categoría gramatical.",
-      "regla": "Posesivos NUNCA llevan tilde (mi casa, tu casa). Pronombres personales SÍ llevan tilde (para mí, tú, él). Verbo saber/ser: \"sé\" lleva tilde.",
-      "pasos": "\"mi opinión\" (posesivo, sin tilde) + \"no sé\" (verbo saber, con tilde) = correcto."
+      "concepto": "La tilde diacrítica distingue «sé», forma de saber o ser, de «se», pronombre. También distingue «tú», pronombre, de «tu», posesivo.",
+      "regla": "Reconoce la función de cada palabra antes de decidir si lleva tilde.",
+      "pasos": "Sustituye «sé» por «conozco» y el grupo «tu manuscrito» por «el manuscrito tuyo» para identificar las funciones."
     },
     "subarea": "5.2 Redacción indirecta"
   },
@@ -7319,7 +7357,7 @@ const BIBLIOTECA_TEMAS = [
     "tema": "Lógica de predicados: Representación de conocimiento con cuantificadores",
     "area": "algoritmia",
     "concepto": "En lógica de primer orden, restringir un \"para todo\" a un subconjunto se escribe como condicional: si x pertenece al grupo E, entonces cumple A.",
-    "regla": "Regla de oro CENEVAL: Universal (∀) va con implicación (→). Existencial (∃) va con conjunción (∧): ∃x (E(x) ∧ A(x)).",
+    "regla": "Para expresar «todos los E son A» se usa ∀x (E(x) → A(x)). Para «algún E es A» se usa ∃x (E(x) ∧ A(x)). La conectiva depende de lo afirmado.",
     "pasos": "\"Todos los estudiantes...\" -> ∀x con implicación -> ∀x (E(x) → A(x)).",
     "reactivo_ejemplo": {
       "tipo": "single",
@@ -8037,7 +8075,7 @@ const BIBLIOTECA_TEMAS = [
     "tema": "Memoria virtual: Hiperpaginación (Thrashing)",
     "area": "base",
     "concepto": "Imagina tener tantos programas abiertos que la RAM no puede mantener lo básico de ninguno. La computadora se congela porque el disco duro se la pasa metiendo y sacando páginas sin avanzar trabajo real.",
-    "regla": "Thrashing (hiperpaginación) = el CPU cae a rendimiento casi cero porque pasa el 99% del tiempo esperando operaciones de E/S de paginación.",
+    "regla": "Hay hiperpaginación cuando atender fallos de página consume buena parte del tiempo que debería dedicarse a ejecutar el programa.",
     "pasos": "Causa: grado de multiprogramación demasiado alto. Solución: suspender algunos procesos temporalmente.",
     "reactivo_ejemplo": {
       "tipo": "single",
@@ -9193,22 +9231,22 @@ const BIBLIOTECA_TEMAS = [
   {
     "tema": "Normalización de bases de datos: Segunda Forma Normal (2FN)",
     "area": "aplicacion",
-    "concepto": "Aplica cuando la clave primaria está compuesta por dos campos (ej. IdEstudiante + IdCurso). Si el campo \"NombreEstudiante\" depende solo de IdEstudiante y le da igual el IdCurso, es una dependencia parcial que viola la 2FN.",
-    "regla": "2FN = 1FN + sin dependencias parciales de la clave primaria compuesta (dependencia funcional completa).",
+    "concepto": "En una matrícula con clave (estudiante, curso), el nombre del estudiante depende solo de estudiante. Esa dependencia parcial infringe la 2FN.",
+    "regla": "Para cada clave candidata compuesta, comprueba si un subconjunto propio determina un atributo no primo.",
     "pasos": "Eliminar dependencias parciales de la clave = 2FN.",
     "reactivo_ejemplo": {
       "tipo": "single",
       "q": "Una tabla en 1FN pasa a Segunda Forma Normal (2FN) cuando se elimina:",
       "opts": [
-        "Cualquier dependencia funcional parcial de los atributos no clave respecto a una clave primaria compuesta",
-        "Toda columna que contenga valores nulos en más del 50% de las filas",
-        "La presencia de claves foráneas que apunten a tablas secundarias"
+        "Las dependencias parciales de atributos no primos respecto de cualquier clave candidata",
+        "Las columnas con valores nulos en más de la mitad de las filas",
+        "Las claves foráneas que apuntan a otras tablas"
       ],
       "a": 0,
       "correctas": null,
       "orden_correcto": null,
       "huecos": null,
-      "why": "En 2FN, todo atributo que no sea clave debe depender de la totalidad de la clave primaria, no solo de una parte."
+      "why": "Un atributo no primo no pertenece a ninguna clave candidata. La 2FN exige que dependa de cada clave candidata completa."
     }
   },
   {
@@ -9321,10 +9359,10 @@ const BIBLIOTECA_TEMAS = [
     "area": "aplicacion",
     "concepto": "Una lectura fantasma ocurre cuando ejecutas dos veces \"contar usuarios de México\" y en la segunda salen 11 en vez de 10 porque otra transacción insertó un nuevo registro en medio.",
     "regla": "Niveles de aislamiento: Read Uncommitted -> Read Committed (evita lecturas sucias) -> Repeatable Read (evita lecturas no repetibles) -> Serializable (evita lecturas fantasma).",
-    "pasos": "Máximo aislamiento que erradica la lectura fantasma = Serializable.",
+    "pasos": "Distingue la garantía del estándar de la técnica que emplea el motor para proporcionarla.",
     "reactivo_ejemplo": {
       "tipo": "single",
-      "q": "En el estándar SQL, la anomalía de \"Lectura Fantasma\" (Phantom Read) se previene únicamente con el nivel de aislamiento:",
+      "q": "¿Qué nivel de aislamiento del estándar SQL garantiza que una transacción no observe lecturas fantasma?",
       "opts": [
         "Serializable",
         "Read Committed",
@@ -9334,7 +9372,7 @@ const BIBLIOTECA_TEMAS = [
       "correctas": null,
       "orden_correcto": null,
       "huecos": null,
-      "why": "Serializable es el nivel más estricto; bloquea rangos de claves para que otra transacción no inserte filas intermedias."
+      "why": "En una ejecución serializable, repetir una consulta dentro de la transacción no revela filas nuevas debidas a operaciones concurrentes. El motor puede usar bloqueo o detectar conflictos entre versiones."
     }
   },
   {
@@ -9418,7 +9456,7 @@ const BIBLIOTECA_TEMAS = [
       "correctas": null,
       "orden_correcto": null,
       "huecos": null,
-      "why": "Es la voz del cliente/negocio y el único autorizado para ordenar y priorizar las historias de usuario."
+      "why": "El Product Owner responde por el valor del producto y el orden del Product Backlog. Puede delegar trabajo de gestión y conserva la responsabilidad por el resultado."
     }
   },
   {
@@ -9571,16 +9609,16 @@ const BIBLIOTECA_TEMAS = [
   {
     "tema": "Pruebas de software: Análisis de Valores Límite",
     "area": "aplicacion",
-    "concepto": "Si un campo acepta edades de 18 a 65 años, probar con 30 difícilmente encontrará un error. Los errores ocurren en los bordes: ¿qué pasa con 17, 18, 19, 64, 65 y 66? Probar los límites es la técnica más rentable.",
-    "regla": "Análisis de valores límite (BVA): probar exactamente en el límite, justo antes y justo después (min-1, min, max, max+1).",
+    "concepto": "Si un campo acepta edades de 18 a 65 inclusive, las entradas 17, 18, 65 y 66 permiten distinguir fallos en los dos extremos.",
+    "regla": "Identifica las particiones y prueba las fronteras y sus valores vecinos.",
     "pasos": "Pruebas en los extremos de los rangos = Valores Límite.",
     "reactivo_ejemplo": {
       "tipo": "single",
       "q": "La técnica de prueba de caja negra \"Análisis de Valores Límite\" se fundamenta en que:",
       "opts": [
-        "La gran mayoría de los defectos se concentran en los extremos de los rangos de entrada válidos e inválidos",
-        "El código debe tener una cobertura del 100% de caminos en el grafo de control",
-        "Las pruebas deben ejecutarse exclusivamente con valores aleatorios extremos generados por IA"
+        "Un error en un límite puede asignar un valor a la partición equivocada",
+        "Cada camino del código debe ejecutarse al menos una vez",
+        "Basta una entrada elegida al azar de cada partición"
       ],
       "a": 0,
       "correctas": null,
@@ -9611,24 +9649,24 @@ const BIBLIOTECA_TEMAS = [
     }
   },
   {
-    "tema": "Criptografía y seguridad: Firma Digital",
+    "tema": "Criptografía y seguridad: verificación de firmas digitales",
     "area": "aplicacion",
-    "concepto": "Para firmar digitalmente: 1) Se calcula el hash (huella digital) del documento. 2) El autor cifra ese hash con su LLAVE PRIVADA secreta. Cualquiera con la LLAVE PÚBLICA del autor puede desencriptarlo y comprobar que nadie alteró una sola letra.",
-    "regla": "Firma digital: Hash cifrado con la Llave PRIVADA del firmante. Garantiza: Integridad, Autenticidad y No Repudio.",
-    "pasos": "Firmar = cifrar con tu llave privada. Verificar firma = usar la llave pública del firmante.",
+    "concepto": "Un algoritmo de firma recibe una clave privada y un mensaje. El algoritmo de verificación comprueba con la clave pública si la firma corresponde a ese mensaje.",
+    "regla": "Firma con la clave privada del firmante. Verifica con su clave pública auténtica.",
+    "pasos": "Identifica al firmante, comprueba su clave pública y proporciona al verificador el informe recibido y la firma.",
     "reactivo_ejemplo": {
       "tipo": "single",
-      "q": "Una firma digital sobre un documento electrónico se genera mediante:",
+      "q": "Un equipo recibe un informe firmado con Ed25519. ¿Qué combinación permite verificar si procede del titular de la clave y conserva su contenido?",
       "opts": [
-        "El cifrado del resumen criptográfico (hash) del documento con la llave privada del emisor",
-        "El cifrado del texto completo con la llave pública del destinatario",
-        "La incrustación de una imagen escaneada de la rúbrica autógrafa del autor"
+        "El informe, la firma y la clave pública auténtica del firmante",
+        "El informe, la firma y la clave privada del destinatario",
+        "El informe, su resumen y la clave pública del destinatario"
       ],
       "a": 0,
       "correctas": null,
       "orden_correcto": null,
       "huecos": null,
-      "why": "Cualquiera puede verificarla con la llave pública del emisor, garantizando autenticidad, integridad y no repudio."
+      "why": "La verificación comprueba la firma sobre el mensaje con la clave pública correspondiente a la clave privada que firmó. Para atribuirla a una persona, hay que comprobar también a quién pertenece la clave."
     }
   },
   {
@@ -9702,17 +9740,17 @@ const BIBLIOTECA_TEMAS = [
     "pasos": "Identifica la regla \"no liberar ningún candado hasta terminar la transacción\" -> Dos fases riguroso.",
     "reactivo_ejemplo": {
       "tipo": "single",
-      "q": "Un sistema distribuido de venta de boletos requiere un mecanismo de control de concurrencia que impida liberar cualquier candado de lectura o escritura hasta después de confirmar o abortar la transacción. ¿Cómo se denomina este protocolo?",
+      "q": "En una prueba de concurrencia, una transacción conserva tanto sus bloqueos compartidos como sus bloqueos exclusivos hasta que confirma o revierte sus cambios. ¿Qué variante del bloqueo en dos fases exige ese comportamiento?",
       "opts": [
-        "Protocolo de estampas de tiempo",
-        "Bloqueo en dos fases riguroso (Rigorous 2PL)",
-        "Control de concurrencia optimista"
+        "Básico, con liberación de bloqueos durante la fase decreciente",
+        "Riguroso, con todos los bloqueos retenidos hasta terminar",
+        "Estricto, con solo los bloqueos exclusivos obligatoriamente retenidos"
       ],
       "a": 1,
       "correctas": null,
       "orden_correcto": null,
       "huecos": null,
-      "why": "El bloqueo en dos fases riguroso (Rigorous 2PL) retiene todos los candados (compartidos y exclusivos) hasta el COMMIT o ROLLBACK, garantizando seriabilidad estricta."
+      "why": "El protocolo riguroso retiene ambos tipos de bloqueo. En la variante estricta basta con retener los exclusivos hasta el fin de la transacción."
     }
   },
   {
@@ -10032,12 +10070,12 @@ const BIBLIOTECA_TEMAS = [
   {
     "tema": "Reactivo de innovación (inline choice): Cifrado simétrico y firma digital",
     "area": "aplicacion",
-    "concepto": "Confidencialidad masiva usa criptografía simétrica; autenticidad e integridad con no repudio usan firma digital (hash + criptografía asimétrica).",
+    "concepto": "El cifrado simétrico protege la confidencialidad de los datos. La firma digital vincula un mensaje con una clave y permite detectar alteraciones.",
     "regla": "Firma digital: Emisor firma con SU clave PRIVADA -> Receptor verifica con clave PÚBLICA del emisor.",
     "pasos": "Volumen grande = simétrico (AES). Firma digital = clave privada del firmante.",
     "reactivo_ejemplo": {
       "tipo": "inline_choice",
-      "q": "Para cifrar grandes volúmenes de archivos almacenados en disco con alta velocidad se prefiere el cifrado {{0}}. En contraste, para generar una firma digital que garantice autenticidad y no repudio, el emisor cifra el resumen (hash) del documento con su {{1}}.",
+      "q": "Para cifrar grandes volúmenes de archivos en disco con rapidez se prefiere el cifrado {{0}}. Para firmar un archivo con un algoritmo como Ed25519, el emisor usa su {{1}}.",
       "opts": [
         "simétrico (ej. AES) y clave privada"
       ],
@@ -10208,7 +10246,7 @@ const BIBLIOTECA_TEMAS = [
     "pasos": "Asocia palabras clave directas: fallas -> recuperación (2b) y simultáneo -> concurrencia (3a).",
     "reactivo_ejemplo": {
       "tipo": "single",
-      "q": "Relacione cada función de un SGBD con la responsabilidad que cumple:\n1. Administración de seguridad\n2. Administración de respaldo y recuperación\n3. Control de concurrencia\n4. Administración de la integridad de datos\n\na) Garantiza acceso simultáneo de múltiples usuarios preservando consistencia\nb) Restaura la base de datos a un estado válido tras fallas de hardware o energía\nc) Aplica reglas y restricciones para minimizar redundancia y evitar datos inválidos\nd) Controla autenticación, privilegios y privacidad de los usuarios",
+      "q": "Relacione cada función de un SGBD con la responsabilidad que cumple:\n1. Administración de seguridad\n2. Administración de respaldo y recuperación\n3. Control de concurrencia\n4. Administración de la integridad de datos\n\na) Garantiza acceso simultáneo de múltiples usuarios preservando consistencia\nb) Restaura la base de datos a un estado válido tras fallas de hardware o energía\nc) Aplica reglas y restricciones para impedir valores inválidos y referencias sin correspondencia\nd) Controla autenticación, privilegios y privacidad de los usuarios",
       "opts": [
         "1d, 2b, 3a, 4c",
         "1b, 2d, 3a, 4c",
@@ -10348,14 +10386,35 @@ const BIBLIOTECA_TEMAS = [
     }
   },
   {
+    "tema": "Control de acceso: principio de mínimo privilegio",
+    "area": "aplicacion",
+    "concepto": "El principio de mínimo privilegio limita las operaciones y los recursos a los que puede acceder cada identidad.",
+    "regla": "Concede la operación necesaria sobre el recurso más acotado que permita cumplir la tarea.",
+    "pasos": "Identifica la operación de consulta y el recurso que contiene los importes. Comprueba que el permiso se limita a ambos.",
+    "reactivo_ejemplo": {
+      "tipo": "single",
+      "q": "Un servicio genera cada noche un informe de ventas. Solo tiene que consultar una vista con los importes por sucursal. ¿Qué permiso debe recibir su cuenta?",
+      "opts": [
+        "Lectura de todas las tablas del esquema de ventas",
+        "Lectura y escritura sobre las tablas que alimentan la vista",
+        "Lectura únicamente de la vista de importes por sucursal"
+      ],
+      "a": 2,
+      "correctas": null,
+      "orden_correcto": null,
+      "huecos": null,
+      "why": "Consultar la vista basta para generar el informe. Leer las tablas subyacentes o modificar datos amplía el acceso más allá de la tarea."
+    }
+  },
+  {
     "tema": "Algoritmo de búsqueda A*: Heurística admisible",
     "area": "inteligente",
     "concepto": "A* combina el costo ya recorrido g(n) con una estimación de lo que falta h(n): f(n) = g(n) + h(n). Para garantizar que no tome un atajo mediocre y descarte el camino perfecto, la estimación del futuro nunca debe exagerar (sobreestimar) la distancia real.",
     "regla": "Una heurística es ADMISIBLE si h(n) <= h*(n) (el costo real al objetivo). Si es admisible en árboles o consistente en grafos, A* garantiza el camino óptimo.",
-    "pasos": "Garantía de optimidad en A* = heurística admisible (nunca sobreestima).",
+    "pasos": "En esta búsqueda en árbol, comprueba que la heurística sea una cota inferior del costo restante.",
     "reactivo_ejemplo": {
       "tipo": "single",
-      "q": "Para que el algoritmo A* garantice encontrar la solución óptima, la heurística debe ser:",
+      "q": "A* busca en un árbol finito con aristas de costo positivo y se detiene al extraer una meta. Si la heurística vale cero en las metas, ¿qué propiedad es suficiente para garantizar una solución de costo mínimo?",
       "opts": [
         "Admisible, es decir, que nunca sobreestime el costo real",
         "Constante en todos los nodos",
@@ -10770,7 +10829,7 @@ const BIBLIOTECA_TEMAS = [
   {
     "tema": "Redes neuronales: Función de activación Softmax",
     "area": "inteligente",
-    "concepto": "Si una red clasifica fotos entre perro, gato o pájaro, la última capa da puntuaciones brutas (ej. [2.1, 0.5, 4.8]). Softmax las transforma en porcentajes que suman 100% (ej. [6.2%, 1.3%, 92.5%]), indicando con 92.5% de probabilidad que es un pájaro.",
+    "concepto": "Una red asigna puntuaciones a tres clases. Softmax toma la exponencial de cada puntuación y divide cada resultado por la suma de esas exponenciales. Con tres puntuaciones iguales asigna un tercio a cada clase.",
     "regla": "Softmax = capa de salida multiclase. Genera probabilidades entre 0 y 1 cuya suma es exactamente 1.",
     "pasos": "Salida multiclase que suma 1 = Softmax.",
     "reactivo_ejemplo": {
@@ -10880,7 +10939,7 @@ const BIBLIOTECA_TEMAS = [
     "pasos": "Media 0 y varianza/desviación 1 = Estandarización Z-score.",
     "reactivo_ejemplo": {
       "tipo": "single",
-      "q": "La estandarización Z-score transforma una variable para que tenga:",
+      "q": "Al calcular el Z-score con la media y la desviación estándar de una variable no constante, ¿qué propiedades tienen los valores estandarizados de esa misma muestra?",
       "opts": [
         "Media igual a 0 y desviación estándar igual a 1",
         "Un rango cerrado estricto entre 0 y 1",
@@ -10890,7 +10949,7 @@ const BIBLIOTECA_TEMAS = [
       "correctas": null,
       "orden_correcto": null,
       "huecos": null,
-      "why": "Fórmula: z = (x - μ) / σ. Es más robusta ante la presencia de valores atípicos (outliers) que la escala Min-Max."
+      "why": "Restar la media centra la muestra en cero. Dividir por su desviación estándar da dispersión unitaria. Ambas estadísticas son sensibles a los valores atípicos."
     }
   },
   {
@@ -11500,6 +11559,27 @@ const BIBLIOTECA_TEMAS = [
     }
   },
   {
+    "tema": "Replicación de datos: intersección de cuórums",
+    "area": "inteligente",
+    "concepto": "Un cuórum es el conjunto de réplicas cuya participación exige una operación. Los conjuntos de lectura y escritura pueden solaparse aunque consulten nodos distintos.",
+    "regla": "Si N es el número de réplicas, R el tamaño del cuórum de lectura y W el de escritura, R + W > N garantiza una intersección.",
+    "pasos": "Con N = 5 y W = 3, resuelve R + 3 > 5. El menor entero que cumple la desigualdad es 3.",
+    "reactivo_ejemplo": {
+      "tipo": "single",
+      "q": "Un registro se replica en cinco nodos. Una escritura se confirma cuando tres réplicas la almacenan. ¿Cuántas réplicas distintas como mínimo debe consultar una lectura para que al menos una pertenezca al conjunto que confirmó la escritura?",
+      "opts": [
+        "Dos réplicas",
+        "Cuatro réplicas",
+        "Tres réplicas"
+      ],
+      "a": 2,
+      "correctas": null,
+      "orden_correcto": null,
+      "huecos": null,
+      "why": "Fuera del grupo de tres réplicas que confirmó la escritura quedan dos. Una lectura de dos podría consultar solo esas dos. Toda selección de tres incluye al menos una del grupo de escritura."
+    }
+  },
+  {
     "tema": "Comprensión lectora: Identificación de la idea central",
     "area": "lenguaje",
     "concepto": "La idea central es la tesis principal que el autor defiende en todo el párrafo. No es un detalle secundario ni una frase aislada, sino la conclusión que engloba todo el mensaje.",
@@ -11733,22 +11813,22 @@ const BIBLIOTECA_TEMAS = [
   {
     "tema": "Sintaxis: Uso indebido del gerundio de posterioridad",
     "area": "lenguaje",
-    "concepto": "En español, el gerundio (-ando, -iendo) solo puede expresar acciones simultáneas o inmediatamente anteriores. Si una acción ocurre DESPUÉS de la otra (primero salió y luego llegó), el gerundio es un error grave de posterioridad.",
-    "regla": "El gerundio NUNCA debe expresar una consecuencia o acción posterior. Se deben usar dos verbos conjugados unidos por \"y\".",
-    "pasos": "Incorrecto: *\"chocó, muriendo después\"*. Correcto: *\"chocó y murió después\"*.",
+    "concepto": "El gerundio puede expresar simultaneidad, sucesión inmediata o una consecuencia lógica. Aquí median varios días y ninguno de los dos hechos explica el otro.",
+    "regla": "Cuando las acciones están separadas y carecen de vínculo lógico, usa verbos conjugados para expresar la secuencia.",
+    "pasos": "Localiza qué ocurrió el lunes y qué ocurrió el viernes. Verifica que la redacción preserve ese orden.",
     "reactivo_ejemplo": {
       "tipo": "single",
-      "q": "¿Cuál oración evita el gerundio incorrecto de posterioridad?",
+      "q": "Una técnica entregó un informe el lunes. El viernes se inscribió en un curso ajeno al informe. ¿Qué oración expresa con claridad esa cronología?",
       "opts": [
-        "Salió de casa, llegando a la escuela a las ocho.",
-        "Salió de casa y llegó a la escuela a las ocho.",
-        "Estudió toda la noche, aprobando el examen una semana después."
+        "El lunes entregó el informe, inscribiéndose el viernes en el curso.",
+        "El lunes entregó el informe y el viernes se inscribió en el curso.",
+        "Habiéndose inscrito el viernes en el curso, entregó el informe el lunes anterior."
       ],
       "a": 1,
       "correctas": null,
       "orden_correcto": null,
       "huecos": null,
-      "why": "El gerundio no debe expresar una acción posterior; deben usarse dos verbos coordinados."
+      "why": "Los verbos coordinados expresan dos acciones independientes en el orden indicado. El gerundio compuesto de la tercera opción invierte la relación temporal."
     }
   },
   {
@@ -11901,8 +11981,8 @@ const BIBLIOTECA_TEMAS = [
   {
     "tema": "Concordancia gramatical: Verbo impersonal \"Haber\"",
     "area": "lenguaje",
-    "concepto": "Esta es una de las preguntas fijas del CENEVAL. El verbo \"haber\" denotando existencia NUNCA se conjuga en plural.",
-    "regla": "Siempre se dice: \"Hubo varios intentos\", \"Había tres servidores\", \"Habrá diez convocatorias\". NUNCA *\"Hubieron\"* ni *\"Habían\"*.",
+    "concepto": "En «hubo varios intentos», la cantidad de intentos no cambia la forma del verbo impersonal.",
+    "regla": "Para expresar existencia se escribe «había tres servidores», «ha habido averías» o «habrá dos convocatorias».",
     "pasos": "Descarta inmediatamente cualquier opción que use \"hubieron\" o \"habían\" de existencia.",
     "reactivo_ejemplo": {
       "tipo": "single",
@@ -11916,18 +11996,18 @@ const BIBLIOTECA_TEMAS = [
       "correctas": null,
       "orden_correcto": null,
       "huecos": null,
-      "why": "\"Hubo\" es la forma correcta del verbo impersonal; \"hubieron\" solo es correcto como auxiliar en el pretérito anterior (\"hubieron terminado\"), nunca como impersonal."
+      "why": "En el sentido de existir u ocurrir, haber es impersonal y se conjuga en tercera persona del singular, también en tiempos compuestos."
     }
   },
   {
     "tema": "Sintaxis: Corrección del gerundio de posterioridad",
     "area": "lenguaje",
-    "concepto": "El gerundio (\"-ando\", \"-iendo\") solo puede expresar acciones simultáneas o inmediatamente anteriores (o consecuencia inmediata), pero nunca un hecho ocurrido mucho después (\"dos días después\").",
-    "regla": "Fórmula correcta para acciones sucesivas separadas en el tiempo: Verbo 1 + y + Verbo 2 (\"falló y fue reparado\").",
-    "pasos": "Evita el gerundio de posterioridad (\"siendo reparado dos días después\") y elige los verbos coordinados (\"y fue reparado\").",
+    "concepto": "Una coordinación permite asignar una fecha distinta a cada acción. El gerundio compuesto «habiendo sido reparado» normalmente indica una acción anterior al verbo principal.",
+    "regla": "Si el informe pide dos predicados conjugados, identifica el verbo de cada predicado y verifica su orden temporal.",
+    "pasos": "Comprueba que se narre primero la falla y después la reparación.",
     "reactivo_ejemplo": {
       "tipo": "single",
-      "q": "¿Cuál de las siguientes opciones corrige el uso incorrecto del gerundio de posterioridad?",
+      "q": "¿Qué opción narra, mediante dos verbos conjugados, la falla del servidor y su reparación dos días después?",
       "opts": [
         "El servidor falló durante la madrugada y fue reparado dos días después por el equipo.",
         "El servidor falló durante la madrugada, siendo reparado dos días después por el equipo.",
@@ -11937,28 +12017,28 @@ const BIBLIOTECA_TEMAS = [
       "correctas": null,
       "orden_correcto": null,
       "huecos": null,
-      "why": "La reparación ocurrió dos días después de la falla; el gerundio no debe expresar acciones claramente posteriores, por lo que se coordinan dos verbos con \"y\"."
+      "why": "«Falló» y «fue reparado» sitúan cada hecho en su momento. Las otras versiones introducen la reparación con un gerundio."
     }
   },
   {
-    "tema": "Sintaxis: Gerundio adjetival o especificativo (incorrecto)",
+    "tema": "Sintaxis: oraciones de relativo y relaciones temporales",
     "area": "lenguaje",
-    "concepto": "El llamado \"gerundio del BOE\" o adjetival (\"ley regulando...\", \"manual explicando...\") es un error sintáctico grave en español normativo (salvo excepciones fijadas como \"agua hirviendo\" o \"clavo ardiendo\").",
-    "regla": "Sustantivo + gerundio especificativo es incorrecto -> reemplázalo por \"que + verbo conjugado\" (\"manual que explica\").",
-    "pasos": "Descarta \"manual explicando\" y \"normativa regulando\"; elige la oración de relativo \"que explica\".",
+    "concepto": "Una oración de relativo puede precisar el contenido de un documento. Un gerundio puede expresar una acción simultánea o aparecer en otras construcciones admitidas, como «una foto del equipo trabajando».",
+    "regla": "Para precisar qué documento se publica, busca una subordinada que describa ese sustantivo.",
+    "pasos": "Identifica «manual» y busca qué parte de la frase indica lo que el manual explica.",
     "reactivo_ejemplo": {
       "tipo": "single",
-      "q": "Identifique la opción que evita el uso incorrecto del gerundio con valor de adjetivo especificativo:",
+      "q": "¿Qué redacción emplea una oración de relativo para especificar el contenido del manual?",
       "opts": [
         "Se publicó un manual que explica los protocolos de respaldo.",
-        "Se publicó un manual explicando los protocolos de respaldo.",
-        "Se aprobó una normativa regulando el acceso remoto al servidor."
+        "El equipo explicó los protocolos mientras publicaba el manual.",
+        "Se explicaron los protocolos después de publicar el manual."
       ],
       "a": 0,
       "correctas": null,
       "orden_correcto": null,
       "huecos": null,
-      "why": "La RAE condena el gerundio especificativo modificando a un sustantivo (\"manual explicando\"); debe sustituirse por una oración de relativo (\"que explica\")."
+      "why": "La subordinada «que explica los protocolos de respaldo» modifica directamente a «un manual». Las otras dos opciones expresan cuándo ocurrió una acción."
     }
   },
   {
@@ -12697,45 +12777,45 @@ const BIBLIOTECA_TEMAS = [
     }
   },
   {
-    "tema": "Redacción indirecta (Gramatical - DPD 2005): Concordancia con distinto género",
+    "tema": "Redacción indirecta: concordancia de género y número",
     "area": "lenguaje",
-    "concepto": "Según el Diccionario panhispánico de dudas (2005) —referencia oficial del EGEL Plus—, si se coordinan sustantivos de distinto género, el adjetivo o pronombre que los abarca a ambos adopta el plural masculino.",
-    "regla": "Sustantivo femenino + sustantivo masculino -> concordancia en masculino plural (\"los compraron\", \"son negros\").",
-    "pasos": "Verifica el pronombre/adjetivo: \"las tuvieron\" y \"son negras\" excluyen al sustantivo masculino; solo \"los compraron\" concuerda bien.",
+    "concepto": "En «el catálogo y la revista», los dos sustantivos forman conjuntamente el sujeto de «quedaron».",
+    "regla": "Cuando un adjetivo predicativo se aplica a dos nombres coordinados de distinto género, usa el masculino plural.",
+    "pasos": "Comprueba primero el número de «quedaron» y luego el género y el número de «encuadernados».",
     "reactivo_ejemplo": {
       "tipo": "single",
-      "q": "Elija el enunciado que presenta concordancia gramatical correcta según la norma académica (DPD):",
+      "q": "El catálogo y la revista se enviaron al mismo taller. ¿Qué oración concuerda con ambos documentos?",
       "opts": [
-        "La chamarra y el pantalón los compraron en una tienda deportiva.",
-        "El zapato y la blusa blanca se dañaron y las tuvieron que reparar.",
-        "El vestido y las medias son negras; lucen elegantes."
+        "El catálogo y la revista quedaron encuadernados.",
+        "El catálogo y la revista quedaron encuadernadas.",
+        "El catálogo y la revista quedó encuadernado."
       ],
       "a": 0,
       "correctas": null,
       "orden_correcto": null,
       "huecos": null,
-      "why": "Cuando un pronombre o adjetivo se refiere a dos sustantivos coordinados de distinto género gramatical (femenino + masculino), debe concordar en plural masculino (\"los\", \"negros\")."
+      "why": "El sujeto coordinado exige un verbo plural. El participio se refiere a dos sustantivos de distinto género y toma el masculino plural."
     }
   },
   {
     "tema": "Redacción indirecta (Ortográfica): Tilde diacrítica en monosílabos (mí/mi, tú/tu, él/el, sé/se)",
     "area": "lenguaje",
-    "concepto": "La tilde diacrítica distingue monosílabos de igual escritura pero distinta categoría gramatical.",
-    "regla": "Posesivos NUNCA llevan tilde (mi casa, tu casa). Pronombres personales SÍ llevan tilde (para mí, tú, él). Verbo saber/ser: \"sé\" lleva tilde.",
-    "pasos": "\"mi opinión\" (posesivo, sin tilde) + \"no sé\" (verbo saber, con tilde) = correcto.",
+    "concepto": "La tilde diacrítica distingue «sé», forma de saber o ser, de «se», pronombre. También distingue «tú», pronombre, de «tu», posesivo.",
+    "regla": "Reconoce la función de cada palabra antes de decidir si lleva tilde.",
+    "pasos": "Sustituye «sé» por «conozco» y el grupo «tu manuscrito» por «el manuscrito tuyo» para identificar las funciones.",
     "reactivo_ejemplo": {
       "tipo": "single",
-      "q": "Elija el enunciado con la acentuación correcta:",
+      "q": "Una editora quiere indicar que conoce la fecha de entrega del manuscrito. ¿Qué mensaje emplea correctamente las tildes?",
       "opts": [
-        "Traje mi computadora para trabajar en tú casa toda la tarde.",
-        "En mi humilde opinión, no sé si estás listo para dirigir el equipo.",
-        "Mí jefe se olvidó de el y no le entregó el reporte."
+        "Ya se que tú manuscrito llega el martes.",
+        "Ya sé que tu manuscrito llega el martes.",
+        "Ya sé que tú manuscrito llega el martes."
       ],
       "a": 1,
       "correctas": null,
       "orden_correcto": null,
       "huecos": null,
-      "why": "\"Mi\" sin tilde es posesivo (\"mi opinión\") y \"sé\" con tilde es del verbo saber. En las otras opciones \"tú casa\" y \"Mí jefe\" llevan tilde indebida en posesivos, y \"de el\" omitió la tilde del pronombre \"él\"."
+      "why": "«Sé» expresa lo que sabe la editora. El posesivo «tu» acompaña al sustantivo «manuscrito» y se escribe sin tilde."
     }
   },
   {
