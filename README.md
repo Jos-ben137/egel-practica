@@ -10,7 +10,7 @@ Aplicación web **100% offline** para la preparación y evaluación formativa de
 
 El banco contiene **307 ejercicios de práctica** con explicaciones y repaso espaciado. Puedes concentrarte en las 14 subáreas de Computación (EGEL+D-COMPU) o añadir las dos áreas transversales de Lenguaje y Comunicación que integran el EGEL Plus COMPU. El tutor opcional consulta las guías locales mediante SQLite FTS5 y admite llama.cpp u Ollama.
 
-El [modo multiusuario con SARA ID](hosting/README.md) guarda el avance de cada cuenta en el servidor y conecta el tutor a un gateway local.
+En el [modo multiusuario opcional](hosting/README.md), cada estudiante puede recuperar su avance desde otros dispositivos.
 
 ---
 
@@ -46,6 +46,12 @@ flowchart LR
 - **Breve (50 ejercicios).** Combina 35 disciplinares y 15 transversales en 2 h 15 min.
 - **Resultados de práctica.** La aplicación muestra aciertos, porcentajes y desglose por área. El Índice Ceneval se obtiene a partir del instrumento oficial y sus puntos de corte. [Sistema de interpretación de Ceneval](https://www.uv.mx/escolar/egelnacional-2026-III/pdf/pe/GUIA-EGEL-COMPU.pdf#page=49)
 - **Formatos.** Además de preguntas de opción única y casos compartidos, hay 11 ejercicios de dos respuestas, 10 de ordenamiento y 10 con listas desplegables. En los simulacros se pueden marcar preguntas, consultar pendientes y revisar las respuestas antes de entregar.
+
+### Cómo hacer un examen
+
+Pulsa **Iniciar examen** para empezar con 50 preguntas o elige 140 o 200 en la portada. Cada respuesta completa te lleva a la siguiente pregunta. En los ejercicios de ordenamiento, confirma la secuencia cuando esté lista. Puedes pulsar **Atrás** para cambiar una respuesta o **Inicio** para pausar y retomar después con las mismas opciones en el mismo orden.
+
+**Revisar y entregar** muestra cuántas preguntas faltan y cuáles marcaste. Puedes resolver las pendientes, abrir el mapa o entregar. El reloj entrega automáticamente al agotarse. Las omisiones cuentan como errores en el porcentaje del simulacro y quedan fuera del registro de confianza. En la práctica con explicaciones, **Atrás** permite consultar una respuesta ya calificada sin contabilizar un segundo intento.
 
 ### Instrumentación pedagógica
 

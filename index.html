@@ -57,6 +57,55 @@
   .mode span{font-size:13px;color:var(--muted)}
   .mode .n{float:right;font-size:12px;font-weight:700;color:var(--accent);background:#eaf3f9;border-radius:999px;padding:3px 9px;margin-left:8px}
 
+  .exam-start h2{font-size:23px;margin:0 0 4px;letter-spacing:-.02em}
+  .exam-start p{margin:0}
+  .exam-lengths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+  .exam-lengths button{cursor:pointer;border:1px solid var(--line);border-radius:11px;background:var(--card);
+    font:inherit;color:var(--muted);text-align:left;padding:14px;transition:background .15s}
+  .exam-lengths button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .exam-lengths strong{display:block;font-size:19px;line-height:1.25;color:var(--navy)}
+  .exam-lengths span{font-size:14px}
+  .exam-lengths small{display:block;margin-top:6px}
+  .exam-start footer,.resource-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .exam-start footer p{flex:1;min-width:180px}
+  .exam-start footer .btn{padding:14px 24px}
+  .resource-links{gap:8px}
+  .resource-links h2{margin:0 auto 0 0}
+  #btn-regresar{display:inline-flex;align-items:center;gap:6px}
+  .in-session .eyebrow{display:none}
+  .in-session h1{font-size:17px;margin:0}
+  .in-session .header-row{align-items:center;gap:12px}
+  .in-session .theme-toggle{margin-left:auto}
+  header.top.in-session{margin-bottom:12px}
+  #counter{font-weight:700;color:var(--navy)}
+  #q-body,#feedback,.passage,.opt-wrap,.opt-wrap .opt{min-width:0;overflow-wrap:anywhere}
+  .quiz-actions{align-items:center}
+  .exam-start .exam-lengths button:hover{border-color:var(--accent)}
+  #sim-review::backdrop{background:rgba(9,23,43,.5)}
+  #sim-review .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
+  #sim-review .actions .btn{padding:11px 8px}
+  #btn-sim-stay{font-size:13px;padding:9px 12px}
+  #btn-sim-submit{background:var(--button-bg);border-color:var(--button-bg);color:white}
+  #btn-sim-submit:hover{background:var(--button-hover)}
+  #quiz-kbd-hint{flex-basis:100%}
+  @media(max-width:600px){
+    .exam-lengths{gap:6px;margin:14px 0}
+    .exam-lengths button{padding:11px 3px;text-align:center}
+    .exam-lengths span,.exam-lengths small{font-size:12px}
+    .exam-start footer{gap:12px}
+    .exam-start footer .btn,.resource-links h2{width:100%}
+    .resource-links .btn{flex:auto}
+    .in-session h1,.topbar kbd,.quiz-actions .kbd-hint{display:none}
+    #view-quiz .topbar .btn{padding:6px 8px!important}
+    .topbar{gap:7px}
+    #view-quiz .topbar .grow{min-width:0;flex-basis:100%}
+    .topbar .counter{margin-left:auto}
+    .quiz-actions{gap:6px}
+    .quiz-actions .btn{flex:auto;padding:11px 8px;font-size:14px}
+    .opt-wrap .opt{padding:12px 10px;gap:8px}
+    #view-quiz .card{padding:14px}
+  }
+
   /* ---------- tutor banner home ---------- */
   .card-tutor-home{
     background:#fff;
@@ -590,14 +639,15 @@
 <div class="wrap">
 
   <header class="top">
-    <div class="header-row">
+    <div class="header-row" id="page-nav">
+      <button class="btn ghost small hidden" id="btn-regresar" type="button">← Inicio</button>
       <div>
-        <div class="eyebrow">EGEL Plus · Ciencias Computacionales</div>
-        <h1>Práctica por sesiones</h1>
+        <div class="eyebrow">Ciencias Computacionales</div>
+        <h1 id="page-heading">EGEL Plus COMPU</h1>
       </div>
       <button type="button" class="btn ghost theme-toggle" id="btn-theme-toggle" aria-pressed="false">Modo oscuro</button>
     </div>
-    <p class="sub">Practica las cuatro áreas de Ciencias Computacionales o añade Comprensión lectora y Redacción indirecta para repasar el EGEL Plus COMPU completo.</p>
+
   </header>
 
   <!-- ================= INICIO ================= -->
@@ -616,22 +666,18 @@
       </div>
     </div>
 
-    <!-- Consulta de temas, biblioteca y flashcards -->
-    <div class="card card-tutor-home">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-        <div>
-          <span class="tag" style="margin-bottom:6px">Repaso y Agente Offline</span>
-          <h2 style="margin:2px 0 6px">Consulta temas, PDFs o repasa con Flashcards</h2>
-          <p class="muted small" style="margin:0;max-width:580px">
-            Busca en las lecciones, practica tarjetas rápidas, explora tus PDFs locales o consulta al tutor sobre el material de estudio.
-          </p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn primary" id="btn-explorar-biblioteca">Ver temas</button>
-          <button class="btn ghost" id="btn-abrir-flashcards">Flashcards</button>
-          <button class="btn ghost" id="btn-abrir-biblioteca-pdf">Biblioteca PDF y Agente IA</button>
-        </div>
+    <div class="card exam-start">
+      <h2>Examen de práctica</h2>
+      <p class="muted">Avanzas al responder y puedes volver a cambiar tus respuestas antes de entregar.</p>
+      <div class="exam-lengths" role="group" aria-label="Duración del examen">
+        <button id="examen-50" type="button" aria-pressed="true"><strong>50</strong><span>Breve</span><small>2 h 15 min</small></button>
+        <button id="examen-140" type="button" aria-pressed="false"><strong>140</strong><span>Disciplinar</span><small>7 h</small></button>
+        <button id="examen-200" type="button" aria-pressed="false"><strong>200</strong><span>Completo</span><small>9 h</small></button>
       </div>
+      <footer>
+        <p class="muted small" id="examen-detalle" aria-live="polite">35 preguntas de Computación y 15 de Lenguaje.</p>
+        <button type="button" id="btn-examen-rapido" class="btn primary">Iniciar examen →</button>
+      </footer>
     </div>
 
     <!-- Mapa de dominio por área (SRS) -->
@@ -645,9 +691,15 @@
     </div>
 
     <div class="card">
-      <h2>Elige un modo de práctica</h2>
-      <p class="muted small">La guía de diciembre de 2026 distribuye el examen en dos sesiones. La primera dedica 4 h 30 min a Computación. Después del receso siguen 2 h 30 min de Computación y 2 h de Lenguaje. Los simulacros de esta app usan un reloj continuo. <a href="https://online.flippingbook.com/view/246392391/48/" target="_blank" rel="noopener noreferrer">Consultar la guía de Ceneval, pág. 48</a>.</p>
+      <h2>Práctica con explicaciones</h2>
       <div class="grid" id="modes"></div>
+    </div>
+
+    <div class="card card-tutor-home resource-links">
+      <h2>Material de estudio</h2>
+      <button class="btn ghost small" id="btn-explorar-biblioteca">Temas</button>
+      <button class="btn ghost small" id="btn-abrir-flashcards">Tarjetas</button>
+      <button class="btn ghost small" id="btn-abrir-biblioteca-pdf">Biblioteca y tutor</button>
     </div>
 
     <div class="card">
@@ -659,6 +711,7 @@
         <button class="btn ghost" id="btn-historial">Ver historial</button>
       </div>
     </div>
+    <p class="muted small">El reloj de práctica se pausa al volver al inicio. Consulta los horarios de las dos sesiones oficiales en la <a href="https://online.flippingbook.com/view/246392391/48/" target="_blank" rel="noopener noreferrer">guía de Ceneval</a>.</p>
   </section>
 
   <!-- ================= QUIZ ================= -->
@@ -673,29 +726,40 @@
         <button class="btn ghost small btn-flag hidden" id="btn-flag-top" style="padding:6px 10px;font-size:12.5px" title="Marcar reactivo para revisar después (tecla F)">⚑ Revisar</button>
         <button class="btn ghost small hidden" id="btn-map-top" style="padding:6px 10px;font-size:12.5px" title="Abrir mapa de reactivos (tecla M)">Mapa <kbd>M</kbd></button>
         <button class="btn ghost small" id="btn-tutor-top" style="padding:6px 12px;font-size:12.5px" title="Abrir la explicación de este tema (tecla E)">Explicar <kbd>E</kbd></button>
-        <div class="counter" id="counter">1 / 12</div>
-        <button class="btn ghost small" id="btn-salir" style="padding:7px 12px;font-size:13px">Salir</button>
+        <div class="counter" id="counter" aria-live="polite">1 / 12</div>
       </div>
 
       <div class="sim-map-drawer hidden" id="sim-map-drawer">
         <div class="sim-map-head">
           <span id="sim-map-summary">Mapa de reactivos · 0 respondidos</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" class="btn ghost small" id="btn-sim-filter" style="padding:3px 8px;font-size:11.5px">Ver solo pendientes / ⚑</button>
+            <button type="button" class="btn ghost small" id="btn-sim-filter" style="padding:3px 8px;font-size:11.5px">Ver pendientes, dudas y banderas</button>
             <button type="button" class="btn ghost small" id="btn-sim-close-map" style="padding:3px 8px;font-size:11.5px">Ocultar</button>
           </div>
         </div>
         <div class="sim-map-grid" id="sim-map-grid"></div>
       </div>
 
+      <dialog id="sim-review" class="card" style="margin:auto;width:min(92vw,32rem);color:var(--ink)" aria-labelledby="sim-review-title" aria-describedby="sim-review-summary">
+        <h2 id="sim-review-title">Revisa tu simulacro</h2>
+        <p id="sim-review-summary"></p>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="btn-sim-back" autofocus>Volver a la pregunta</button>
+          <button type="button" class="btn ghost" id="btn-sim-pending">Ir a pendientes</button>
+          <button type="button" class="btn ghost" id="btn-sim-review">Revisar en el mapa</button>
+          <button type="button" class="btn primary" id="btn-sim-submit">Entregar simulacro</button>
+        </div>
+      </dialog>
+
       <div id="q-body"></div>
 
       <div class="feedback" id="feedback"></div>
 
       <div class="actions quiz-actions">
-        <button class="btn ghost hidden" id="btn-prev">Anterior</button>
+        <button class="btn ghost" id="btn-prev">← Atrás</button>
         <button class="btn primary" id="btn-next" disabled>Siguiente</button>
-        <button class="btn danger hidden" id="btn-entregar-sim">Entregar simulacro</button>
+        <button type="button" class="btn ghost hidden" id="btn-sim-stay">Cancelar avance (Esc)</button>
+        <button type="button" class="btn ghost hidden" id="btn-entregar-sim">Revisar y entregar</button>
         <span class="muted small kbd-hint" id="quiz-kbd-hint" style="align-self:center">Atajos: <kbd>1</kbd>–<kbd>5</kbd> responder, clic derecho/<kbd>✕</kbd> tachar, <kbd>D</kbd> duda, <kbd>C</kbd> calc, <kbd>E</kbd> explicación, <kbd>Enter</kbd> continuar</span>
       </div>
     </div>
@@ -1157,11 +1221,27 @@
   window.toast = toastMsg;
   function toast(m){ toastMsg(m); }
 
+  var vista = "inicio";
+  var origenHistorial = "inicio";
+  var regresoPendiente = false;
   function show(view){
+    if(view !== "inicio" && vista === "inicio" && window.history && !regresoPendiente && !window.history.state?.practica){
+      window.history.pushState({practica:true, vista:view}, "");
+    }
+    vista = view;
+    var encabezado = $("page-nav").parentElement;
+    if(encabezado) encabezado.classList.toggle("in-session", view !== "inicio");
+    $("page-heading").textContent = {
+      inicio:"EGEL Plus COMPU", quiz:st.modoLabel || (MODOS[st.modo] || {}).titulo,
+      resultado:"Resultados", historial:"Historial"
+    }[view];
+    $("btn-regresar").classList.toggle("hidden", view === "inicio");
+    $("btn-regresar").textContent = view === "historial" && origenHistorial === "resultado" ? "← Resultados" : "← Inicio";
+    $("btn-regresar").title = view === "quiz" ? "Guardar y volver al inicio" : "";
     ["inicio","quiz","resultado","historial"].forEach(function(v){
       $("view-"+v).classList.toggle("hidden", v!==view);
     });
-    window.scrollTo({top:0,behavior:"smooth"});
+    window.scrollTo({top:0});
   }
 
   // ---------- estado ----------
@@ -1170,7 +1250,27 @@
   var ollamaOnline = false;
   var LEITNER_DIAS = [0, 1, 3, 7, 14];
 
+  var avanceSim = null;
+  function cancelarAvance(){
+    if(avanceSim !== null) clearTimeout(avanceSim);
+    avanceSim = null;
+    $("btn-sim-stay").classList.add("hidden");
+  }
+  function programarAvance(item){
+    cancelarAvance();
+    var sesion = st;
+    $("btn-sim-stay").classList.remove("hidden");
+    avanceSim = setTimeout(function(){
+      cancelarAvance();
+      if(st !== sesion || st.pool[st.idx] !== item || st.simEntregado ||
+         $("view-quiz").classList.contains("hidden") || $("sim-review").open) return;
+      siguiente();
+    }, 550);
+  }
+
   function detenerTimer(){
+    cancelarAvance();
+    if($("sim-review").open) $("sim-review").close();
     if(st.timerHandle){ clearInterval(st.timerHandle); st.timerHandle = null; }
   }
   function actualizarTimerUI(){
@@ -1181,7 +1281,7 @@
       var restante = Math.max(0, st.limiteSeg - seg);
       var contestados = Object.keys(st.simDrafts || {}).length;
       var prom = seg / Math.max(1, contestados || (st.idx + 1));
-      el.textContent = "Resta " + fmtDur(restante) + " (" + Math.round(prom) + "s/r)";
+      el.textContent = "Resta " + fmtDur(restante);
       el.classList.toggle("warn", restante < 900 || prom > 135);
       if(restante === 0 && !st.tiempoAgotado){
         st.tiempoAgotado = true;
@@ -1366,19 +1466,20 @@
         modoLabel: st.modoLabel || "",
         simulacro: !!st.simulacro,
         limiteSeg: st.limiteSeg || 0,
-        idx: (!st.simulacro && st.bloqueado) ? Math.min(st.idx + 1, st.pool.length - 1) : st.idx,
+        idx: st.idx,
+        ordenes: st.pool.map(function(it){
+          return it.huecos ? it.huecos.map(function(h){ return h.orden; }) : it.orden;
+        }),
         respuestas: st.respuestas,
         simDrafts: st.simDrafts || {},
+        simParciales: st.simParciales || {},
         simFlags: st.simFlags || {},
         transcurridoMs: Date.now() - st.inicio,
         sesionTempId: st.sesionTempId,
         ids: st.pool.map(function(it){ return it.q.id; }),
         fecha: new Date().toISOString()
       };
-      var avance = st.simulacro ? Object.keys(st.simDrafts || {}).length : st.respuestas.length;
-      if(st.simulacro || avance < st.pool.length){
-        (cuenta || localStorage).setItem(ACTIVE_KEY, JSON.stringify(snap));
-      }
+      (cuenta || localStorage).setItem(ACTIVE_KEY, JSON.stringify(snap));
     }catch(e){}
   }
   function limpiarSesionActiva(){
@@ -1393,7 +1494,7 @@
       var raw = (cuenta || localStorage).getItem(ACTIVE_KEY);
       if(!raw){ card.classList.add("hidden"); return; }
       var snap = JSON.parse(raw);
-      if(!snap || !Array.isArray(snap.ids) || !snap.ids.length || (!snap.simulacro && snap.respuestas && snap.respuestas.length >= snap.ids.length)){
+      if(!snap || !Array.isArray(snap.ids) || !snap.ids.length){
         card.classList.add("hidden");
         return;
       }
@@ -1409,7 +1510,6 @@
     if($("btn-tutor-top")) $("btn-tutor-top").classList.toggle("hidden", esSimulacro);
     if($("btn-flag-top")) $("btn-flag-top").classList.toggle("hidden", !esSimulacro);
     if($("btn-map-top")) $("btn-map-top").classList.toggle("hidden", !esSimulacro);
-    if($("btn-prev")) $("btn-prev").classList.toggle("hidden", !esSimulacro);
     if($("btn-entregar-sim")) $("btn-entregar-sim").classList.toggle("hidden", !esSimulacro);
     if($("sim-map-drawer")) $("sim-map-drawer").classList.add("hidden");
     if($("quiz-kbd-hint")) $("quiz-kbd-hint").textContent = esSimulacro
@@ -1426,7 +1526,7 @@
       BANCO.forEach(function(q){ mapa[q.id] = q; });
       var lista = snap.ids.map(function(id){ return mapa[id]; }).filter(Boolean);
       if(!lista.length){ limpiarSesionActiva(); return; }
-      var pool = mapearPool(lista);
+      var pool = mapearPool(lista, snap.ordenes);
       detenerTimer();
       var esSimulacro = !!snap.simulacro;
       st = {
@@ -1434,6 +1534,7 @@
         idx: clamp(snap.idx || 0, 0, pool.length - 1),
         respuestas: Array.isArray(snap.respuestas) ? snap.respuestas : [],
         simDrafts: (snap.simDrafts && typeof snap.simDrafts === "object") ? snap.simDrafts : {},
+        simParciales: (snap.simParciales && typeof snap.simParciales === "object") ? snap.simParciales : {},
         simFlags: (snap.simFlags && typeof snap.simFlags === "object") ? snap.simFlags : {},
         simSoloPendientes: false,
         limiteSeg: snap.limiteSeg || (snap.modo === "simulacro200" ? 32400 : (esSimulacro ? 8100 : 0)),
@@ -1451,11 +1552,12 @@
         timerEl.classList.remove("hidden");
         timerEl.classList.remove("warn");
         actualizarTimerUI();
+        if(st.tiempoAgotado) return;
         if(typeof setInterval === "function") st.timerHandle = setInterval(actualizarTimerUI, 1000);
       }
       show("quiz");
       pintarPregunta();
-    }catch(e){ limpiarSesionActiva(); }
+    }catch(e){ toast("No se pudo reanudar. Puedes exportar un respaldo desde el historial."); }
   }
 
   var areaMasDebilKey = "algoritmia";
@@ -1519,16 +1621,34 @@
     return BANCO.filter(function(q){ return q.area===area; }).length;
   }
 
+  var examenElegido = "simulacro";
+  var examenes = [
+    {modo:"simulacro", detalle:"35 preguntas de Computación y 15 de Lenguaje."},
+    {modo:"simulacro140", detalle:"10 preguntas de cada una de las 14 subáreas de Computación."},
+    {modo:"simulacro200", detalle:"140 preguntas de Computación y 60 de Lenguaje."}
+  ];
+  examenes.forEach(function(examen){
+    var boton = $("examen-" + MODOS[examen.modo].cantidad);
+    boton.addEventListener("click", function(){
+      examenElegido = examen.modo;
+      examenes.forEach(function(opcion){
+        $("examen-" + MODOS[opcion.modo].cantidad).setAttribute("aria-pressed", String(opcion === examen));
+      });
+      $("examen-detalle").textContent = examen.detalle;
+    });
+  });
+  $("btn-examen-rapido").addEventListener("click", function(){ iniciar(examenElegido); });
+
   function pintarModos(){
     var cont = $("modes");
     cont.innerHTML = "";
     Object.keys(MODOS).forEach(function(key){
+      if(MODOS[key].limiteSeg) return;
       var n;
       if(key==="rapido") n = Math.min(20, BANCO.length);
       else if(key==="completo") n = BANCO.length;
       else if(key==="algoritmia15") n = Math.min(15, contarPorArea("algoritmia"));
       else if(key==="repaso_srs") n = Math.min(20, BANCO.length);
-      else if(MODOS[key].cantidad) n = MODOS[key].cantidad;
       else n = contarPorArea(key);
 
       var b = document.createElement("button");
@@ -1550,19 +1670,28 @@
   }
 
   // ---------- sesión de práctica ----------
-  function mapearPool(lista){
-    return lista.map(function(q){
+  function ordenGuardado(indices, guardado){
+    if(Array.isArray(guardado) && guardado.length === indices.length &&
+       new Set(guardado).size === indices.length && guardado.every(function(i){ return indices.includes(i); })){
+      return guardado;
+    }
+    return shuffle(indices);
+  }
+
+  function mapearPool(lista, ordenes){
+    return lista.map(function(q, pos){
+      var previo = ordenes && ordenes[pos];
       var tipo = q.tipo || "single";
       if(tipo === "inline_choice"){
-        var huecosMap = (q.huecos || []).map(function(h){
+        var huecosMap = (q.huecos || []).map(function(h, i){
           var hIdxs = h.opts.map(function(_, idx){ return idx; });
-          var hOrd = shuffle(hIdxs);
+          var hOrd = ordenGuardado(hIdxs, previo && previo[i]);
           return { opts:h.opts, orden:hOrd, correcta:hOrd.indexOf(h.a), origCorrecta:h.a };
         });
         return { q:q, tipo:"inline_choice", orden:[0], correcta:-1, huecos:huecosMap };
       }
       var idxs = q.opts.map(function(_, idx){ return idx; });
-      var orden = shuffle(idxs);
+      var orden = ordenGuardado(idxs, previo);
       if(tipo === "choice2"){
         var correctasMapeadas = (q.correctas || []).map(function(c){ return orden.indexOf(c); }).sort();
         return { q:q, tipo:tipo, orden:orden, correcta:-1, correctas:correctasMapeadas };
@@ -1590,13 +1719,15 @@
 
   function iniciarConPool(modo, pool, modoLabel){
     if(!pool.length){ toast("Este modo no tiene reactivos cargados."); return; }
+    if(!$("card-reanudar").classList.contains("hidden") &&
+       !confirm("Tienes una sesión pendiente. ¿Reemplazarla por una nueva?")) return;
     detenerTimer();
     var limiteSeg = (MODOS[modo] && MODOS[modo].limiteSeg) || 0;
     var esSimulacro = limiteSeg > 0;
     st = {
       modo:modo, modoLabel:modoLabel || "", pool:pool, idx:0, respuestas:[], inicio:Date.now(),
       bloqueado:false, dudo:false, simulacro:esSimulacro,
-      limiteSeg:limiteSeg, simDrafts:{}, simFlags:{}, simSoloPendientes:false, tiempoAgotado:false,
+      limiteSeg:limiteSeg, simDrafts:{}, simParciales:{}, simFlags:{}, simSoloPendientes:false, tiempoAgotado:false,
       timerHandle:null, tiempoPreguntaInicio:Date.now(), sesionTempId:"s"+Date.now(),
       ultimaSeleccionTxt:""
     };
@@ -1635,20 +1766,20 @@
     if(!grid || !st.simulacro) return;
     var total = st.pool.length;
     var respCount = Object.keys(st.simDrafts || {}).length;
-    var flagCount = Object.keys(st.simFlags || {}).filter(function(k){ return !!st.simFlags[k]; }).length;
+    var flagCount = st.pool.filter(function(item){ return requiereRevision(item.q.id); }).length;
     if(sum){
-      sum.textContent = "Respondidos: " + respCount + "/" + total + " · Marcados (⚑): " + flagCount + " · Pendientes: " + (total - respCount);
+      sum.textContent = "Respondidos: " + respCount + "/" + total + " · Con duda o bandera: " + flagCount + " · Pendientes: " + (total - respCount);
     }
     var btnFilt = $("btn-sim-filter");
     if(btnFilt){
-      btnFilt.textContent = st.simSoloPendientes ? "Ver todos (" + total + ")" : "Ver solo pendientes / ⚑";
+      btnFilt.textContent = st.simSoloPendientes ? "Ver todos (" + total + ")" : "Ver pendientes, dudas y banderas";
     }
     grid.innerHTML = "";
     for(var i=0;i<total;i++){
       (function(idx){
         var qid = st.pool[idx].q.id;
         var hasAns = !!(st.simDrafts && st.simDrafts[qid]);
-        var isFlag = !!(st.simFlags && st.simFlags[qid]);
+        var isFlag = requiereRevision(qid);
         if(st.simSoloPendientes && hasAns && !isFlag && idx !== st.idx) return;
         var cell = document.createElement("button");
         cell.type = "button";
@@ -1657,7 +1788,9 @@
         cell.title = "Reactivo " + (idx + 1) + (isFlag ? " (marcado)" : (hasAns ? " (respondido)" : " (pendiente)"));
         cell.addEventListener("click", function(){
           st.idx = idx;
+          $("sim-map-drawer").classList.add("hidden");
           pintarPregunta();
+          guardarSesionActiva();
         });
         grid.appendChild(cell);
       })(i);
@@ -1666,6 +1799,7 @@
 
   function toggleBanderaSimulacro(){
     if(!st.simulacro || !st.pool[st.idx]) return;
+    cancelarAvance();
     var qid = st.pool[st.idx].q.id;
     st.simFlags = st.simFlags || {};
     st.simFlags[qid] = !st.simFlags[qid];
@@ -1675,30 +1809,47 @@
     guardarSesionActiva();
   }
 
-  function guardarBorradorSimulacro(item, origSel){
-    st.simDrafts = st.simDrafts || {};
-    st.simDrafts[item.q.id] = {
+  function requiereRevision(id){
+    var borrador = st.simDrafts[id] || st.simParciales[id];
+    return !!(st.simFlags[id] || (borrador && borrador.dudo));
+  }
+
+  function guardarBorradorSimulacro(item, origSel, parcial){
+    if(!st.simulacro || st.simEntregado || item !== st.pool[st.idx] || $("sim-review").open) return;
+    cancelarAvance();
+    var id = item.q.id;
+    var registro = {
       tipo: item.tipo || "single",
       sel: origSel,
       dudo: !!st.dudo,
       tiempoSeg: Math.max(1, Math.round((Date.now() - st.tiempoPreguntaInicio) / 1000))
     };
+    if(parcial){
+      delete st.simDrafts[id];
+      st.simParciales[id] = registro;
+    } else {
+      delete st.simParciales[id];
+      st.simDrafts[id] = registro;
+    }
     var contestados = Object.keys(st.simDrafts).length;
     $("progress").style.width = (contestados / st.pool.length * 100) + "%";
     var fb = $("feedback");
     if(fb){
-      fb.className = "feedback show tutor-ok";
-      fb.innerHTML = "<b>Respuesta guardada (" + contestados + "/" + st.pool.length + ")</b><span>Puedes cambiarla en cualquier momento o navegar libremente con el Mapa antes de entregar.</span>";
+      fb.className = parcial ? "feedback" : "feedback show tutor-ok";
+      fb.textContent = parcial ? "" : "Respuesta guardada · " + contestados + "/" + st.pool.length;
     }
     pintarMapaSimulacro();
     guardarSesionActiva();
+    if(!parcial) programarAvance(item);
   }
 
   function pintarPregunta(){
+    cancelarAvance();
+    window.scrollTo({top:0});
     var item = st.pool[st.idx];
     var q = item.q;
     st.bloqueado = false;
-    var draft = (st.simulacro && st.simDrafts) ? st.simDrafts[q.id] : null;
+    var draft = st.simulacro ? st.simDrafts[q.id] || st.simParciales[q.id] : null;
     st.dudo = draft ? !!draft.dudo : false;
     st.tiempoPreguntaInicio = Date.now();
     st.ultimaSeleccionTxt = "";
@@ -1718,11 +1869,11 @@
       var contestados = Object.keys(st.simDrafts || {}).length;
       $("progress").style.width = (contestados / st.pool.length * 100) + "%";
     } else {
-      $("progress").style.width = (st.idx/st.pool.length*100) + "%";
+      $("progress").style.width = (st.respuestas.length/st.pool.length*100) + "%";
     }
 
     var fb = $("feedback");
-    if(draft){
+    if(st.simulacro && st.simDrafts[q.id]){
       fb.className = "feedback show tutor-ok";
       fb.innerHTML = "<b>Respuesta guardada</b><span>Puedes modificarla antes de entregar el simulacro.</span>";
     } else {
@@ -1731,11 +1882,11 @@
     }
 
     var prevBtn = $("btn-prev");
-    if(prevBtn) prevBtn.disabled = (st.idx === 0);
+    prevBtn.disabled = st.idx === 0;
     var next = $("btn-next");
     if(st.simulacro){
       next.disabled = false;
-      next.textContent = (st.idx === st.pool.length-1) ? "Ir a entregar" : "Siguiente";
+      next.textContent = (st.idx === st.pool.length-1) ? "Revisar simulacro" : "Siguiente";
     } else {
       next.disabled = true;
       next.textContent = (st.idx === st.pool.length-1) ? "Ver resultado" : "Siguiente";
@@ -1768,6 +1919,25 @@
       p.className = "passage";
       p.textContent = q.texto;
       body.appendChild(p);
+    }
+
+    // El repaso ya calificado se consulta sin volver a registrar el intento en SRS.
+    var anteriorCalificada = !st.simulacro && st.respuestas[st.idx];
+    if(anteriorCalificada){
+      st.bloqueado = true;
+      st.dudo = anteriorCalificada.dudo;
+      pintarPregunta._botones = [];
+      pintarPregunta._strikeBtns = [];
+      var pregunta = document.createElement("p");
+      pregunta.className = "qtext";
+      pregunta.textContent = q.q.replace(/\{\{(\d+)\}\}/g, "[$1]");
+      body.appendChild(pregunta);
+      var seleccion = document.createElement("p");
+      seleccion.textContent = anteriorCalificada.fromTutor ? "Resuelta con ayuda del tutor" :
+        "Tu respuesta: " + anteriorCalificada.seleccionTxt;
+      body.appendChild(seleccion);
+      pintarCorreccion(item, anteriorCalificada);
+      return;
     }
 
     if(item.tipo !== "inline_choice"){
@@ -1817,12 +1987,12 @@
       var btnConfirmInl = document.createElement("button");
       btnConfirmInl.type = "button";
       btnConfirmInl.className = "btn primary";
-      btnConfirmInl.textContent = st.simulacro ? "Guardar selección (0/" + item.huecos.length + ")" : "Confirmar respuestas (0/" + item.huecos.length + ")";
+      btnConfirmInl.textContent = st.simulacro ? "Continuar (0/" + item.huecos.length + ")" : "Confirmar respuestas (0/" + item.huecos.length + ")";
       btnConfirmInl.disabled = true;
 
       function actualizarBtnInline(){
         var llenos = selects.filter(function(s){ return s.value !== ""; }).length;
-        btnConfirmInl.textContent = (st.simulacro ? "Guardar selección (" : "Confirmar respuestas (") + llenos + "/" + item.huecos.length + ")";
+        btnConfirmInl.textContent = (st.simulacro ? "Continuar (" : "Confirmar respuestas (") + llenos + "/" + item.huecos.length + ")";
         btnConfirmInl.disabled = (llenos !== item.huecos.length);
       }
 
@@ -1847,14 +2017,17 @@
             var mappedRestored = hInfo.orden.indexOf(draft.sel[hi]);
             if(mappedRestored >= 0) sel.value = String(mappedRestored);
           }
+          sel.addEventListener("pointerdown", cancelarAvance);
           sel.addEventListener("change", function(){
             actualizarBtnInline();
-            if(st.simulacro && !btnConfirmInl.disabled){
-              var origVals = selects.map(function(s, idxH){ return item.huecos[idxH].orden[parseInt(s.value, 10)]; });
-              guardarBorradorSimulacro(item, origVals);
+            if(st.simulacro){
+              var origVals = selects.map(function(s, idxH){
+                return s.value === "" ? null : item.huecos[idxH].orden[Number(s.value)];
+              });
+              guardarBorradorSimulacro(item, origVals, btnConfirmInl.disabled);
             }
           });
-          selects.push(sel);
+          selects[hi] = sel;
           box.appendChild(sel);
         } else if(parte){
           var sp = document.createElement("span");
@@ -1871,8 +2044,7 @@
         if(selects.every(function(s){ return s.value !== ""; })){
           var vals = selects.map(function(s){ return parseInt(s.value, 10); });
           if(st.simulacro){
-            var origVals = vals.map(function(v, idxH){ return item.huecos[idxH].orden[v]; });
-            guardarBorradorSimulacro(item, origVals);
+            siguiente();
           } else {
             responderInnovacion(vals);
           }
@@ -1893,7 +2065,7 @@
       var btnConfirm = document.createElement("button");
       btnConfirm.type = "button";
       btnConfirm.className = "btn primary";
-      btnConfirm.textContent = (st.simulacro ? "Guardar 2 opciones (" : "Confirmar 2 opciones (") + seleccionados.length + "/2)";
+      btnConfirm.textContent = (st.simulacro ? "Continuar (" : "Confirmar 2 opciones (") + seleccionados.length + "/2)";
       btnConfirm.disabled = (seleccionados.length !== 2);
 
       for(var c=0;c<item.orden.length;c++){
@@ -1907,8 +2079,8 @@
           var t = document.createElement("span");
           t.textContent = q.opts[item.orden[idx]];
           b.appendChild(k); b.appendChild(t);
-          b.addEventListener("click", function(){
-            if(st.bloqueado) return;
+          b.addEventListener("click", function(e){
+            if(st.bloqueado || (st.simulacro && e.detail > 1)) return;
             b.classList.remove("struck");
             var pos = seleccionados.indexOf(idx);
             if(pos >= 0){
@@ -1918,13 +2090,15 @@
               seleccionados.push(idx);
               b.classList.add("selected");
             } else {
+              cancelarAvance();
               toast("Ya elegiste 2 opciones. Desmarca una para cambiar.");
+              return;
             }
-            btnConfirm.textContent = (st.simulacro ? "Guardar 2 opciones (" : "Confirmar 2 opciones (") + seleccionados.length + "/2)";
+            btnConfirm.textContent = (st.simulacro ? "Continuar (" : "Confirmar 2 opciones (") + seleccionados.length + "/2)";
             btnConfirm.disabled = (seleccionados.length !== 2);
-            if(st.simulacro && seleccionados.length === 2){
+            if(st.simulacro){
               var origPair = seleccionados.map(function(mi){ return item.orden[mi]; }).sort();
-              guardarBorradorSimulacro(item, origPair);
+              guardarBorradorSimulacro(item, origPair, btnConfirm.disabled);
             }
           });
           opts.appendChild(b);
@@ -1937,8 +2111,7 @@
       btnConfirm.addEventListener("click", function(){
         if(seleccionados.length === 2){
           if(st.simulacro){
-            var origPair = seleccionados.map(function(mi){ return item.orden[mi]; }).sort();
-            guardarBorradorSimulacro(item, origPair);
+            siguiente();
           } else {
             responderInnovacion(seleccionados.slice().sort());
           }
@@ -1959,7 +2132,7 @@
       var btnConfirmOrd = document.createElement("button");
       btnConfirmOrd.type = "button";
       btnConfirmOrd.className = "btn primary";
-      btnConfirmOrd.textContent = (st.simulacro ? "Guardar orden (" : "Confirmar orden (") + secuencia.length + "/" + item.orden.length + ")";
+      btnConfirmOrd.textContent = (st.simulacro ? "Confirmar y continuar (" : "Confirmar orden (") + secuencia.length + "/" + item.orden.length + ")";
       btnConfirmOrd.disabled = (secuencia.length !== item.orden.length);
       var btnResetOrd = document.createElement("button");
       btnResetOrd.type = "button";
@@ -1972,7 +2145,7 @@
           btn.classList.toggle("selected", pIdx >= 0);
           if(btn.children[0]) btn.children[0].textContent = pIdx >= 0 ? String(pIdx + 1) : "—";
         });
-        btnConfirmOrd.textContent = (st.simulacro ? "Guardar orden (" : "Confirmar orden (") + secuencia.length + "/" + item.orden.length + ")";
+        btnConfirmOrd.textContent = (st.simulacro ? "Confirmar y continuar (" : "Confirmar orden (") + secuencia.length + "/" + item.orden.length + ")";
         btnConfirmOrd.disabled = (secuencia.length !== item.orden.length);
       }
 
@@ -1987,8 +2160,8 @@
           var t = document.createElement("span");
           t.textContent = q.opts[item.orden[idx]];
           b.appendChild(k); b.appendChild(t);
-          b.addEventListener("click", function(){
-            if(st.bloqueado) return;
+          b.addEventListener("click", function(e){
+            if(st.bloqueado || (st.simulacro && e.detail > 1)) return;
             var pos = secuencia.indexOf(idx);
             if(pos >= 0){
               secuencia.splice(pos, 1);
@@ -1996,9 +2169,9 @@
               secuencia.push(idx);
             }
             repintarOrden();
-            if(st.simulacro && secuencia.length === item.orden.length){
+            if(st.simulacro){
               var origSeq = secuencia.map(function(mi){ return item.orden[mi]; });
-              guardarBorradorSimulacro(item, origSeq);
+              guardarBorradorSimulacro(item, origSeq, true);
             }
           });
           opts.appendChild(b);
@@ -2013,6 +2186,7 @@
         if(st.bloqueado) return;
         secuencia = [];
         repintarOrden();
+        if(st.simulacro) guardarBorradorSimulacro(item, [], true);
       });
       btnConfirmOrd.addEventListener("click", function(){
         if(secuencia.length === item.orden.length){
@@ -2042,8 +2216,9 @@
           var t = document.createElement("span");
           t.textContent = q.opts[item.orden[i]];
           b.appendChild(k); b.appendChild(t);
-          b.addEventListener("click", function(){
+          b.addEventListener("click", function(e){
             if(st.simulacro){
+              if(e.detail > 1) return;
               botones.forEach(function(btn, bi){ btn.classList.toggle("selected", bi === i); });
               guardarBorradorSimulacro(item, item.orden[i]);
             } else {
@@ -2078,8 +2253,12 @@
       st.dudo = !!dudo;
       btnSeguro.classList.toggle("active", !st.dudo);
       btnDudo.classList.toggle("active", st.dudo);
-      if(st.simulacro && st.simDrafts && st.simDrafts[q.id]){
-        st.simDrafts[q.id].dudo = st.dudo;
+      if(st.simulacro){
+        cancelarAvance();
+        var actual = st.simDrafts[q.id] || st.simParciales[q.id];
+        if(actual) actual.dudo = st.dudo;
+        else st.simParciales[q.id] = { dudo:st.dudo, sel:null };
+        pintarMapaSimulacro();
         guardarSesionActiva();
       }
     }
@@ -2196,6 +2375,15 @@
       }
     });
 
+    pintarCorreccion(item, st.respuestas[st.idx]);
+    guardarSesionActiva();
+  }
+
+  function pintarCorreccion(item, respuesta){
+    var q = item.q;
+    var ok = respuesta.ok;
+    var fromTutor = respuesta.fromTutor;
+    var esTrampa = respuesta.trampa;
     var fb = $("feedback");
     fb.className = "feedback show " + (fromTutor ? "tutor-ok" : (ok ? "ok" : "bad"));
     fb.innerHTML = "";
@@ -2230,23 +2418,47 @@
     fb.appendChild(repasarBtn);
 
     $("btn-next").disabled = false;
-    $("progress").style.width = ((st.idx+1)/st.pool.length*100) + "%";
+    $("progress").style.width = (st.respuestas.length/st.pool.length*100) + "%";
+  }
+
+  function abrirRevisionSimulacro(){
+    cancelarAvance();
+    var dialogo = $("sim-review");
+    if(!st.simulacro || st.simEntregado || dialogo.open) return;
+    var contestadas = 0, dudas = 0, marcadas = 0;
+    st.pool.forEach(function(item){
+      var id = item.q.id;
+      var respuesta = st.simDrafts[id] || st.simParciales[id];
+      if(st.simDrafts[id]) contestadas++;
+      if(respuesta && respuesta.dudo) dudas++;
+      if(st.simFlags[id]) marcadas++;
+    });
+    var pendientes = st.pool.length - contestadas;
+    $("sim-review-summary").textContent = "Contestadas: " + contestadas + " de " + st.pool.length +
+      " · Pendientes: " + pendientes + " · Con dudas: " + dudas + " · Con bandera: " + marcadas +
+      (pendientes ? ". Al entregar, las pendientes cuentan como errores." : ".");
+    $("btn-sim-pending").disabled = pendientes === 0;
+    dialogo.showModal();
+  }
+
+  function revisarPreguntas(soloPendientes){
+    $("sim-review").close();
+    var indice = st.pool.findIndex(function(item){
+      return soloPendientes ? !st.simDrafts[item.q.id] : requiereRevision(item.q.id);
+    });
+    if(indice >= 0) st.idx = indice;
+    st.simSoloPendientes = soloPendientes;
+    $("sim-map-drawer").classList.remove("hidden");
+    pintarPregunta();
     guardarSesionActiva();
   }
 
   function entregarSimulacro(forzado){
-    if(!st.simulacro) return;
-    var total = st.pool.length;
-    var contestados = Object.keys(st.simDrafts || {}).length;
-    var faltan = total - contestados;
-    var marcados = Object.keys(st.simFlags || {}).filter(function(k){ return !!st.simFlags[k]; }).length;
-    if(!forzado){
-      var msg = "¿Entregar el simulacro ahora?\nRespondidos: " + contestados + " / " + total;
-      if(faltan > 0) msg += "\nSin responder: " + faltan + " (contarán como incorrectos)";
-      if(marcados > 0) msg += "\nMarcados con bandera (⚑): " + marcados;
-      if(!confirm(msg)) return;
-    }
-
+    if(!st.simulacro || st.simEntregado || (!forzado && !$("sim-review").open)) return;
+    st.simEntregado = true;
+    cancelarAvance();
+    if($("sim-review").open) $("sim-review").close();
+    if(forzado) cerrarCalculadora();
     st.respuestas = [];
     st.pool.forEach(function(item){
       var q = item.q;
@@ -2254,8 +2466,9 @@
       var ok = false;
       var selTxt = "(Sin responder)";
       var origIdxForLog = -1;
-      var dudo = d ? !!d.dudo : false;
-      var tSeg = d ? (d.tiempoSeg || 1) : 1;
+      var intento = d || st.simParciales[q.id];
+      var dudo = !!(intento && intento.dudo);
+      var tSeg = (intento && intento.tiempoSeg) || 1;
 
       if(d){
         if(item.tipo === "choice2"){
@@ -2284,13 +2497,13 @@
         dudo:dudo, trampa:esTrampa, tiempoSeg:tSeg, seleccionTxt:selTxt,
         correctaTxt:obtenerTextoCorrecto(q), why:q.why
       });
-      registrarProgresoSRS(q, ok, false, dudo, origIdxForLog);
+      // Una omisión reduce el porcentaje del examen, pero no demuestra un error de confianza.
+      if(d) registrarProgresoSRS(q, ok, false, dudo, origIdxForLog);
     });
     terminar();
   }
 
   function anterior(){
-    if(!st.simulacro) return;
     if(st.idx > 0){
       st.idx--;
       pintarPregunta();
@@ -2298,14 +2511,17 @@
     }
   }
 
-  function siguiente(){
+  function siguiente(evento){
     if(st.simulacro){
+      if(evento && evento.detail > 1) return;
+      cancelarAvance();
+      if(st.simEntregado || $("sim-review").open) return;
       if(st.idx < st.pool.length - 1){
         st.idx++;
         pintarPregunta();
         guardarSesionActiva();
       } else {
-        entregarSimulacro(false);
+        abrirRevisionSimulacro();
       }
       return;
     }
@@ -2313,6 +2529,7 @@
     if(st.idx < st.pool.length-1){
       st.idx++;
       pintarPregunta();
+      guardarSesionActiva();
     }else{
       terminar();
     }
@@ -3360,19 +3577,59 @@
   });
   $("btn-next").addEventListener("click", siguiente);
 
-  $("btn-salir").addEventListener("click", function(){
-    if(confirm("¿Salir de la sesión? Podrás reanudarla luego desde el inicio si lo deseas.")){
+  function volverAlInicio(){
+    if(vista === "quiz"){
       detenerTimer();
+      guardarSesionActiva();
       currentTutorItem = null;
-      show("inicio");
-      actualizarResumenHistorial();
-      verificarSesionPendiente();
-      pintarDominioHome();
     }
+    show("inicio");
+    actualizarResumenHistorial();
+    verificarSesionPendiente();
+    pintarDominioHome();
+  }
+
+  function regresar(){
+    if(vista === "historial" && origenHistorial === "resultado"){
+      show("resultado");
+      return;
+    }
+    volverAlInicio();
+    if(window.history?.state?.practica && !regresoPendiente){
+      regresoPendiente = true;
+      window.history.back();
+    }
+  }
+  $("btn-regresar").addEventListener("click", regresar);
+  if(window.addEventListener) window.addEventListener("popstate", function(){
+    // El alumno pudo reanudar antes de que el navegador completara el regreso al inicio.
+    if(regresoPendiente){
+      regresoPendiente = false;
+      if(vista !== "inicio") window.history.pushState({practica:true, vista:vista}, "");
+      return;
+    }
+    if(vista === "inicio"){
+      if(window.history.state?.practica && window.history.state.vista === "quiz" && !$("card-reanudar").classList.contains("hidden")) reanudarSesionActiva();
+      return;
+    }
+    if($("sim-review").open){
+      $("sim-review").close();
+    } else if(!$("modal-calc").classList.contains("hidden")){
+      cerrarCalculadora();
+    } else if(!$("modal-tutor").classList.contains("hidden")){
+      cerrarTutor();
+    } else if(vista === "historial" && origenHistorial === "resultado"){
+      show("resultado");
+    } else {
+      volverAlInicio();
+      return;
+    }
+    window.history.pushState({practica:true, vista:vista}, "");
   });
 
   if($("btn-reanudar-sesion")) $("btn-reanudar-sesion").addEventListener("click", reanudarSesionActiva);
   if($("btn-descartar-sesion")) $("btn-descartar-sesion").addEventListener("click", function(){
+    if(!confirm("¿Descartar la sesión pendiente y sus respuestas?")) return;
     limpiarSesionActiva();
     toast("Sesión pendiente descartada.");
   });
@@ -3389,22 +3646,15 @@
     if(MODOS[st.modo]) iniciar(st.modo);
     else iniciar("repaso_srs");
   });
-  $("btn-inicio").addEventListener("click", function(){
-    show("inicio");
-    actualizarResumenHistorial();
-    verificarSesionPendiente();
-    pintarDominioHome();
-  });
-
-  function abrirHistorial(){ pintarHistorial(); show("historial"); }
+  $("btn-inicio").addEventListener("click", regresar);
+  function abrirHistorial(){
+    origenHistorial = vista;
+    pintarHistorial();
+    show("historial");
+  }
   $("btn-historial").addEventListener("click", abrirHistorial);
   $("btn-historial-2").addEventListener("click", abrirHistorial);
-  $("btn-volver").addEventListener("click", function(){
-    show("inicio");
-    actualizarResumenHistorial();
-    verificarSesionPendiente();
-    pintarDominioHome();
-  });
+  $("btn-volver").addEventListener("click", regresar);
   var btnPractDeb = $("btn-practicar-debiles");
   if(btnPractDeb) btnPractDeb.addEventListener("click", function(){ iniciar("repaso_srs"); });
 
@@ -3636,6 +3886,7 @@
 
   // ---------- calculadora científica no programable, conversor y borrador ----------
   function abrirCalculadora(){
+    cancelarAvance();
     var m = $("modal-calc");
     if(!m) return;
     m.classList.remove("hidden");
@@ -3767,6 +4018,7 @@
   if($("btn-prev")) $("btn-prev").addEventListener("click", anterior);
   if($("btn-flag-top")) $("btn-flag-top").addEventListener("click", toggleBanderaSimulacro);
   if($("btn-map-top")) $("btn-map-top").addEventListener("click", function(){
+    cancelarAvance();
     if($("sim-map-drawer")){
       $("sim-map-drawer").classList.toggle("hidden");
       pintarMapaSimulacro();
@@ -3779,7 +4031,13 @@
     st.simSoloPendientes = !st.simSoloPendientes;
     pintarMapaSimulacro();
   });
-  if($("btn-entregar-sim")) $("btn-entregar-sim").addEventListener("click", function(){ entregarSimulacro(false); });
+  $("btn-sim-stay").addEventListener("click", cancelarAvance);
+  $("btn-entregar-sim").addEventListener("click", abrirRevisionSimulacro);
+  $("btn-sim-back").addEventListener("click", function(){ $("sim-review").close(); });
+  $("btn-sim-pending").addEventListener("click", function(){ revisarPreguntas(true); });
+  $("btn-sim-review").addEventListener("click", function(){ revisarPreguntas(false); });
+  $("btn-sim-submit").addEventListener("click", function(){ entregarSimulacro(false); });
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) cancelarAvance(); });
   if($("btn-calc-top")) $("btn-calc-top").addEventListener("click", abrirCalculadora);
   if($("btn-cerrar-calc")) $("btn-cerrar-calc").addEventListener("click", cerrarCalculadora);
   if($("modal-calc")) $("modal-calc").addEventListener("click", function(e){
@@ -3847,8 +4105,14 @@
       return;
     }
 
-    if($("view-quiz").classList.contains("hidden")) return;
+    if($("view-quiz").classList.contains("hidden") || $("sim-review").open) return;
+    if(st.simulacro && e.key === "Escape" && avanceSim !== null){
+      cancelarAvance();
+      e.preventDefault();
+      return;
+    }
     if(enInput || e.ctrlKey || e.metaKey || e.altKey) return;
+    if(st.simulacro && e.repeat) return;
 
     if(e.key === "c" || e.key === "C"){
       abrirCalculadora();
@@ -3863,21 +4127,18 @@
     }
 
     if(st.simulacro && (e.key === "m" || e.key === "M")){
-      if($("sim-map-drawer")){
-        $("sim-map-drawer").classList.toggle("hidden");
-        pintarMapaSimulacro();
-      }
+      $("btn-map-top").click();
       e.preventDefault();
       return;
     }
 
-    if(st.simulacro && e.key === "ArrowLeft"){
+    if(e.key === "ArrowLeft"){
       anterior();
       e.preventDefault();
       return;
     }
 
-    if(st.simulacro && e.key === "ArrowRight"){
+    if(e.key === "ArrowRight"){
       siguiente();
       e.preventDefault();
       return;
@@ -3908,8 +4169,7 @@
       }
     } else if(e.key === "Enter"){
       var activeTag = document.activeElement && document.activeElement.tagName ? document.activeElement.tagName.toUpperCase() : "";
-      var activeId = document.activeElement ? document.activeElement.id : "";
-      if(activeTag === "BUTTON" && (activeId === "btn-salir" || activeId === "btn-tutor-top" || activeId === "btn-tutor-banner")){
+      if(activeTag === "BUTTON" && !document.activeElement.disabled){
         return; // No secuestrar Enter si el foco está en un botón distinto
       }
       if(!st.bloqueado && pintarPregunta._confirmarInnov){
