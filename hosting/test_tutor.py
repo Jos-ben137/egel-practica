@@ -93,12 +93,12 @@ class TutorTest(unittest.TestCase):
         self.addCleanup(env.stop)
 
     def test_estado_sin_inferencia_y_modelo_fijado(self):
-        self.assertEqual(tutor.status(), {"ollama": {"online": True, "models": ["tutor-ficticio"], "running": []}})
+        self.assertEqual(tutor.status(), {"online": True})
         self.assertEqual([call[0] for call in self.server.calls], ["/v1/models"])
         with patch.dict(os.environ, {"EGEL_CHAT_MODEL": "ausente"}):
-            self.assertFalse(tutor.status()["ollama"]["online"])
+            self.assertEqual(tutor.status(), {"online": False})
         with patch.dict(os.environ, {"LLM_GATEWAY_API_KEY": ""}):
-            self.assertFalse(tutor.status()["ollama"]["online"])
+            self.assertEqual(tutor.status(), {"online": False})
         self.assertEqual(len(self.server.calls), 2)
 
     def test_stream_fuentes_y_modelo(self):

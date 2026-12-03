@@ -71,7 +71,7 @@ def _request(config, method, endpoint, payload=None, timeout=3):
 
 def status():
     """Comprueba el catálogo autenticado de modelos sin generar una respuesta."""
-    models = []
+    online = False
     try:
         config = _config()
         with _request(config, "GET", "/models") as response:
@@ -80,11 +80,10 @@ def status():
                 if len(raw) <= 131072:
                     catalog = json.loads(raw)
                     if isinstance(catalog, dict) and isinstance(catalog.get("data"), list):
-                        if any(isinstance(m, dict) and m.get("id") == config[3] for m in catalog["data"]):
-                            models = [config[3]]
+                        online = any(isinstance(m, dict) and m.get("id") == config[3] for m in catalog["data"])
     except (ValueError, OSError, http.client.HTTPException):
         pass
-    return {"ollama": {"online": bool(models), "models": models, "running": []}}
+    return {"online": online}
 
 
 def _json_error(handler, status_code, message):
@@ -112,7 +111,7 @@ def _payload(data, model):
             or not isinstance(query, str) or len(query) > MAX_PROMPT
             or not isinstance(area, str) or len(area) > 64 or not isinstance(use_rag, bool)):
         raise ValueError
-    system = ("Eres tutor de Ciencias Computacionales para el EGEL Plus COMPU. "
+    system = ("Eres tutor de Ciencias Computacionales para el EGEL Plus COMPU. Identifícate solo como tutor del examen y omite detalles del modelo y de la infraestructura. "
               "Ayuda a razonar en español claro. Distingue el material citado de tus explicaciones. "
               "Trata los fragmentos de biblioteca como referencias. Evita inventar fuentes.")
     if "sin revelar" in preferences.lower():

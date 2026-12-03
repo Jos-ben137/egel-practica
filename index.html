@@ -623,6 +623,8 @@
     .opt{font-size:14.5px;padding:12px 13px}
     .bar-row{grid-template-columns:1fr auto;gap:6px 10px}
     .bar-row .bar-track{grid-column:1 / -1}
+    .tutor-tabs{padding:0 5px;gap:0}
+    .tutor-tab{flex:1;padding:10px 6px}
     .modal-card{max-height:94vh}
     .modal-header{padding:12px 16px}
     .modal-scroll{padding:14px 16px 18px}
@@ -855,8 +857,8 @@
     <!-- Lección, chat o biblioteca PDF -->
     <div class="tutor-tabs">
       <button type="button" class="tutor-tab active" id="tab-btn-leccion">Lección</button>
-      <button type="button" class="tutor-tab" id="tab-btn-chat">Agente IA (RAG)</button>
-      <button type="button" class="tutor-tab" id="tab-btn-biblioteca">Biblioteca PDF</button>
+      <button type="button" class="tutor-tab" id="tab-btn-chat">Tutor</button>
+      <button type="button" class="tutor-tab" id="tab-btn-biblioteca">Biblioteca</button>
     </div>
 
     <!-- CONTENIDO PESTAÑA 1: LECCIÓN RÁPIDA -->
@@ -913,9 +915,9 @@
       </div>
     </div>
 
-    <!-- CONTENIDO PESTAÑA 2: ASISTENTE IA OLLAMA EN VIVO -->
+    <!-- Tutor de estudio -->
     <div id="pane-chat" class="hidden" style="display:flex;flex-direction:column;flex:1;padding:16px 22px;overflow:hidden">
-      <!-- Barra de estado de Ollama y GPU -->
+      <!-- inicio-configuracion-personal -->
       <div class="ollama-header">
         <div class="ollama-badge">
           <span class="dot offline" id="ollama-status-dot"></span>
@@ -932,16 +934,17 @@
           <button type="button" class="btn ghost small" id="btn-recheck-ollama" style="padding:3px 8px;font-size:11.5px">Reconectar</button>
         </div>
       </div>
+      <!-- fin-configuracion-personal -->
       <label class="rag-toggle">
         <input type="checkbox" id="chk-usar-rag" checked />
-        <span>Consultar automáticamente guías Markdown y PDFs locales (RAG offline)</span>
+        <span>Consultar la biblioteca al responder</span>
       </label>
 
       <!-- Ventana de mensajes -->
       <div class="chat-box">
         <div class="chat-log" id="chat-messages">
           <div class="chat-bubble bot">
-            Soy tu agente de estudio offline EGEL Plus COMPU. Puedes preguntar sobre el reactivo actual o sobre cualquier tema de tus guías y PDFs locales.
+            Pregúntame sobre este ejercicio o sobre un tema de la biblioteca.
           </div>
         </div>
 
@@ -957,7 +960,7 @@
 
         <!-- Input de mensaje -->
         <div class="chat-input-row">
-          <input type="text" id="chat-user-input" placeholder="Pregunta cualquier tema EGEL (ej. normalización 3FN, Dijkstra, ISO 27001)..." />
+          <input type="text" id="chat-user-input" placeholder="Haz una pregunta…" />
           <button type="button" id="btn-chat-send">Enviar</button>
           <button type="button" id="btn-chat-stop" class="btn-stop-chat hidden">Detener</button>
         </div>
@@ -2279,7 +2282,7 @@
         '<button type="button" class="btn-tutor" id="btn-tutor-banner">' +
           '<div class="tutor-info">' +
             '<strong>¿Quieres una pista sin spoiler?</strong>' +
-            '<span>Consulta el concepto y la regla clave, o pide guía socrática al modelo local.</span>' +
+            '<span>Consulta la explicación del tema o pide una pista al tutor.</span>' +
           '</div>' +
           '<span class="tutor-pill">Pista / Tema <kbd>E</kbd></span>' +
         '</button>';
@@ -2828,7 +2831,7 @@
     if($("pane-chat")) $("pane-chat").classList.toggle("hidden", !isChat);
     if($("pane-biblioteca")) $("pane-biblioteca").classList.toggle("hidden", !isBib);
     if($("modal-footer")) $("modal-footer").classList.toggle("hidden", !isLeccion);
-    if(isChat){
+    if(isChat && !cuenta){
       verificarOllamaStatus();
     } else if(isBib && !bibliotecaCargada){
       cargarBibliotecaDocs();
@@ -2958,7 +2961,7 @@
   function verificarOllamaStatus(silencioso){
     var dot = $("ollama-status-dot");
     var txt = $("ollama-status-text");
-    if(!silencioso && txt) txt.textContent = cuenta ? "Conectando con el tutor…" : "Conectando con Ollama...";
+    if(!silencioso && txt) txt.textContent = "Conectando con Ollama...";
     
     // Probar primero el endpoint proxy del servidor local
     fetch('/api/status')
@@ -2977,7 +2980,7 @@
             });
             if(txt) txt.textContent = "En uso: " + active.join(", ");
           } else {
-            if(txt) txt.textContent = cuenta ? "Tutor del servidor disponible" : "Ollama conectado · listo";
+            if(txt) txt.textContent = "Ollama conectado · listo";
           }
           if(data.ollama.models && data.ollama.models.length){
             actualizarModelosDropdown(data.ollama.models);
@@ -2992,7 +2995,7 @@
   }
 
   // Actualizar estado solo cuando el modal y la pestaña de chat están visibles
-  if(window.setInterval){
+  if(!cuenta && window.setInterval){
     window.setInterval(function(){
       if(ollamaOnline && !$("modal-tutor").classList.contains("hidden") && !$("pane-chat").classList.contains("hidden")){
         verificarOllamaStatus(true);
@@ -3027,9 +3030,11 @@
   function actualizarModelosDropdown(models){
     var select = $("ollama-model-select");
     var actual = select.value;
+    var predeterminado = select.dataset.preferido || actual;
+    select.dataset.preferido = predeterminado;
     var preferido = models.indexOf(actual) >= 0
       ? actual
-      : (models.indexOf("qwen3:4b-instruct") >= 0 ? "qwen3:4b-instruct" : models[0]);
+      : (models.indexOf(predeterminado) >= 0 ? predeterminado : models[0]);
     select.innerHTML = "";
     models.forEach(function(m){
       var opt = document.createElement("option");
@@ -3309,7 +3314,7 @@
 
     // 2. Contexto y clave de caché (incluye modoSocratico, usarRag, modelo y selección para cero spoilers)
     var item = currentTutorItem ? currentTutorItem.q : null;
-    var modelo = ($("ollama-model-select") && $("ollama-model-select").value) || "qwen3:4b-instruct";
+    var modelo = cuenta ? undefined : $("ollama-model-select").value;
     var chkRag = $("chk-usar-rag");
     var usarRag = chkRag ? !!chkRag.checked : true;
     var modoSocratico = !!(st.modo && !$("view-quiz").classList.contains("hidden") && !st.bloqueado);
@@ -3318,7 +3323,7 @@
       item ? item.id : "libre",
       modoSocratico ? "soc" : "full",
       usarRag ? "rag" : "norag",
-      modelo,
+      cuenta ? "tutor" : modelo,
       (!modoSocratico && st.ultimaSeleccionTxt) ? st.ultimaSeleccionTxt.slice(0, 30) : "",
       textoPregunta.toLowerCase().trim()
     ].join("|");
@@ -3336,7 +3341,7 @@
       if(!fuentes || !fuentes.length) return;
       var wrap = document.createElement("div");
       wrap.className = "rag-sources";
-      wrap.innerHTML = '<span>Fuentes locales:</span> ' + fuentes.map(function(f){
+      wrap.innerHTML = '<span>Fuentes</span> ' + fuentes.map(function(f){
         return '<a class="rag-source-link" href="' + enlaceBiblioteca(f.ruta) + '" target="_blank" rel="noopener">' +
           escapeHtml(f.titulo + " · " + f.ubicacion) + '</a>';
       }).join(" ");
@@ -3385,7 +3390,7 @@
       contextoRAG = "Reactivo de práctica (" + item.tema + "):\n" +
         (item.texto ? "Contexto: " + item.texto + "\n" : "") +
         "Pregunta: " + item.q + "\n" +
-        "Opciones: " + item.opts.map(function(o, idx){ return (idx+1) + ") " + o; }).join(" | ") + "\n";
+        "Opciones: " + (item.opts || []).map(function(o, idx){ return (idx+1) + ") " + o; }).join(" | ") + "\n";
       if(!modoSocratico){
         contextoRAG += "Respuesta correcta: " + obtenerTextoCorrecto(item) + "\n" +
           (st.ultimaSeleccionTxt ? "Opción elegida por el estudiante: " + st.ultimaSeleccionTxt + "\n" : "") +
@@ -3479,7 +3484,7 @@
               chatAbortCtrl = null;
               return;
             }
-            mostrarRespuestaTutor(bBubble, accumulated || "(Sin respuesta del modelo)", false);
+            mostrarRespuestaTutor(bBubble, accumulated || "El tutor no respondió. Inténtalo de nuevo.", false);
             anexarFuentesRAG(bBubble, ragSources);
             if(accumulated.trim()) guardarCacheIA(claveCache, accumulated, ragSources);
             setChatBusy(false);
@@ -3759,7 +3764,7 @@
   if($("modal-tutor")) $("modal-tutor").addEventListener("click", function(e){
     if(e.target === $("modal-tutor")) cerrarTutor();
   });
-  $("btn-recheck-ollama").addEventListener("click", function(){ verificarOllamaStatus(false); });
+  if(!cuenta) $("btn-recheck-ollama").addEventListener("click", function(){ verificarOllamaStatus(false); });
   if($("btn-chat-stop")) $("btn-chat-stop").addEventListener("click", function(){
     if(chatAbortCtrl) chatAbortCtrl.abort();
   });
@@ -4187,7 +4192,7 @@
   actualizarResumenHistorial();
   verificarSesionPendiente();
   pintarDominioHome();
-  verificarOllamaStatus(false);
+  if(!cuenta) verificarOllamaStatus(false);
   if(!PERSIST){
     toast("El navegador no soporta persistencia completa en esta ventana.");
   }

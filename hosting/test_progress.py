@@ -29,7 +29,7 @@ class ProgressHTTPTest(unittest.TestCase):
         self.enterContext(patch.object(server, "LIBRARY", Path(directory) / "biblioteca.sqlite3"))
         self.enterContext(patch.object(auth, "_sessions", {}))
         self.enterContext(patch.object(auth, "_flows", {}))
-        self.enterContext(patch.object(server.tutor, "status", return_value={"ok": True, "modelos": []}))
+        self.enterContext(patch.object(server.tutor, "status", return_value={"online": True}))
         server.initialize()
         self.http = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
         self.origin = f"http://127.0.0.1:{self.http.server_port}"
@@ -117,6 +117,23 @@ class ProgressHTTPTest(unittest.TestCase):
         self.assertEqual(self.put(jar_a, user_a, 0, b)[0], 409)
         self.assertEqual(self.bootstrap(jar_a), {"account": user_a, "revision": 1, "state": a})
         self.assertEqual(self.bootstrap(jar_b), {"account": user_b, "revision": 1, "state": b})
+
+    def test_hosted_tutor_hides_catalog_and_legacy_model_names(self):
+        first = next(iter(self.owners))
+        jar = self.login(first)
+        state = sample_state("repaso")
+        history = json.loads(state["store"])
+        history["cache_ia"] = {"v2|libre|full|rag|modelo-anterior||árboles": {"text": "Ejemplo"}}
+        state["store"] = json.dumps(history)
+        self.assertEqual(self.put(jar, self.owners[first], 0, state)[0], 200)
+        _, _, page = self.request("GET", "/", jar)
+        self.assertNotIn('id="ollama-model-select"', page)
+        self.assertNotIn('id="ollama-status-text"', page)
+        self.assertNotIn("qwen3", page.lower())
+        self.assertNotIn("modelo-anterior", page)
+        stored = json.loads(self.bootstrap(jar)["state"]["store"])
+        self.assertEqual(stored["cache_ia"]["v2|libre|full|rag|tutor||árboles"]["text"], "Ejemplo")
+        self.assertEqual(json.loads(self.request("GET", "/api/status", jar)[2]), {"online": True})
 
     def test_logout_keeps_the_account_from_another_tab_signed_in(self):
         first, second = self.owners

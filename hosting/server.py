@@ -1,4 +1,5 @@
 """Servicio de práctica compartida. El modo personal continúa en app_server.py."""
+import hashlib
 import json
 import os
 import secrets
@@ -29,10 +30,35 @@ def initialize():
         db.execute("CREATE TABLE IF NOT EXISTS progreso (cuenta TEXT PRIMARY KEY, revision INTEGER NOT NULL, estado TEXT NOT NULL)")
 
 
+def client_state(state):
+    """Los respaldos antiguos incluían el nombre del modelo en la clave de caché v2."""
+    if not state.get("store"):
+        return state
+    history = json.loads(state["store"])
+    cache = history.get("cache_ia")
+    if not isinstance(cache, dict):
+        return state
+    changed = False
+    for key in list(cache):
+        parts = key.split("|", 5)
+        if len(parts) != 6 or parts[0] != "v2" or parts[4] == "tutor":
+            continue
+        parts[4] = "tutor"
+        neutral = "|".join(parts)
+        # Una misma pregunta puede venir de varios modelos en un respaldo personal.
+        if neutral in cache:
+            neutral = "anterior|" + hashlib.sha256(key.encode()).hexdigest()
+        cache[neutral] = cache.pop(key)
+        changed = True
+    if changed:
+        state["store"] = json.dumps(history, ensure_ascii=False, separators=(",", ":"))
+    return state
+
+
 def read_state(owner):
     with closing(connect()) as db:
         row = db.execute("SELECT revision, estado FROM progreso WHERE cuenta=?", (owner,)).fetchone()
-    return (row[0], json.loads(row[1])) if row else (0, {"store": None, "active": None})
+    return (row[0], client_state(json.loads(row[1]))) if row else (0, {"store": None, "active": None})
 
 
 def write_state(owner, expected, state):
@@ -97,6 +123,10 @@ class Handler(BaseHTTPRequestHandler):
         bootstrap = json.dumps({"account": owner, "revision": version, "state": state}, ensure_ascii=True).replace("<", "\\u003c")
         self.nonce = secrets.token_urlsafe(24)
         html = (ROOT / "index.html").read_text(encoding="utf8")
+        # Los controles de inferencia personal sólo se incluyen al abrir el archivo local.
+        before, personal = html.split("<!-- inicio-configuracion-personal -->", 1)
+        _, after = personal.split("<!-- fin-configuracion-personal -->", 1)
+        html = before + after
         html = html.replace('<header class="top">', '<header class="top">' + SESSION_PANEL, 1)
         html = html.replace("</style>", ".account-panel{display:flex;align-items:center;justify-content:flex-end;gap:.8rem;flex-wrap:wrap;margin-bottom:.6rem;font-size:.85rem}#btn-bib-reindex{display:none}</style>", 1)
         html = html.replace('<script>', f'<script nonce="{self.nonce}">')
