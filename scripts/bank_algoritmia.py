@@ -14,7 +14,8 @@ ALGORITMIA_QS = [
       'concepto': 'La búsqueda binaria busca un elemento partiendo a la mitad en cada paso, igual que buscar una palabra en un diccionario abriéndolo exactamente al centro.',
       'regla': 'Requisito obligatorio: el arreglo DEBE estar ordenado. Complejidad temporal promedio y peor caso: O(log n).',
       'pasos': '1. Comparar con el centro. 2. Descartar la mitad donde seguro no está. 3. Repetir: partir sucesivamente a la mitad equivale al logaritmo en base 2.'
-    }
+    },
+    'subarea': '1.1 Análisis y diseño de algoritmos',
   },
   {
     'id': 'a02', 'area': 'algoritmia', 'tema': 'Estructuras lineales: Pila (LIFO) vs Cola (FIFO)',
@@ -36,7 +37,8 @@ ALGORITMIA_QS = [
       'concepto': 'Una tabla hash usa una fórmula matemática que transforma la clave directamente en la casilla de memoria donde está guardado el dato, sin tener que buscar elemento por elemento.',
       'regla': 'La búsqueda, inserción y borrado promedio en una tabla hash se hace en tiempo constante O(1).',
       'pasos': 'La tabla hash no ordena datos; su superpoder es el acceso instantáneo O(1) mediante la clave.'
-    }
+    },
+    'subarea': '1.2 Estructuras de datos',
   },
   {
     'id': 'a04', 'area': 'algoritmia', 'tema': 'Recursión y caso base',
@@ -69,7 +71,8 @@ ALGORITMIA_QS = [
       'concepto': 'En un árbol binario de búsqueda, los menores están a la izquierda de la raíz y los mayores a la derecha. El recorrido Inorden visita: Izquierda -> Raíz -> Derecha.',
       'regla': 'Regla de oro: En un ABB, el recorrido Inorden siempre produce los elementos ordenados de menor a mayor.',
       'pasos': 'Asocia: "Inorden" = "En orden ascendente". Preorden empieza en raíz; Postorden termina en raíz.'
-    }
+    },
+    'subarea': '1.2 Estructuras de datos',
   },
   {
     'id': 'a07', 'area': 'algoritmia', 'tema': 'Recorridos en grafos: BFS con cola',
@@ -212,7 +215,8 @@ ALGORITMIA_QS = [
       'concepto': 'Un montículo binario mantiene la raíz como el elemento prioritario (mínimo o máximo). Al insertar un nuevo elemento, se coloca al final y "flota" comparándose con sus padres.',
       'regla': 'La altura de un montículo de n nodos es log₂ n. Por eso la inserción y extracción toman O(log n).',
       'pasos': 'Acceso al extremo = O(1). Reorganizar el árbol al insertar o eliminar = O(log n).'
-    }
+    },
+    'subarea': '1.2 Estructuras de datos',
   },
   {
     'id': 'a20', 'area': 'algoritmia', 'tema': 'Lista enlazada vs Arreglo: Inserción al inicio',
@@ -234,7 +238,8 @@ ALGORITMIA_QS = [
       'concepto': 'Si insertas valores en orden creciente en un ABB tradicional, cada nuevo nodo se irá a la derecha del anterior, formando una cadena lineal idéntica a una lista.',
       'regla': 'Un ABB no balanceado con datos ordenados degenera en una lista con altura lineal O(n), degradando la búsqueda a O(n).',
       'pasos': 'Para garantizar O(log n) siempre, se crearon árboles auto-balanceados como los árboles AVL o Rojo-Negro.'
-    }
+    },
+    'subarea': '1.2 Estructuras de datos',
   },
   {
     'id': 'a22', 'area': 'algoritmia', 'tema': 'Grafos dispersos: Lista de adyacencia',
@@ -267,7 +272,8 @@ ALGORITMIA_QS = [
       'concepto': 'En un árbol binario, el nivel 0 tiene 1 nodo (2⁰), nivel 1 tiene 2 (2¹), nivel 2 tiene 4 (2²)... Sumar 1 + 2 + 4 + ... + 2ʰ da la serie geométrica 2ʰ⁺¹ - 1.',
       'regla': 'Número máximo de nodos para altura h: 2^(h+1) - 1. Ejemplo: altura 2 tiene 1 + 2 + 4 = 7 nodos = 2³ - 1.',
       'pasos': 'Haz una prueba mental con h=1 (raíz y dos hijos = 3 nodos): 2^(1+1) - 1 = 4 - 1 = 3.'
-    }
+    },
+    'subarea': '1.2 Estructuras de datos',
   },
   {
     'id': 'a25', 'area': 'algoritmia', 'tema': 'Sistemas numéricos: Binario 1101 a decimal',
@@ -445,7 +451,8 @@ ALGORITMIA_QS = [
       'concepto': 'Heapsort mete todos los elementos en un montículo binario (heap) y luego va extrayendo el elemento máximo uno por uno hacia el final del arreglo.',
       'regla': 'Heapsort garantiza O(n log n) en TODOS los casos (mejor, promedio y peor) y ordena in-situ sin memoria extra O(1).',
       'pasos': 'A diferencia de Quicksort, Heapsort NUNCA degenera a O(n²); siempre mantiene O(n log n).'
-    }
+    },
+    'subarea': '1.1 Análisis y diseño de algoritmos',
   },
   {
     'id': 'a41', 'area': 'algoritmia', 'tema': 'Tablas Hash: Manejo de colisiones',
@@ -489,7 +496,8 @@ ALGORITMIA_QS = [
       'concepto': 'Un Árbol de Expansión Mínima conecta todos los nodos de una red con el menor costo posible sin formar circuitos cerrados (ciclos).',
       'regla': 'Kruskal = ordena TODAS las aristas y va agregando las más baratas evitando ciclos (Union-Find). Prim = crece el árbol desde un vértice inicial.',
       'pasos': 'Kruskal se enfoca en aristas ordenadas; Prim se enfoca en vértices vecinos.'
-    }
+    },
+    'subarea': '1.1 Análisis y diseño de algoritmos',
   },
   {
     'id': 'a45', 'area': 'algoritmia', 'tema': 'Teoría de conjuntos: Diferencia simétrica',
@@ -575,7 +583,7 @@ ALGORITMIA_QS = [
     'why': 'El cuantificador universal "todos los E son A" siempre usa implicación (→); usar conjunción (∧) afirmaría erróneamente que todo objeto del universo es estudiante.',
     'leccion': {
       'concepto': 'En lógica de primer orden, restringir un "para todo" a un subconjunto se escribe como condicional: si x pertenece al grupo E, entonces cumple A.',
-      'regla': 'Regla de oro CENEVAL: Universal (∀) va con implicación (→). Existencial (∃) va con conjunción (∧): ∃x (E(x) ∧ A(x)).',
+      'regla': 'Para expresar «todos los E son A» se usa ∀x (E(x) → A(x)). Para «algún E es A» se usa ∃x (E(x) ∧ A(x)). La conectiva depende de lo afirmado.',
       'pasos': '"Todos los estudiantes..." -> ∀x con implicación -> ∀x (E(x) → A(x)).'
     }
   },
@@ -676,7 +684,8 @@ ALGORITMIA_QS = [
       'concepto': 'El árbol AVL mantiene el factor de balance en {-1, 0, +1} en cada nodo para evitar la degeneración lineal de un BST.',
       'regla': 'AVL = BST ordenado (inorden ascendente) + altura O(log n) garantizada.',
       'pasos': 'Descarta propiedades de Heap (árbol completo a la izquierda) y de arreglos (acceso O(1) por índice).'
-    }
+    },
+    'subarea': '1.2 Estructuras de datos',
   },
   {
     'id': 'a60', 'area': 'algoritmia', 'tipo': 'order',
@@ -695,7 +704,8 @@ ALGORITMIA_QS = [
       'concepto': 'Kruskal es un algoritmo voraz centrado en aristas que usa estructuras de conjuntos disjuntos (Union-Find) para detectar ciclos en tiempo casi constante.',
       'regla': 'Kruskal: Ordenar aristas -> Inicializar conjuntos -> Verificar ciclo -> Unir y añadir -> Parar en V − 1 aristas.',
       'pasos': 'Ordena desde la preparación global (ordenar aristas y crear conjuntos) hasta el ciclo voraz y la condición de paro.'
-    }
+    },
+    'subarea': '1.1 Análisis y diseño de algoritmos',
   },
   {
     'id': 'a61', 'area': 'algoritmia', 'tipo': 'inline_choice',
@@ -730,7 +740,8 @@ ALGORITMIA_QS = [
       'concepto': 'Elegir entre Tabla Hash y BST depende de si necesitas ordenamiento/rangos o solo búsqueda exacta por clave.',
       'regla': 'Búsqueda exacta y conteo de frecuencias -> Tabla Hash O(1) promedio. Rangos, mínimo/máximo y orden -> BST/AVL.',
       'pasos': 'Selecciona las dos tareas de igualdad exacta y descarta consultas de rango, orden o garantías imposibles de peor caso.'
-    }
+    },
+    'subarea': '1.2 Estructuras de datos',
   },
   {
     'id': 'a63', 'area': 'algoritmia', 'tipo': 'order',
@@ -748,7 +759,8 @@ ALGORITMIA_QS = [
       'concepto': 'La notación postfija elimina la necesidad de paréntesis y se evalúa en una sola pasada lineal O(n) con una pila (LIFO).',
       'regla': 'Operando -> push. Operador -> pop derecho, pop izquierdo, calcular y push resultado.',
       'pasos': 'Sigue el orden de lectura de "5 3 + 2 *": primero apila 5 y 3, resuelve +, apila 2 y resuelve *.'
-    }
+    },
+    'subarea': '1.2 Estructuras de datos',
   },
   {
     'id': 'a64', 'area': 'algoritmia', 'grupo_id': 'caso_alg_grafo',
@@ -774,7 +786,8 @@ ALGORITMIA_QS = [
       'concepto': 'Un Árbol de Expansión Mínima (MST) conecta todos los V vértices con exactamente V − 1 aristas minimizando la suma global de pesos.',
       'regla': 'Aplica Kruskal: elige las V − 1 aristas más baratas que no cierren ciclos.',
       'pasos': 'Toma (B-C)=1, (D-E)=1, (A-B)=2 y (C-D)=2. Ya tienes 4 aristas para 5 vértices sin ciclos -> suma = 6.'
-    }
+    },
+    'subarea': '1.1 Análisis y diseño de algoritmos',
   },
   {
     'id': 'a66', 'area': 'algoritmia',
@@ -786,7 +799,8 @@ ALGORITMIA_QS = [
       'concepto': 'Los reactivos de relación de elementos son uno de los tres formatos oficiales de opción múltiple del EGEL Plus COMPU.',
       'regla': 'Subproblemas independientes = Divide y vencerás; superpuestos = Dinámica; óptimo local = Voraz; poda/retroceso = Backtracking.',
       'pasos': 'Empareja primero los más inequívocos (3a y 4d) y descarta opciones incompatibles al instante.'
-    }
+    },
+    'subarea': '1.1 Análisis y diseño de algoritmos',
   }
 ]
 

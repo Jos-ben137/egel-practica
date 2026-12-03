@@ -8,7 +8,9 @@
 
 Aplicación web **100% offline** para la preparación y evaluación formativa del **Examen General para el Egreso de la Licenciatura en Ciencias Computacionales (EGEL Plus COMPU)** del CENEVAL.
 
-El sistema opera sin dependencias de terceros en tiempo de ejecución ni servicios en la nube. Integra un banco estructurado de **305 reactivos originales** distribuidos en las **16 subáreas oficiales**, un simulador completo de **200 reactivos en dos bloques**, estimación en escala **ICNE (700–1300)** bajo el modelo compensatorio/conjuntivo, repetición espaciada (**Leitner SRS**), herramientas de cálculo permitidas en el examen y un **asistente de estudio local con recuperación aumentada (RAG vía SQLite FTS5)** compatible con `llama.cpp` y Ollama.
+El banco contiene **307 ejercicios de práctica** con explicaciones y repaso espaciado. Puedes concentrarte en las 14 subáreas de Computación (EGEL+D-COMPU) o añadir las dos áreas transversales de Lenguaje y Comunicación que integran el EGEL Plus COMPU. El tutor opcional consulta las guías locales mediante SQLite FTS5 y admite llama.cpp u Ollama.
+
+El [modo multiusuario con SARA ID](hosting/README.md) guarda el avance de cada cuenta en el servidor y conecta el tutor a un gateway local.
 
 ---
 
@@ -37,22 +39,17 @@ flowchart LR
 
 ## Capacidades técnicas
 
-### Alineación al instrumento EGEL Plus COMPU (Dic 2026)
-- **Cobertura curricular completa:** 305 reactivos validados automáticamente con micro-lecciones (`concepto`, `regla`, `pasos`) que cubren las **14 subáreas disciplinares** (≥10 reactivos por subárea) y las **2 áreas transversales de Lenguaje y Comunicación** (30 Comprensión lectora y 39 Redacción indirecta).
-- **Formatos de reactivo implementados:**
-  - Opción múltiple de tres incisos (cuestionamiento directo, completamiento y relación de elementos).
-  - Multirreactivos agrupados por caso o lectura (`grupo_id`) en las áreas disciplinares y de comprensión lectora.
-  - **31 reactivos de innovación** en los tres formatos interactivos oficiales: selección múltiple de dos respuestas (`choice2`), ordenamiento secuencial (`order`) y completamiento con listas desplegables en línea (`inline_choice`).
-- **Simulación de examen oficial:**
-  - **Simulacro Oficial (200 reactivos):** 140 reactivos disciplinares (10 por cada una de las 14 subáreas) en el Bloque 1 y 60 de Lenguaje y Comunicación en el Bloque 2, con temporizador regresivo oficial (9 h).
-  - **Simulacro Ponderado (50 reactivos):** muestra proporcional en 2 h 15 m.
-  - Navegación no lineal (`Anterior`/`Siguiente`), marcado de reactivos para revisión (`F`), mapa interactivo con filtro de pendientes (`M`) y recuperación de sesión ante recargas.
-- **Modelo de calificación estimado (ICNE 700–1300):**
-  - Cálculo compensatorio ponderado por sección (`40/140` Algoritmia, `30/140` Software de base, `40/140` Software de aplicación, `30/140` Cómputo inteligente; `30/60` Comprensión lectora + `30/60` Redacción indirecta).
-  - Evaluación conjuntiva global (Aún no satisfactorio, Satisfactorio, Sobresaliente y perfil candidato a Premio Ceneval) y desglose granular por las 16 subáreas.
+### Estructura y resultados
+
+- **Disciplinar (140 ejercicios).** Diez por cada una de las 14 subáreas. El temporizador de práctica es de siete horas, equivalentes al tiempo disciplinar de las dos sesiones del examen completo.
+- **Completo (200 ejercicios).** Añade 30 de comprensión lectora y 30 de redacción indirecta. La aplicación usa un reloj de nueve horas. En la aplicación nacional que describe la guía, la primera sesión dedica 4 h 30 min a Computación. Después del receso, la segunda dedica 2 h 30 min a Computación y 2 h a Lenguaje. [Guía del sustentante, pp. 10–11 y 48](https://www.uv.mx/escolar/egelnacional-2026-III/pdf/pe/GUIA-EGEL-COMPU.pdf#page=48)
+- **Breve (50 ejercicios).** Combina 35 disciplinares y 15 transversales en 2 h 15 min.
+- **Resultados de práctica.** La aplicación muestra aciertos, porcentajes y desglose por área. El Índice Ceneval se obtiene a partir del instrumento oficial y sus puntos de corte. [Sistema de interpretación de Ceneval](https://www.uv.mx/escolar/egelnacional-2026-III/pdf/pe/GUIA-EGEL-COMPU.pdf#page=49)
+- **Formatos.** Además de preguntas de opción única y casos compartidos, hay 11 ejercicios de dos respuestas, 10 de ordenamiento y 10 con listas desplegables. En los simulacros se pueden marcar preguntas, consultar pendientes y revisar las respuestas antes de entregar.
 
 ### Instrumentación pedagógica
-- **11 modos de evaluación:** práctica por área, repaso acotado de Algoritmia (15), sesión mixta rápida (20), banco completo (305), Repaso Inteligente SRS (20), Simulacro (50) y Simulacro Oficial (200).
+
+- **12 modos.** Cinco prácticas por área, repaso corto de Algoritmia, sesión mixta rápida, banco completo, repaso espaciado y tres simulacros.
 - **Repetición espaciada y metacognición:** algoritmo de cajas de Leitner, descarte visual de distractores (clic derecho / `✕`) y registro de confianza (`Lo sé` / `Dudo`) para identificar errores de sobreconfianza.
 - **Utilidades integradas:** calculadora científica no programable (`log2`, `log10`, `ln`, `sqrt`, `x^y`, `fact`, `nCr`, `nPr`), conversor numérico (Decimal, Binario, Hexadecimal, Octal), calculador de subredes IPv4 CIDR, borrador de trabajo, tarjetas de repaso (*flashcards*), tema claro/oscuro y exportación/importación JSON.
 - **Tutor de estudio con RAG local:** pestañas de lección conceptual, búsqueda full-text BM25 en PDFs y chat en streaming con inyección automática de referencias locales (`X-RAG-Sources`).
@@ -61,14 +58,18 @@ flowchart LR
 
 ## Distribución del banco de reactivos
 
-| Área | Clave | Reactivos | Desglose por subárea oficial |
-| :--- | :--- | :---: | :--- |
-| **1. Algoritmia** | `algoritmia` | 66 | 1.1 Análisis y diseño (17) · 1.2 Estructuras de datos (14) · 1.3 Matemáticas discretas (23) · 1.4 Lógica computacional (12) |
-| **2. Software de base** | `base` | 54 | 2.1 Arquitectura y SO (15) · 2.2 Compiladores (16) · 2.3 Redes de computadoras (23) |
-| **3. Software de aplicación** | `aplicacion` | 64 | 3.1 Ingeniería de software (16) · 3.2 Lenguajes (10) · 3.3 Bases de datos (27) · 3.4 Seguridad informática (11) |
-| **4. Cómputo inteligente** | `inteligente` | 52 | 4.1 Inteligencia artificial (20) · 4.2 Minería de datos (19) · 4.3 Cómputo distribuido (13) |
-| **5. Lenguaje y comunicación** | `lenguaje` | 69 | 5.1 Comprensión lectora (30) · 5.2 Redacción indirecta (39) |
-| **Total** | — | **305** | **16/16 subáreas** · 31 reactivos de innovación (`11 choice2`, `10 order`, `10 inline_choice`) |
+| Área | Clave | Ejercicios | Distribución del banco |
+| :--- | :--- | ---: | :--- |
+| Algoritmia | `algoritmia` | 66 | Análisis y diseño 23 · Estructuras de datos 17 · Matemáticas discretas 15 · Lógica computacional 11 |
+| Software de base | `base` | 54 | Arquitectura y SO 25 · Compiladores 14 · Redes 15 |
+| Software de aplicación | `aplicacion` | 65 | Ingeniería de software 17 · Lenguajes 11 · Bases de datos 27 · Seguridad 10 |
+| Cómputo inteligente | `inteligente` | 53 | Inteligencia artificial 22 · Minería de datos 21 · Cómputo distribuido 10 |
+| Lenguaje y comunicación | `lenguaje` | 69 | Comprensión lectora 32 · Redacción indirecta 37 |
+| **Total** | | **307** | **238 disciplinares y 69 transversales** |
+
+La muestra revisada, las correcciones y los límites para interpretar tus aciertos se detallan en la [revisión académica del banco](docs/revision-academica.md).
+
+La biblioteca del tutor contiene las notas del proyecto en `conocimientos/` y los PDF que el usuario añada a `biblioteca_pdfs/`. Para incorporar una guía descargada legalmente, colócala en esa carpeta y ejecuta `python3 index_biblioteca.py`. Los planes de estudio personales en la raíz quedan fuera de la búsqueda.
 
 ---
 
@@ -138,7 +139,7 @@ ollama create tutor-egel -f Modelfile.egel
 
 ```text
 egel-practica/
-├── index.html                      # Aplicación SPA (interfaz, motor de evaluación, ICNE, SRS, calculadora)
+├── index.html                      # Aplicación SPA (interfaz, resultados de práctica, SRS, calculadora)
 ├── preguntas.js                    # Banco compilado y catálogo BIBLIOTECA_TEMAS (archivo generado)
 ├── app_server.py                   # Servidor HTTP local, endpoints SQLite/RAG y proxy LLM streaming
 ├── init_database.py                # Inicialización del esquema SQLite y caché base
@@ -155,8 +156,8 @@ egel-practica/
 └── scripts/
     ├── bank_algoritmia.py          # Fuente de reactivos: Algoritmia (66)
     ├── bank_base.py                # Fuente de reactivos: Software de base (54)
-    ├── bank_aplicacion.py          # Fuente de reactivos: Software de aplicación (64)
-    ├── bank_inteligente.py         # Fuente de reactivos: Cómputo inteligente (52)
+    ├── bank_aplicacion.py          # Fuente de reactivos: Software de aplicación (65)
+    ├── bank_inteligente.py         # Fuente de reactivos: Cómputo inteligente (53)
     ├── bank_lenguaje.py            # Fuente de reactivos: Lenguaje y comunicación (69)
     └── build_preguntas_js.py       # Validador de contratos, asignador de subáreas y compilador
 ```
@@ -201,6 +202,6 @@ LLM_BACKEND=llamacpp python3 harness_eval.py Qwen3-4B-Instruct-2507-Q4_K_M.gguf 
 
 ## Aviso académico y licencia
 
-Los reactivos y micro-lecciones incluidos en este repositorio constituyen **material original de estudio formativo** elaborado con base en los descriptores públicos de la Guía para el sustentante EGEL Plus COMPU. No reproducen instrumentos oficiales ni representan calificaciones válidas ante el CENEVAL.
+El banco es material de práctica independiente. Para el temario, las modalidades y los materiales permitidos, consulta la guía de Ceneval correspondiente a tu aplicación. [Guías por periodo](https://ceneval.edu.mx/examenes-egreso-egel/)
 
 Distribuido bajo licencia [MIT](LICENSE).

@@ -179,7 +179,7 @@ BASE_QS = [
     'why': 'Ocurre cuando la suma de los conjuntos de trabajo de los procesos activos supera la memoria física disponible.',
     'leccion': {
       'concepto': 'Imagina tener tantos programas abiertos que la RAM no puede mantener lo básico de ninguno. La computadora se congela porque el disco duro se la pasa metiendo y sacando páginas sin avanzar trabajo real.',
-      'regla': 'Thrashing (hiperpaginación) = el CPU cae a rendimiento casi cero porque pasa el 99% del tiempo esperando operaciones de E/S de paginación.',
+      'regla': 'Hay hiperpaginación cuando atender fallos de página consume buena parte del tiempo que debería dedicarse a ejecutar el programa.',
       'pasos': 'Causa: grado de multiprogramación demasiado alto. Solución: suspender algunos procesos temporalmente.'
     }
   },

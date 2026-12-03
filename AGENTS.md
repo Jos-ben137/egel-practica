@@ -35,7 +35,7 @@ Cada elemento de `ALGORITMIA_QS`, `BASE_QS`, `APLICACION_QS`, `INTELIGENTE_QS`, 
 - `id`: `str` único en todo el banco.
 - `area`: uno de `'algoritmia' | 'base' | 'aplicacion' | 'inteligente' | 'lenguaje'`.
 - `tipo`: opcional (`'single'` por defecto, `'choice2'` para 5 opciones con 2 correctas, `'order'` para ordenamiento secuencial, `'inline_choice'` para completamiento con listas desplegables en línea vía `huecos`).
-- `subarea`: `str` con una de las 14 subáreas disciplinares oficiales o 2 áreas de Lenguaje (inferida automáticamente por `scripts/build_preguntas_js.py`).
+- `subarea`: `str` con una de las 14 subáreas disciplinares oficiales o 2 áreas de Lenguaje (etiqueta explícita en el reactivo o inferida por `scripts/build_preguntas_js.py`; comprueba la clasificación al actualizar preguntas).
 - `grupo_id`: `str` opcional para agrupar multirreactivos que comparten lectura/caso.
 - `tema`: `str` no vacío (el primer reactivo de cada `tema` único alimenta `BIBLIOTECA_TEMAS`).
 - `texto`: `str` opcional (contexto o caso).
@@ -45,11 +45,11 @@ Cada elemento de `ALGORITMIA_QS`, `BASE_QS`, `APLICACION_QS`, `INTELIGENTE_QS`, 
 - `why`: `str` con la justificación.
 - `leccion`: dict obligatorio con llaves no vacías `concepto`, `regla` y `pasos`.
 
-### Conteos actuales esperados por `_test.js`
-`_test.js` valida explícitamente:
-- `BANCO.length === 305` (`algoritmia`: 66, `base`: 54, `aplicacion`: 64, `inteligente`: 52, `lenguaje`: 69; incluye 31 reactivos de innovación: 11 `choice2`, 10 `order`, 10 `inline_choice`, cubriendo las 14 subáreas disciplinares con ≥10 reactivos cada una + 30 Comprensión lectora y 39 Redacción indirecta).
-- `modes` con **11** modos de práctica en `index.html` (incluyendo `repaso_srs`, `simulacro` de 50 y `simulacro200` oficial de 200 reactivos en 2 bloques).
-- Si agregas o quitas reactivos o modos, actualiza las aserciones en `_test.js` en el mismo cambio.
+### Banco y simulacros
+
+El banco cuenta con 307 ejercicios repartidos entre Algoritmia (66), Software de base (54), Software de aplicación (65), Cómputo inteligente (53) y Lenguaje (69). Incluye 11 de selección doble, 10 de ordenamiento y 10 con listas en línea. En Lenguaje hay 32 de comprensión y 37 de redacción.
+
+Comprueba los doce modos con `node _test.js`. El simulacro disciplinar elige diez reactivos de cada una de las catorce subáreas. El completo añade treinta de cada área transversal. La interfaz reporta aciertos y porcentajes de práctica. Conserva los identificadores existentes para mantener el vínculo con el historial y el repaso espaciado.
 
 ### Contrato de UI y funcionamiento offline
 - Todo el texto visible y prompts deben estar en **español**.
@@ -65,7 +65,7 @@ Cada elemento de `ALGORITMIA_QS`, `BASE_QS`, `APLICACION_QS`, `INTELIGENTE_QS`, 
 - `reactivos (id PRIMARY KEY, area, tema, texto, q, opts_json, a, why)`
 - `sesiones (id PRIMARY KEY, fecha, modo, total, aciertos, pct, duracion, por_area_json)`
 - `bitacora_errores (id, sesion_id, reactivo_id, seleccion, correcta, fecha, notas_estudio)` *(conectada vía `POST /api/bitacora` y `GET /api/bitacora/resumen`)*
-- `cache_inferencia (clave PRIMARY KEY, modelo, prompt, respuesta, fecha, tokens_usados)` *(precargada con las 254 claves `explicacion_<id>`)*
+- `cache_inferencia (clave PRIMARY KEY, modelo, prompt, respuesta, fecha, tokens_usados)` *(precargada con las claves `explicacion_<id>`)*
 
 ### Endpoints de `app_server.py` (puerto `8000`)
 - `GET /api/status` — Estado del servidor, existencia de `egel_estudio.db`, modelos instalados (`/api/tags`) y modelos cargados (`/api/ps`) en Ollama.
@@ -75,9 +75,9 @@ Cada elemento de `ALGORITMIA_QS`, `BASE_QS`, `APLICACION_QS`, `INTELIGENTE_QS`, 
 - `POST /api/guardar-sesion` — Inserta/reemplaza sesión en `sesiones` (`id`, `fecha`, `modo`, `total`, `aciertos`, `pct`, `duracion`, `porArea`).
 - `POST /api/bitacora` — Registra errores, dudas o reactivos resueltos con guía en `bitacora_errores`.
 - `GET /api/bitacora/resumen` — Devuelve los 30 reactivos con más incidencias en `bitacora_errores`.
-- `GET /api/biblioteca` — Lista los documentos indexados (`conocimientos/*.md`, PDFs oficiales y `biblioteca_pdfs/*.pdf`).
+- `GET /api/biblioteca` — Lista los documentos indexados (`conocimientos/*.md`, PDFs incorporados a `biblioteca_pdfs/`).
 - `GET /api/rag/buscar?q=...&area=...&limit=5` — Búsqueda full-text BM25 offline (SQLite FTS5) sobre guías y PDFs locales.
-- `POST /api/biblioteca/reindexar` — Reescanea y reindexa `conocimientos/`, PDFs en raíz y `biblioteca_pdfs/` usando `index_biblioteca.py`.
+- `POST /api/biblioteca/reindexar` — Reescanea y reindexa `conocimientos/` y `biblioteca_pdfs/` usando `index_biblioteca.py`.
 - `POST /api/chat` — Proxy streaming (`application/x-ndjson`) hacia Ollama con inyección automática de contexto RAG local (`X-RAG-Sources`) y soporte `think: false` para Qwen3.
 
 ---
@@ -85,10 +85,10 @@ Cada elemento de `ALGORITMIA_QS`, `BASE_QS`, `APLICACION_QS`, `INTELIGENTE_QS`, 
 ## 5. Comandos de verificación y ejecución
 
 ```powershell
-# 1. Recompilar preguntas.js y validar integridad de los 194 reactivos
+# 1. Recompilar preguntas.js y validar integridad de los reactivos
 python scripts\build_preguntas_js.py
 
-# 2. Inicializar o regenerar egel_estudio.db y la caché de 194 explicaciones
+# 2. Inicializar o regenerar egel_estudio.db y la caché de explicaciones
 python init_database.py
 
 # 3. Ejecutar pruebas unitarias y de flujo de UI (requiere Node.js)
@@ -108,5 +108,4 @@ python harness_eval.py qwen3:8b 3 2026
 
 - **Modelos con razonamiento (`think`)**: `app_server.py` y `harness_eval.py` envían `"think": False` por defecto a Ollama porque el chat de `index.html` solo renderiza el campo `response` y el harness espera JSON estricto.
 - **Ollama en Windows (`iniciar.ps1`)**: El script revisa `%LOCALAPPDATA%\Ollama\server.log` para confirmar `library=CUDA` tras el último arranque; si Ollama estaba corriendo sin CUDA, lo reinicia automáticamente.
-- **Estado de `bitacora_errores`**: La tabla existe en SQLite, pero `app_server.py` e `index.html` todavía no implementan escritura/lectura sobre ella.
 - **Documentación para humanos**: Ver [README.md](README.md).

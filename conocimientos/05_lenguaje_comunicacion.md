@@ -1,6 +1,6 @@
 # ✍️ Área 5: Lenguaje y Comunicación
 > **Peso en el EGEL Plus COMPU:** 60 reactivos (30% del total del examen: 30 de Comprensión Lectora + 30 de Redacción Indirecta).
-> *Nota estratégica:* Actúa como puerta de excelencia. Si cae en "Aún no satisfactorio", pierdes el testimonio de Sobresaliente global aunque domines toda la computación.
+> La sección transversal comprende 30 reactivos de comprensión lectora y 30 de redacción indirecta.
 
 ---
 
@@ -33,14 +33,9 @@
   * Si el sujeto es "El conjunto de reglas", "La serie de pruebas", el núcleo es singular $\to$ el verbo va en singular:
   * ✔️ "El conjunto de herramientas **permite** automatizar las pruebas."
 
-### 3. Uso Correcto del Gerundio
-* El gerundio (-ando, -iendo) solo puede expresar acciones **simultáneas** o **anteriores** a la principal.
-* **Prohibición del Gerundio de Posterioridad:** No se debe usar gerundio para acciones que ocurren después en el tiempo.
-  * ❌ *Incorrecto:* "El servidor colapsó, reiniciándose diez minutos después."
-  * ✔️ *Correcto:* "El servidor colapsó **y se reinició** diez minutos después."
-* **Prohibición del Gerundio de Consecuencia:**
-  * ❌ *Incorrecto:* "Se optimizó el código, logrando reducir la latencia."
-  * ✔️ *Correcto:* "Se optimizó el código, **lo que logró** reducir la latencia."
+### 3. Uso del gerundio
+
+El gerundio simple admite simultaneidad y también posterioridad inmediata o una consecuencia que se desprende de la acción principal. Por ejemplo, en «El proceso liberó el bloqueo, permitiendo así la escritura», la segunda acción es efecto de la primera. Para narrar dos acontecimientos separados sin relación lógica, usa dos verbos conjugados. [Diccionario panhispánico de dudas, apartado 5](https://www.rae.es/dpd/gerundio)
 
 ### 4. Homófonos y Grafías Problemáticas
 * **Sino vs Si no:**

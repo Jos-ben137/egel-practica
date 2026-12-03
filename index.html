@@ -484,10 +484,6 @@
   .opt.selected{border-color:var(--accent);background:var(--accent-soft)}
   .order-badge{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:6px;background:var(--accent);color:#fff;font-weight:700;font-size:12px}
   .innov-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-  .ceneval-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
-  .ceneval-box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
-  .ceneval-box strong{display:block;font-size:14px;margin-bottom:4px}
-  .ceneval-verdict{margin-top:12px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--accent-soft);font-size:13.5px}
   .weak-list{display:grid;gap:8px;margin-top:10px}
   .weak-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:13.5px}
   .review-item{padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--bg);font-size:13.5px}
@@ -529,7 +525,7 @@
   .btn-stop-chat{background:var(--bad) !important;color:#fff !important}
   .btn-regen-cache{margin-left:8px;font-size:11px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--accent);cursor:pointer;font-weight:600}
 
-  /* Innovacion inline_choice, simulacro oficial (mapa/bandera) y calculadora cientifica */
+  /* Innovacion inline_choice, simulacro (mapa/bandera) y calculadora cientifica */
   .inline-choice-box{font-size:16.5px;line-height:1.85;color:var(--ink);padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin:10px 0 14px;white-space:pre-line}
   .inline-sel{display:inline-block;font:inherit;font-size:14.5px;font-weight:600;padding:4px 10px;margin:0 4px;border-radius:8px;border:1.5px solid var(--accent);background:var(--paper);color:var(--ink);cursor:pointer;vertical-align:baseline;max-width:100%}
   .inline-sel.correct{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
@@ -545,7 +541,6 @@
   .sim-cell.current{background:var(--navy);color:#fff;border-color:var(--navy)}
   .btn-flag.active{background:#fef3c7;border-color:#d97706;color:#92400e}
   [data-theme="dark"] .btn-flag.active{background:#451a03;border-color:#f59e0b;color:#fcd34d}
-  .icne-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--accent-soft);color:var(--accent);margin-left:6px}
   .subarea-grid{display:grid;gap:8px}
   .calc-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
   .calc-tab{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
@@ -585,6 +580,10 @@
     .modal-footer{padding:12px 16px}
     .chat-box{height:300px}
   }
+  .egel-account-locked body > :not(#account-check){visibility:hidden!important}
+  #account-check{max-width:30rem;color:var(--navy);border:1px solid var(--line);border-radius:12px;padding:1.5rem}
+  #account-check::backdrop{background:var(--bg,#f5f6fa)}
+  #account-check a{display:inline-block;margin:.8rem}
 </style>
 </head>
 <body>
@@ -598,7 +597,7 @@
       </div>
       <button type="button" class="btn ghost theme-toggle" id="btn-theme-toggle" aria-pressed="false">Modo oscuro</button>
     </div>
-    <p class="sub">305 reactivos alineados a la Guía EGEL Plus COMPU Dic 2026 (14 subáreas disciplinares + Lenguaje, 3 formatos de innovación, simulacro oficial de 200 reactivos y calculadora científica).</p>
+    <p class="sub">Practica las cuatro áreas de Ciencias Computacionales o añade Comprensión lectora y Redacción indirecta para repasar el EGEL Plus COMPU completo.</p>
   </header>
 
   <!-- ================= INICIO ================= -->
@@ -624,7 +623,7 @@
           <span class="tag" style="margin-bottom:6px">Repaso y Agente Offline</span>
           <h2 style="margin:2px 0 6px">Consulta temas, PDFs o repasa con Flashcards</h2>
           <p class="muted small" style="margin:0;max-width:580px">
-            Busca en las lecciones, practica tarjetas rápidas, explora tus PDFs locales o conversa con Ollama (RAG offline).
+            Busca en las lecciones, practica tarjetas rápidas, explora tus PDFs locales o consulta al tutor sobre el material de estudio.
           </p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -638,7 +637,7 @@
     <!-- Mapa de dominio por área (SRS) -->
     <div class="card hidden" id="card-dominio-home">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <h2 style="margin:0">Tu dominio por área (Modelo Conjuntivo EGEL)</h2>
+        <h2 style="margin:0">Tu práctica acumulada por área</h2>
         <button class="btn ghost small" id="btn-practicar-area-debil" style="padding:6px 12px;font-size:12.5px">Reforzar área más débil</button>
       </div>
       <div class="dom-meta" id="dominio-meta"></div>
@@ -647,6 +646,7 @@
 
     <div class="card">
       <h2>Elige un modo de práctica</h2>
+      <p class="muted small">La guía de diciembre de 2026 distribuye el examen en dos sesiones. La primera dedica 4 h 30 min a Computación. Después del receso siguen 2 h 30 min de Computación y 2 h de Lenguaje. Los simulacros de esta app usan un reloj continuo. <a href="https://online.flippingbook.com/view/246392391/48/" target="_blank" rel="noopener noreferrer">Consultar la guía de Ceneval, pág. 48</a>.</p>
       <div class="grid" id="modes"></div>
     </div>
 
@@ -715,20 +715,13 @@
       </div>
     </div>
 
-    <div class="card hidden" id="card-ceneval">
-      <h2>Estimación por sección (Regla conjuntiva EGEL Plus)</h2>
-      <div class="ceneval-grid" id="ceneval-grid"></div>
-      <div class="ceneval-verdict" id="ceneval-verdict"></div>
-    </div>
-
     <div class="card">
-      <h2>Desglose por área</h2>
+      <h2>Aciertos por área de práctica</h2>
       <div class="bars" id="bars"></div>
     </div>
 
     <div class="card hidden" id="card-subareas">
-      <h2>Desglose por subáreas oficiales EGEL Plus</h2>
-      <p class="muted small" style="margin:-4px 0 10px">14 subáreas disciplinares + 2 áreas de Lenguaje y Comunicación (Guía Dic 2026).</p>
+      <h2>Aciertos por subárea disciplinar y área de Lenguaje</h2>
       <div class="subarea-grid" id="subareas-bars"></div>
     </div>
 
@@ -779,8 +772,8 @@
   </section>
 
   <footer class="note">
-    Reactivos de práctica y micro-lecciones elaborados a partir de los descriptores oficiales del EGEL Plus COMPU.<br>
-    No son reactivos oficiales ni reproducen el examen. El porcentaje de esta app es una referencia de estudio formativo.
+    Banco independiente de práctica para el EGEL Plus COMPU. Los porcentajes corresponden a los ejercicios de esta app.
+    <a href="https://online.flippingbook.com/view/246392391/10/" target="_blank" rel="noopener noreferrer">Guía para el sustentante, diciembre de 2026</a>.
   </footer>
 </div>
 
@@ -1061,6 +1054,12 @@
 (function(){
   "use strict";
 
+  var cuenta = window.egelCuenta;
+  var accountData = document.getElementById("account-data");
+  if(accountData && accountData.type === "application/json" && !cuenta){
+    document.body.textContent = "No se pudo abrir la práctica de tu cuenta. Recarga esta página para volver a intentarlo.";
+    return;
+  }
   var LS_KEY = "egel_practica_v1";
   var ACTIVE_KEY = "egel_sesion_activa_v1";
   var MODOS = {
@@ -1071,15 +1070,16 @@
     inteligente: { titulo:"Cómputo inteligente",     desc:"IA, minería de datos y distribuido" },
     lenguaje:    { titulo:"Lenguaje y comunicación", desc:"Comprensión lectora y redacción indirecta" },
     rapido:      { titulo:"Sesión rápida",           desc:"20 reactivos mezclados de todas las áreas" },
-    completo:    { titulo:"Banco completo",          desc:"Los 305 reactivos disponibles (Guía Dic 2026)" },
+    completo:    { titulo:"Banco completo",          desc:"Todos los reactivos de práctica" },
     repaso_srs:  { titulo:"Repaso inteligente (SRS)", desc:"Prioriza trampas, errores, dudas y temas vencidos" },
-    simulacro:   { titulo:"Simulacro EGEL (50)",     desc:"50 reactivos ponderados · mapa, bandera y cuenta regresiva" },
-    simulacro200:{ titulo:"Simulacro Oficial (200)", desc:"140 Disciplinar (14 subáreas) + 60 Lenguaje · 9h en 2 bloques" }
+    simulacro:   { titulo:"Simulacro breve (50)", desc:"35 de Computación y 15 de Lenguaje · 2 h 15 min", cantidad:50, limiteSeg:8100 },
+    simulacro200:{ titulo:"Simulacro completo (200)", desc:"EGEL Plus COMPU · 140 de Computación y 60 de Lenguaje · 9 h", cantidad:200, limiteSeg:32400 },
+    simulacro140:{ titulo:"Simulacro disciplinar (140)", desc:"EGEL+D-COMPU · 10 ejercicios de cada una de las 14 subáreas · 7 h", cantidad:140, limiteSeg:25200 }
   };
 
   // ---------- almacenamiento ----------
   var MEM = { v:1, sesiones:[], cache_ia:{}, progreso:{} };
-  var PERSIST = (function(){
+  var PERSIST = !!cuenta || (function(){
     try{
       localStorage.setItem("__egel_probe","1");
       localStorage.removeItem("__egel_probe");
@@ -1090,7 +1090,7 @@
   function loadStore(){
     if(!PERSIST) return MEM;
     try{
-      var raw = localStorage.getItem(LS_KEY);
+      var raw = (cuenta || localStorage).getItem(LS_KEY);
       if(!raw) return { v:1, sesiones:[], cache_ia:{}, progreso:{} };
       var d = JSON.parse(raw);
       if(!d || !Array.isArray(d.sesiones)) return { v:1, sesiones:[], cache_ia:{}, progreso:{} };
@@ -1101,7 +1101,7 @@
   }
   function saveStore(s){
     if(!PERSIST){ MEM = s; return true; }
-    try{ localStorage.setItem(LS_KEY, JSON.stringify(s)); return true; }
+    try{ (cuenta || localStorage).setItem(LS_KEY, JSON.stringify(s)); return true; }
     catch(e){
       PERSIST = false; MEM = s;
       toast("El almacenamiento local está restringido en este navegador.");
@@ -1185,7 +1185,7 @@
       el.classList.toggle("warn", restante < 900 || prom > 135);
       if(restante === 0 && !st.tiempoAgotado){
         st.tiempoAgotado = true;
-        toast("Se agotó el tiempo oficial del simulacro. Entregando respuestas...");
+        toast("Terminó el tiempo de práctica. Se entregarán tus respuestas.");
         entregarSimulacro(true);
       }
     } else if(st.simulacro){
@@ -1292,8 +1292,7 @@
     var len = tomarConGrupos(BANCO.filter(function(q){ return q.area === "lenguaje"; }), cuotas.lenguaje);
     return mezclarConGrupos(disc).concat(mezclarConGrupos(len));
   }
-  function construirPoolSimulacroOficial(){
-    // Examen oficial EGEL Plus COMPU: 140 Disciplinar (10 x 14 subáreas) + 60 Lenguaje (30 lectora + 30 redacción) = 200
+  function construirPoolDisciplinar(){
     var subareasDisc = [
       "1.1 Análisis y diseño de algoritmos", "1.2 Estructuras de datos",
       "1.3 Matemáticas discretas", "1.4 Lógica computacional",
@@ -1302,16 +1301,16 @@
       "4.1 Inteligencia artificial", "4.2 Minería de datos", "4.3 Cómputo distribuido"
     ];
     var disc = [];
-    var usados = {};
     subareasDisc.forEach(function(sa){
-      var cand = BANCO.filter(function(q){ return q.subarea === sa && !usados[q.id]; });
-      var tomados = tomarConGrupos(cand, 10);
-      tomados.forEach(function(q){ usados[q.id] = true; disc.push(q); });
+      var cand = BANCO.filter(function(q){ return q.subarea === sa; });
+      disc = disc.concat(tomarConGrupos(cand, 10));
     });
+    return mezclarConGrupos(disc);
+  }
+  function construirPoolSimulacroCompleto(){
     var lect = tomarConGrupos(BANCO.filter(function(q){ return q.subarea === "5.1 Comprensión lectora"; }), 30);
     var red  = tomarConGrupos(BANCO.filter(function(q){ return q.subarea === "5.2 Redacción indirecta"; }), 30);
-    // Dos bloques reales: Bloque 1 Disciplinar (1-140) seguido de Bloque 2 Lenguaje y Comunicación (141-200)
-    return mezclarConGrupos(disc).concat(mezclarConGrupos(lect.concat(red)));
+    return construirPoolDisciplinar().concat(mezclarConGrupos(lect.concat(red)));
   }
   function registrarProgresoSRS(q, ok, fromTutor, dudo, origSeleccionIdx){
     var store = loadStore();
@@ -1343,7 +1342,7 @@
     saveStore(store);
 
     if(!ok || fromTutor || dudo){
-      if(typeof fetch === "function"){
+      if(!cuenta && typeof fetch === "function"){
         fetch("/api/bitacora", {
           method: "POST",
           headers: {"Content-Type": "application/json"},
@@ -1378,20 +1377,20 @@
       };
       var avance = st.simulacro ? Object.keys(st.simDrafts || {}).length : st.respuestas.length;
       if(st.simulacro || avance < st.pool.length){
-        localStorage.setItem(ACTIVE_KEY, JSON.stringify(snap));
+        (cuenta || localStorage).setItem(ACTIVE_KEY, JSON.stringify(snap));
       }
     }catch(e){}
   }
   function limpiarSesionActiva(){
     if(!PERSIST) return;
-    try{ localStorage.removeItem(ACTIVE_KEY); }catch(e){}
+    try{ (cuenta || localStorage).removeItem(ACTIVE_KEY); }catch(e){}
     if($("card-reanudar")) $("card-reanudar").classList.add("hidden");
   }
   function verificarSesionPendiente(){
     var card = $("card-reanudar");
     if(!card || !PERSIST) return;
     try{
-      var raw = localStorage.getItem(ACTIVE_KEY);
+      var raw = (cuenta || localStorage).getItem(ACTIVE_KEY);
       if(!raw){ card.classList.add("hidden"); return; }
       var snap = JSON.parse(raw);
       if(!snap || !Array.isArray(snap.ids) || !snap.ids.length || (!snap.simulacro && snap.respuestas && snap.respuestas.length >= snap.ids.length)){
@@ -1420,7 +1419,7 @@
   function reanudarSesionActiva(){
     if(!PERSIST) return;
     try{
-      var raw = localStorage.getItem(ACTIVE_KEY);
+      var raw = (cuenta || localStorage).getItem(ACTIVE_KEY);
       if(!raw) return;
       var snap = JSON.parse(raw);
       var mapa = {};
@@ -1529,8 +1528,7 @@
       else if(key==="completo") n = BANCO.length;
       else if(key==="algoritmia15") n = Math.min(15, contarPorArea("algoritmia"));
       else if(key==="repaso_srs") n = Math.min(20, BANCO.length);
-      else if(key==="simulacro") n = Math.min(50, BANCO.length);
-      else if(key==="simulacro200") n = Math.min(200, BANCO.length);
+      else if(MODOS[key].cantidad) n = MODOS[key].cantidad;
       else n = contarPorArea(key);
 
       var b = document.createElement("button");
@@ -1584,7 +1582,8 @@
     else if(modo==="algoritmia15") lista = tomarConGrupos(BANCO.filter(function(q){ return q.area==="algoritmia"; }), 15);
     else if(modo==="repaso_srs") lista = construirPoolSRS(20);
     else if(modo==="simulacro") lista = construirPoolSimulacro();
-    else if(modo==="simulacro200") lista = construirPoolSimulacroOficial();
+    else if(modo==="simulacro200") lista = construirPoolSimulacroCompleto();
+    else if(modo==="simulacro140") lista = construirPoolDisciplinar();
     else lista = mezclarConGrupos(BANCO.filter(function(q){ return q.area===modo; }));
     return mapearPool(lista);
   }
@@ -1592,8 +1591,8 @@
   function iniciarConPool(modo, pool, modoLabel){
     if(!pool.length){ toast("Este modo no tiene reactivos cargados."); return; }
     detenerTimer();
-    var esSimulacro = (modo === "simulacro" || modo === "simulacro200");
-    var limiteSeg = modo === "simulacro200" ? 32400 : (modo === "simulacro" ? 8100 : 0);
+    var limiteSeg = (MODOS[modo] && MODOS[modo].limiteSeg) || 0;
+    var esSimulacro = limiteSeg > 0;
     st = {
       modo:modo, modoLabel:modoLabel || "", pool:pool, idx:0, respuestas:[], inicio:Date.now(),
       bloqueado:false, dudo:false, simulacro:esSimulacro,
@@ -1710,9 +1709,9 @@
     pintarPregunta._controlesBloqueables = [];
     pintarPregunta._inlineSelects = [];
 
-    var bloqueTxt = "";
+    var seccionTxt = "";
     if(st.simulacro){
-      bloqueTxt = q.area === "lenguaje" ? " · Bloque 2: Lenguaje" : " · Bloque 1: Disciplinar";
+      seccionTxt = q.area === "lenguaje" ? " · Sección transversal" : " · Sección disciplinar";
     }
     $("counter").textContent = (st.idx+1) + " / " + st.pool.length;
     if(st.simulacro){
@@ -1761,7 +1760,7 @@
         grupoEtiqueta = " · Caso " + posG + "/" + mismoGrupo.length;
       }
     }
-    tag.textContent = (AREAS[q.area] ? AREAS[q.area].corto : q.area) + subareaEtiqueta + tipoEtiqueta + grupoEtiqueta + bloqueTxt;
+    tag.textContent = (AREAS[q.area] ? AREAS[q.area].corto : q.area) + subareaEtiqueta + tipoEtiqueta + grupoEtiqueta + seccionTxt;
     body.appendChild(tag);
 
     if(q.texto){
@@ -2319,21 +2318,6 @@
     }
   }
 
-  function estimarICNE(pct){
-    pct = clamp(Number(pct) || 0, 0, 100);
-    if(pct < 60) return Math.round(700 + (pct / 60) * 299);
-    if(pct < 80) return Math.round(1000 + ((pct - 60) / 20) * 149);
-    return Math.round(1150 + ((pct - 80) / 20) * 150);
-  }
-  function nivelPorICNE(icne){
-    if(icne >= 1150) return "Sobresaliente";
-    if(icne >= 1000) return "Satisfactorio";
-    return "Aún no satisfactorio";
-  }
-  function nivelPorPorcentaje(p){
-    return nivelPorICNE(estimarICNE(p));
-  }
-
   var ultimosErroresQs = [];
 
   function terminar(){
@@ -2375,7 +2359,7 @@
     if(store.sesiones.length > 200) store.sesiones = store.sesiones.slice(0,200);
     var guardado = saveStore(store);
 
-    if(typeof fetch === "function"){
+    if(!cuenta && typeof fetch === "function"){
       fetch('/api/guardar-sesion', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
@@ -2394,78 +2378,27 @@
     $("pct").textContent = s.pct + "%";
     $("aciertos").textContent = s.aciertos + " / " + s.total;
 
-    var v, sub;
-    if(s.pct >= 85){ v = "Desempeño alto"; sub = "Repasa los errores y mantén tu ritmo por reactivo."; }
-    else if(s.pct >= 70){ v = "Desempeño medio"; sub = "Revisa las áreas con menor puntuación y usa Repaso inteligente (SRS)."; }
-    else if(s.pct >= 50){ v = "Por reforzar"; sub = "Repasa los temas que fallaste y vuelve a practicar."; }
-    else { v = "Necesita más práctica"; sub = "Empieza por las áreas con menor puntuación."; }
+    $("verdict").textContent = "Aciertos de práctica";
+    var notaResultado = "El porcentaje incluye todos los ejercicios de esta sesión.";
     if(s.conGuia > 0){
-      sub += " (" + s.conGuia + " resuelto(s) con guía no se contaron como acierto propio).";
+      notaResultado += " Resueltos con guía: " + s.conGuia + ". Solo los aciertos independientes suman al total.";
     }
-    $("verdict").textContent = v;
-    $("verdict-sub").textContent = sub;
+    var lenguaje = s.porArea.lenguaje;
+    if(lenguaje && lenguaje.t < s.total){
+      notaResultado += " Disciplinar: " + (s.aciertos - lenguaje.c) + "/" + (s.total - lenguaje.t) +
+        " · Lenguaje y Comunicación: " + lenguaje.c + "/" + lenguaje.t + ".";
+    }
+    $("verdict-sub").textContent = notaResultado;
 
     var modoTitulo = (MODOS[s.modo] && MODOS[s.modo].titulo) || s.modo;
     var segProm = s.total ? Math.round(s.duracion / s.total) : 0;
     $("meta-sesion").textContent = modoTitulo + " · " + fmtDur(s.duracion) + " (" + segProm + "s/reactivo) · " + fmtFecha(s.fecha);
-
-    // Estimación oficial CENEVAL: ICNE (700–1300) compensatorio por sección + modelo conjuntivo global
-    var cardCen = $("card-ceneval");
-    if(cardCen){
-      var discT = 0, discC = 0, lenT = 0, lenC = 0;
-      var pesosOficiales = { algoritmia:40, base:30, aplicacion:40, inteligente:30 };
-      var sumaPesoDisc = 0, sumaIcneDisc = 0;
-      Object.keys(s.porArea).forEach(function(a){
-        if(a === "lenguaje"){
-          lenT += s.porArea[a].t; lenC += s.porArea[a].c;
-        } else {
-          discT += s.porArea[a].t; discC += s.porArea[a].c;
-          var pA = s.porArea[a].t ? (s.porArea[a].c / s.porArea[a].t * 100) : 0;
-          var wA = pesosOficiales[a] || 35;
-          sumaIcneDisc += estimarICNE(pA) * wA;
-          sumaPesoDisc += wA;
-        }
-      });
-      if(discT > 0 && lenT > 0){
-        var pDisc = Math.round(discC / discT * 100);
-        var pLen = Math.round(lenC / lenT * 100);
-        var icneDisc = sumaPesoDisc ? Math.round(sumaIcneDisc / sumaPesoDisc) : estimarICNE(pDisc);
-        // Lenguaje compensatorio: 30 Comprensión lectora + 30 Redacción indirecta si ambos están presentes
-        var lectT = 0, lectC = 0, redT = 0, redC = 0;
-        (respuestas || []).forEach(function(r){
-          if(r.area === "lenguaje"){
-            if((r.subarea || "").indexOf("5.1") === 0){ lectT++; if(r.ok && !r.fromTutor) lectC++; }
-            else { redT++; if(r.ok && !r.fromTutor) redC++; }
-          }
-        });
-        var icneLen = (lectT > 0 && redT > 0)
-          ? Math.round((estimarICNE(lectC/lectT*100) + estimarICNE(redC/redT*100)) / 2)
-          : estimarICNE(pLen);
-        var nDisc = nivelPorICNE(icneDisc);
-        var nLen = nivelPorICNE(icneLen);
-        var globalCen = "Aún no satisfactorio";
-        if(nDisc === "Sobresaliente" && (nLen === "Sobresaliente" || nLen === "Satisfactorio")){
-          globalCen = "Sobresaliente · Testimonio de Desempeño Sobresaliente (candidato a Premio Ceneval)";
-        } else if(nDisc === "Sobresaliente" || nDisc === "Satisfactorio"){
-          globalCen = "Satisfactorio · Testimonio de Desempeño Satisfactorio";
-        }
-        $("ceneval-grid").innerHTML =
-          '<div class="ceneval-box"><strong>Sección Disciplinar (compensatoria)</strong><div>' + discC + '/' + discT + ' (' + pDisc + '%) <span class="icne-pill">ICNE ~' + icneDisc + '</span> · <b>' + nDisc + '</b></div></div>' +
-          '<div class="ceneval-box"><strong>Sección Lenguaje y Comunicación</strong><div>' + lenC + '/' + lenT + ' (' + pLen + '%) <span class="icne-pill">ICNE ~' + icneLen + '</span> · <b>' + nLen + '</b></div></div>';
-        $("ceneval-verdict").innerHTML = '<strong>Estimación global (modelo conjuntivo oficial):</strong> ' + globalCen +
-          '<br><span class="muted small">Escala ICNE: 700–999 Aún no satisfactorio · 1000–1149 Satisfactorio · 1150–1300 Sobresaliente. Ponderación disciplinar: 40/140 Alg, 30/140 Base, 40/140 App, 30/140 Int.</span>';
-        cardCen.classList.remove("hidden");
-      } else {
-        cardCen.classList.add("hidden");
-      }
-    }
 
     var bars = $("bars");
     bars.innerHTML = "";
     Object.keys(s.porArea).forEach(function(area){
       var d = s.porArea[area];
       var p = Math.round(d.c/d.t*100);
-      var icneA = estimarICNE(p);
       var row = document.createElement("div");
       row.className = "bar-row";
       var nom = document.createElement("span");
@@ -2477,7 +2410,7 @@
       track.appendChild(fill);
       var num = document.createElement("span");
       num.className = "bar-num";
-      num.textContent = d.c + "/" + d.t + " · " + p + "% (ICNE ~" + icneA + ")";
+      num.textContent = d.c + "/" + d.t + " · " + p + "%";
       row.appendChild(nom); row.appendChild(track); row.appendChild(num);
       bars.appendChild(row);
       setTimeout(function(){ fill.style.width = p + "%"; }, 30);
@@ -2567,6 +2500,7 @@
 
     $("guardado-nota").textContent = !guardado
       ? "La sesión no se pudo guardar (almacenamiento bloqueado)."
+      : cuenta ? "Consulta el estado de guardado de tu cuenta en la cabecera."
       : (PERSIST ? "Sesión guardada en este navegador."
                  : "Sesión guardada solo mientras la página esté abierta (almacenamiento bloqueado).");
   }
@@ -2594,7 +2528,7 @@
         '<div class="stat"><b>' + s.length + '</b><span>sesiones</span></div>' +
         '<div class="stat"><b>' + prom + '%</b><span>promedio</span></div>' +
         '<div class="stat"><b>' + mejor + '%</b><span>mejor sesión</span></div>' +
-        '<div class="stat"><b>' + ultima.pct + '%</b><span>última (' + fmtFecha(ultima.fecha) + ')</span></div>';
+        '<div class="stat"><b>' + Number(ultima.pct) + '%</b><span>última (' + fmtFecha(ultima.fecha) + ')</span></div>';
     }
 
     // Diagnóstico de temas débiles (SRS: trampas, fallos, dudas y vencidos hoy; excluye dominados vigentes)
@@ -2653,9 +2587,9 @@
       var modo = (MODOS[x.modo] && MODOS[x.modo].titulo) || x.modo;
       html += '<tr>' +
         '<td>' + fmtFecha(x.fecha) + '</td>' +
-        '<td>' + modo + '</td>' +
-        '<td class="num">' + x.aciertos + '/' + x.total + '</td>' +
-        '<td class="num"><span class="pill ' + cls + '">' + x.pct + '%</span></td>' +
+        '<td>' + escapeHtml(modo) + '</td>' +
+        '<td class="num">' + Number(x.aciertos) + '/' + Number(x.total) + '</td>' +
+        '<td class="num"><span class="pill ' + cls + '">' + Number(x.pct) + '%</span></td>' +
         '<td class="num">' + fmtDur(x.duracion) + '</td>' +
       '</tr>';
     });
@@ -2718,7 +2652,7 @@
           var areaNom = (AREAS[d.area] && AREAS[d.area].corto) || (d.area === "general" ? "General" : d.area);
           var badge = d.tipo === "md" ? "Guía MD" : (d.tipo === "pdf_oficial" ? "PDF Oficial" : "Libro PDF");
           var extra = d.paginas ? (d.paginas + " págs · ") : "";
-          var urlDoc = encodeURI(d.ruta);
+          var urlDoc = enlaceBiblioteca(d.ruta);
           html += '<div class="bib-item">' +
             '<div>' +
               '<div class="bib-item-title">' + escapeHtml(d.titulo) + '</div>' +
@@ -2755,7 +2689,7 @@
         }
         var html = '<div class="bib-section-title">Resultados en tus guías y PDFs (' + hits.length + ')</div><div class="bib-list" style="margin-bottom:14px">';
         hits.forEach(function(h, idx){
-          var urlDoc = encodeURI(h.ruta);
+          var urlDoc = enlaceBiblioteca(h.ruta);
           html += '<div class="bib-hit">' +
             '<div class="bib-hit-head">' +
               '<strong>' + escapeHtml(h.titulo) + ' <span class="muted small">(' + escapeHtml(h.ubicacion) + ')</span></strong>' +
@@ -2807,7 +2741,7 @@
   function verificarOllamaStatus(silencioso){
     var dot = $("ollama-status-dot");
     var txt = $("ollama-status-text");
-    if(!silencioso && txt) txt.textContent = "Conectando con Ollama...";
+    if(!silencioso && txt) txt.textContent = cuenta ? "Conectando con el tutor…" : "Conectando con Ollama...";
     
     // Probar primero el endpoint proxy del servidor local
     fetch('/api/status')
@@ -2826,7 +2760,7 @@
             });
             if(txt) txt.textContent = "En uso: " + active.join(", ");
           } else {
-            if(txt) txt.textContent = "Ollama conectado · listo";
+            if(txt) txt.textContent = cuenta ? "Tutor del servidor disponible" : "Ollama conectado · listo";
           }
           if(data.ollama.models && data.ollama.models.length){
             actualizarModelosDropdown(data.ollama.models);
@@ -2852,6 +2786,12 @@
   function probarOllamaDirecto(){
     var dot = $("ollama-status-dot");
     var txt = $("ollama-status-text");
+    if(cuenta){
+      ollamaOnline = false;
+      if(txt) txt.textContent = "Tutor temporalmente no disponible";
+      if(dot) dot.className = "dot";
+      return;
+    }
     fetch('http://localhost:11434/api/tags')
       .then(function(r){ return r.json(); })
       .then(function(d){
@@ -3028,6 +2968,10 @@
     return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;").replace(/'/g,"&#39;");
   }
 
+  function enlaceBiblioteca(ruta){
+    if(typeof ruta !== "string" || !/^(conocimientos|biblioteca_pdfs)\/[^/\\]+\.(md|pdf)$/i.test(ruta)) return "#";
+    return escapeHtml(ruta.split("/").map(encodeURIComponent).join("/"));
+  }
   function renderInlineMarkdown(value){
     var codeParts = [];
     var html = escapeHtml(value).replace(/`([^`]+)`/g, function(_, code){
@@ -3176,7 +3120,7 @@
       var wrap = document.createElement("div");
       wrap.className = "rag-sources";
       wrap.innerHTML = '<span>Fuentes locales:</span> ' + fuentes.map(function(f){
-        return '<a class="rag-source-link" href="' + encodeURI(f.ruta) + '" target="_blank" rel="noopener">' +
+        return '<a class="rag-source-link" href="' + enlaceBiblioteca(f.ruta) + '" target="_blank" rel="noopener">' +
           escapeHtml(f.titulo + " · " + f.ubicacion) + '</a>';
       }).join(" ");
       elemento.appendChild(wrap);
@@ -3251,6 +3195,7 @@
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(bodyObj)
       };
+      if(cuenta) o.headers["X-Egel-Account"] = cuenta.id;
       if(chatAbortCtrl) o.signal = chatAbortCtrl.signal;
       return o;
     };
@@ -3266,6 +3211,7 @@
       stream: true
     })).then(function(response){
       if(!response.ok){
+        if(cuenta) throw new Error(response.status === 429 ? "El tutor está ocupado. Vuelve a intentarlo en un momento." : "El tutor no está disponible.");
         return fetch('http://localhost:11434/api/generate', fetchOpts({
           model: modelo,
           prompt: fullPrompt,
@@ -3284,6 +3230,7 @@
       var decoder = new TextDecoder("utf-8");
       var accumulated = "";
       var ndjsonBuf = "";
+      var streamError = false, streamDone = false;
 
       function procesarLineas(final){
         var parts = ndjsonBuf.split('\n');
@@ -3293,6 +3240,8 @@
           if(!trimmed) return;
           try{
             var parsed = JSON.parse(trimmed);
+            if(parsed.error) streamError = true;
+            if(parsed.done) streamDone = true;
             if(parsed.response){
               accumulated += parsed.response;
               mostrarRespuestaTutor(bBubble, accumulated, !final);
@@ -3307,6 +3256,12 @@
           if(result.done){
             ndjsonBuf += decoder.decode();
             procesarLineas(true);
+            if (streamError || (cuenta && !streamDone)) {
+              mostrarRespuestaTutor(bBubble, accumulated + "\n\nLa generación se interrumpió. Puedes volver a intentar la consulta.", false);
+              setChatBusy(false);
+              chatAbortCtrl = null;
+              return;
+            }
             mostrarRespuestaTutor(bBubble, accumulated || "(Sin respuesta del modelo)", false);
             anexarFuentesRAG(bBubble, ragSources);
             if(accumulated.trim()) guardarCacheIA(claveCache, accumulated, ragSources);
@@ -3335,7 +3290,7 @@
       if(err && err.name === "AbortError"){
         bBubble.textContent = "Consulta cancelada.";
       } else {
-        bBubble.textContent = "No se pudo conectar con Ollama: " + err.message;
+        bBubble.textContent = "No se pudo conectar con el tutor. " + err.message;
       }
     });
   }
@@ -3453,9 +3408,12 @@
   var btnPractDeb = $("btn-practicar-debiles");
   if(btnPractDeb) btnPractDeb.addEventListener("click", function(){ iniciar("repaso_srs"); });
 
-  if($("btn-exportar-json")) $("btn-exportar-json").addEventListener("click", function(){
+  if($("btn-exportar-json")) $("btn-exportar-json").addEventListener("click", async function(){
     try{
-      var dataStr = JSON.stringify(loadStore(), null, 2);
+      if(cuenta && !(await cuenta.verifyOwner())) return;
+      var activeRaw = PERSIST ? (cuenta || localStorage).getItem(ACTIVE_KEY) : null;
+      var dataStr = JSON.stringify({formato:"egel-respaldo-v2", historial: loadStore(),
+        sesionActiva: activeRaw ? JSON.parse(activeRaw) : null}, null, 2);
       var blob = new Blob([dataStr], {type: "application/json"});
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
@@ -3474,13 +3432,23 @@
       var file = e.target.files && e.target.files[0];
       if(!file) return;
       var reader = new FileReader();
-      reader.onload = function(){
+      reader.onload = async function(){
         try{
-          var parsed = JSON.parse(String(reader.result || "{}"));
+          if(cuenta && !(await cuenta.verifyOwner())) return;
+          var backup = JSON.parse(String(reader.result || "{}"));
+          var full = backup && backup.formato === "egel-respaldo-v2";
+          var parsed = full ? backup.historial : backup;
+          var active = full ? backup.sesionActiva : null;
+          if(full && active !== null && (!active || !Array.isArray(active.ids))) throw Error();
           if(!parsed || !Array.isArray(parsed.sesiones)) throw new Error("Formato inválido");
           if(!parsed.progreso) parsed.progreso = {};
           if(!parsed.cache_ia) parsed.cache_ia = {};
           saveStore(parsed);
+          if(full && PERSIST){
+            if(active) (cuenta || localStorage).setItem(ACTIVE_KEY, JSON.stringify(active));
+            else limpiarSesionActiva();
+            verificarSesionPendiente();
+          }
           pintarHistorial();
           actualizarResumenHistorial();
           pintarDominioHome();
@@ -3685,33 +3653,94 @@
   function evaluarExpresionCalc(raw){
     var expr = String(raw || "").trim();
     if(!expr) return "0";
-    if(!/^[0-9+\-*/^().,\s_a-zA-Z]+$/.test(expr)) return "Expresión no válida";
-    var fact = function(n){
-      n = Math.round(n);
-      if(n < 0 || n > 170) return NaN;
-      var r = 1; for(var i=2;i<=n;i++) r *= i; return r;
+    if(expr.length > 512) return "Expresión demasiado larga";
+    // El último patrón conserva cualquier símbolo desconocido para que falle el análisis.
+    var tokens = expr.match(/(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|[a-z][a-z0-9]*|\*\*|[^\s]/gi);
+    var pos = 0;
+
+    function factorial(n){
+      if(!Number.isInteger(n) || n < 0 || n > 170) return NaN;
+      var valor = 1;
+      for(var i=2; i<=n; i++) valor *= i;
+      return valor;
+    }
+    function contar(n, r, combinar){
+      if(!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || n > 170) return NaN;
+      if(r < 0 || r > n) return 0;
+      if(combinar) r = Math.min(r, n - r);
+      var valor = 1;
+      for(var i=1; i<=r; i++) valor *= (n - i + 1) / (combinar ? i : 1);
+      return Math.round(valor);
+    }
+    var funciones = {
+      log2:Math.log2, log10:Math.log10, ln:Math.log, sqrt:Math.sqrt, abs:Math.abs,
+      sin:Math.sin, cos:Math.cos, tan:Math.tan, fact:factorial,
+      ncr:function(n, r){ return contar(n, r, true); },
+      npr:function(n, r){ return contar(n, r, false); }
     };
-    var nCr = function(n, r){ return (r < 0 || r > n) ? 0 : Math.round(fact(n) / (fact(r) * fact(n - r))); };
-    var nPr = function(n, r){ return (r < 0 || r > n) ? 0 : Math.round(fact(n) / fact(n - r)); };
-    var jsExpr = expr
-      .replace(/\^/g, "**")
-      .replace(/\bpi\b/gi, "Math.PI")
-      .replace(/\be\b/g, "Math.E")
-      .replace(/\blog2\s*\(/gi, "Math.log2(")
-      .replace(/\blog10\s*\(/gi, "Math.log10(")
-      .replace(/\bln\s*\(/gi, "Math.log(")
-      .replace(/\bsqrt\s*\(/gi, "Math.sqrt(")
-      .replace(/\babs\s*\(/gi, "Math.abs(")
-      .replace(/\bsin\s*\(/gi, "Math.sin(")
-      .replace(/\bcos\s*\(/gi, "Math.cos(")
-      .replace(/\btan\s*\(/gi, "Math.tan(");
-    // Validar que solo queden identificadores permitidos
-    var stripped = jsExpr.replace(/\b(Math\.(PI|E|log2|log10|log|sqrt|abs|sin|cos|tan)|fact|nCr|nPr)\b/g, "");
-    if(/[a-zA-Z_$]/.test(stripped)) return "Función no soportada";
+
+    function exigir(token){
+      if(tokens[pos++] !== token) throw new SyntaxError();
+    }
+    function primario(){
+      var token = tokens[pos++];
+      if(token === "("){
+        var valor = suma();
+        exigir(")");
+        return valor;
+      }
+      if(!token) throw new SyntaxError();
+      if(/^(?:\d|\.\d)/.test(token)) return Number(token);
+      var nombre = token.toLowerCase();
+      if(nombre === "pi") return Math.PI;
+      if(nombre === "e") return Math.E;
+      if(!Object.prototype.hasOwnProperty.call(funciones, nombre)) throw new SyntaxError();
+      exigir("(");
+      var primero = suma();
+      if(nombre === "ncr" || nombre === "npr"){
+        exigir(",");
+        var segundo = suma();
+        exigir(")");
+        return funciones[nombre](primero, segundo);
+      }
+      exigir(")");
+      return funciones[nombre](primero);
+    }
+    // El exponente acepta signo y asocia a la derecha: 2^-2 y 2^3^2.
+    function unario(){
+      if(tokens[pos] === "+"){ pos++; return unario(); }
+      if(tokens[pos] === "-"){ pos++; return -unario(); }
+      var base = primario();
+      if(tokens[pos] === "^" || tokens[pos] === "**"){
+        pos++;
+        return Math.pow(base, unario());
+      }
+      return base;
+    }
+    function producto(){
+      var valor = unario();
+      while(tokens[pos] === "*" || tokens[pos] === "/"){
+        var op = tokens[pos++];
+        var otro = unario();
+        valor = op === "*" ? valor * otro : valor / otro;
+      }
+      return valor;
+    }
+    function suma(){
+      var valor = producto();
+      while(tokens[pos] === "+" || tokens[pos] === "-"){
+        var op = tokens[pos++];
+        var otro = producto();
+        valor = op === "+" ? valor + otro : valor - otro;
+      }
+      return valor;
+    }
+
     try{
-      var val = (new Function("fact","nCr","nPr","return (" + jsExpr + ");"))(fact, nCr, nPr);
-      if(typeof val !== "number" || !isFinite(val)) return "Error matemático";
-      return String(Math.round(val * 1e10) / 1e10);
+      var resultado = suma();
+      if(pos !== tokens.length) return "Error de sintaxis";
+      if(!Number.isFinite(resultado)) return "Error matemático";
+      return String(Number(resultado.toFixed(10)));
     }catch(e){
       return "Error de sintaxis";
     }

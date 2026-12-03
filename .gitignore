@@ -17,6 +17,8 @@ egel_estudio.db
 *.db-shm
 *.sqlite
 *.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
 
 # Reportes temporales, logs y planes locales del equipo
 reporte_evaluacion_harness.md
